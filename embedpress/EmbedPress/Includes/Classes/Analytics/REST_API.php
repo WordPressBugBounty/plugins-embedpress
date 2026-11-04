@@ -452,6 +452,22 @@ class REST_API
         return current_user_can('manage_options');
     }
 
+    // Coarse per-IP throttle for the public analytics write endpoints: allow
+    // bursts but stop an anonymous client looping thousands of inserts. Keyed on
+    // the same client IP as the stored rows (REMOTE_ADDR, or the real visitor behind
+    // a proxy the site trusts), ~60 writes per 10 seconds.
+    public static function is_public_write_throttled()
+    {
+        $ip  = Data_Collector::client_ip();
+        $key = 'ep_an_write_' . md5($ip !== '' ? $ip : 'unknown');
+        $n   = (int) get_transient($key);
+        if ($n >= 60) {
+            return true;
+        }
+        set_transient($key, $n + 1, 10);
+        return false;
+    }
+
     /**
      * Track interaction endpoint
      *
@@ -460,6 +476,17 @@ class REST_API
      */
     public function track_interaction($request)
     {
+        // Honour the global off switch: when tracking is disabled, write nothing
+        // (the route stays registered, but it must not store IP/UA or rows).
+        if (!get_option('embedpress_analytics_tracking_enabled', true)) {
+            return new \WP_REST_Response(['success' => false, 'disabled' => true], 204);
+        }
+
+        // Light per-IP throttle so an anonymous client can't flood the table.
+        if (self::is_public_write_throttled()) {
+            return new \WP_Error('embedpress_rate_limited', 'Too many requests', ['status' => 429]);
+        }
+
         try {
 
             $data_collector = new Data_Collector();
@@ -660,6 +687,16 @@ class REST_API
      */
     public function store_browser_info($request)
     {
+        // Honour the global off switch: store nothing when tracking is disabled.
+        if (!get_option('embedpress_analytics_tracking_enabled', true)) {
+            return new \WP_REST_Response(['success' => false, 'disabled' => true], 204);
+        }
+
+        // Light per-IP throttle on this public write endpoint.
+        if (self::is_public_write_throttled()) {
+            return new \WP_Error('embedpress_rate_limited', 'Too many requests', ['status' => 429]);
+        }
+
         global $wpdb;
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_browser_info';
@@ -726,8 +763,12 @@ class REST_API
         $result = $wpdb->query($wpdb->prepare($sql, $values));
 
         if ($result === false) {
+            // Log the raw DB error for admins; never echo it to the visitor.
+            if (defined('WP_DEBUG') && WP_DEBUG && !empty($wpdb->last_error)) {
+                error_log('EmbedPress: failed to store browser info: ' . $wpdb->last_error);
+            }
             return new \WP_REST_Response(
-                ['error' => 'Failed to store browser info: ' . $wpdb->last_error],
+                ['error' => 'Failed to store browser info.'],
                 500
             );
         }

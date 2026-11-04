@@ -6,7 +6,7 @@ Tags: embed, embed YouTube, embed PDF, Google Docs, Social Feeds
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 4.7.1
+Stable tag: 4.7.2
 License: GPLv3 or later
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -407,6 +407,24 @@ Some admin screens load images from embedpress.com and cloud.zoobbe.com (What's 
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
+
+= [4.7.2] – 2026-11-04 =
+- Fixed: oEmbed discovery could be pointed at internal addresses on the server (security fix).
+- Fixed: The YouTube video description popup could be used to spend the site's YouTube API quota on any video (security fix).
+- Fixed: Turning analytics tracking off now stops every tracking write, and visitor IPs can no longer be faked through proxy headers (security fix).
+- Fixed: View and download badges now count only embeds that show the badge, once per visitor (security fix).
+- Fixed: Google Reviews place-count lookups now require the same permission as other paid lookups (security fix).
+- Fixed: Embed width and height now accept only plain CSS lengths (security fix).
+- Improved: Added direct file access protection to more plugin files.
+- Fixed: Analytics tables now upgrade correctly on existing sites, and database errors no longer show on the page.
+- Fixed: Sites with strict MySQL error reporting no longer crash during the analytics upgrade.
+- Fixed: PDF lightbox downloads are now counted, and a disabled view count stays hidden. Lightbox and trigger widget counts start from zero after this update.
+- Fixed: PDF thumbnails no longer render twice or appear flipped.
+- Fixed: PDF Gallery thumbnails in the editor now render once per PDF and no longer save broken images.
+- Fixed: Embeds using dynamic content no longer change other blocks on the same page.
+- Fixed: Analytics no longer merges different embeds that have no saved ID.
+- Fixed: Google Maps, Sheets, Slides and Forms blocks now keep their ID attributes.
+- Few minor bug fixes and improvements.
 
 = [4.7.1] – 2026-10-28 =
 - Fixed: Elementor PDF and Document widgets showed no file when the URL came from a dynamic source (such as an ACF field) without EmbedPress Pro.

@@ -1,4 +1,6 @@
 <?php
+(defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
+
 
 if ( !isset( $success_message) ) {
 	$success_message = esc_html__( "Settings Updated", "embedpress" );

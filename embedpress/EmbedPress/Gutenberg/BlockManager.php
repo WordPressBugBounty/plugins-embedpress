@@ -2,6 +2,10 @@
 
 namespace EmbedPress\Gutenberg;
 
+(defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
+
+
+
 use EmbedPress\Includes\Classes\Helper;
 use EmbedPress\Core\AssetManager;
 

@@ -56,11 +56,28 @@ class GoogleReviewsStore
             return;
         }
 
+        // A failed schema query must never fatal the site; if one still
+        // throws, the version stays unsaved and it retries next request.
+        try {
+            Helper::run_schema_queries(function () {
+                self::install_table();
+            });
+        } catch (\Throwable $e) {
+            if (defined('WP_DEBUG') && WP_DEBUG) {
+                error_log('EmbedPress: Google Reviews table upgrade failed, retrying next request — ' . $e->getMessage());
+            }
+            return;
+        }
+    }
+
+    private static function install_table(): void
+    {
         global $wpdb;
         $table           = self::table();
         $charset_collate = $wpdb->get_charset_collate();
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table (
+        // dbDelta() needs plain CREATE TABLE; IF NOT EXISTS makes it DESCRIBE "IF".
+        $sql = "CREATE TABLE $table (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             place_id varchar(191) NOT NULL,
             place_name varchar(255) DEFAULT '',
@@ -75,7 +92,7 @@ class GoogleReviewsStore
             fetched_so_far int(10) unsigned DEFAULT 0,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             UNIQUE KEY unique_place_id (place_id),
             KEY idx_last_fetched_at (last_fetched_at),
             KEY idx_fetch_status (fetch_status)

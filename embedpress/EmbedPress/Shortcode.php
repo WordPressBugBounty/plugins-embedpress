@@ -5,6 +5,7 @@ namespace EmbedPress;
 use Embera\Embera;
 use Embera\ProviderCollection\DefaultProviderCollection;
 use EmbedPress\Includes\Classes\Helper;
+use EmbedPress\Includes\Classes\WPRemoteHttpClient;
 use WP_oEmbed;
 
 (defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
@@ -462,15 +463,17 @@ class Shortcode
 
             if (isset($customAttributes['height'])) {
                 $height = esc_attr($customAttributes['height']);
+                $height .= self::getUnit($height);
             }
 
             if (isset($customAttributes['width'])) {
                 $width = esc_attr($customAttributes['width']);
+                $width .= self::getUnit($width);
                 // Only apply height to wrapper if provider is not excluded
                 if ($shouldExcludeHeight) {
-                    $attributesHtml[] = "style=\"width:{$width}px; max-width:100%; display:inline-block;\"";
+                    $attributesHtml[] = "style=\"width:{$width}; max-width:100%; display:inline-block;\"";
                 } else {
-                    $attributesHtml[] = "style=\"width:{$width}px; height:{$height}px; max-height:{$height}px; max-width:100%; display:inline-block;\"";
+                    $attributesHtml[] = "style=\"width:{$width}; height:{$height}; max-height:{$height}; max-width:100%; display:inline-block;\"";
                 }
             }
             $provider_name = sanitize_text_field($provider_name);
@@ -709,6 +712,13 @@ KAMAL;
 
         $plgSettings = Core::getSettings();
 
+        // Width/height reach inline styles on every provider; keep only a
+        // plain length so an author can't append extra CSS declarations.
+        foreach (['width', 'height'] as $dimension) {
+            if (isset($customAttributes[$dimension])) {
+                $customAttributes[$dimension] = Helper::sanitize_css_length($customAttributes[$dimension]);
+            }
+        }
 
         if (empty($customAttributes['width'])) {
             $customAttributes['width'] = !empty($plgSettings->enableEmbedResizeWidth) ? esc_attr($plgSettings->enableEmbedResizeWidth) : 600;
@@ -757,10 +767,10 @@ KAMAL;
                 }
                 unset($serviceProviderUrls, $serviceProviderClassName);
             }
-            self::$embera_instance = new Embera(self::get_embera_settings(), self::get_collection());
+            self::$embera_instance = new Embera(self::get_embera_settings(), self::get_collection(), new WPRemoteHttpClient(self::get_embera_settings()));
         } else {
             // Re-instantiate Embera with new settings since setConfig does not exist
-            self::$embera_instance = new Embera(self::get_embera_settings(), self::get_collection());
+            self::$embera_instance = new Embera(self::get_embera_settings(), self::get_collection(), new WPRemoteHttpClient(self::get_embera_settings()));
         }
         return self::$embera_instance;
     }
@@ -1524,6 +1534,11 @@ KAMAL;
 
         $attributes = wp_parse_args($attributes, $default);
 
+        // Width/height are printed into inline styles; anything but a plain
+        // length falls back to the site default.
+        $attributes['width']  = Helper::sanitize_css_length($attributes['width'], $default['width']);
+        $attributes['height'] = Helper::sanitize_css_length($attributes['height'], $default['height']);
+
         $url = preg_replace(
             '/(\[' . EMBEDPRESS_SHORTCODE . '(?:\]|.+?\])|\[\/' . EMBEDPRESS_SHORTCODE . '\])/i',
             "",
@@ -1722,11 +1737,15 @@ KAMAL;
 
         $atts = shortcode_atts($default, $attributes);
 
+        // Width/height are printed into inline styles; anything but a plain
+        // length falls back to the site default.
+        $atts['width']  = Helper::sanitize_css_length($atts['width'], $default['width']);
+        $atts['height'] = Helper::sanitize_css_length($atts['height'], $default['height']);
 
         $url = esc_url($atts['url']);
         if (empty($url)) return '';
 
-        $dimension = "width: {$atts['width']}px; height: {$atts['height']}px";
+        $dimension = "width: {$atts['width']}" . self::getUnit($atts['width']) . "; height: {$atts['height']}" . self::getUnit($atts['height']);
 
         $embed_content = '';
 

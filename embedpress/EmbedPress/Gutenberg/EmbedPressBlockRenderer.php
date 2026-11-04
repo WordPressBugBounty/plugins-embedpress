@@ -409,15 +409,19 @@ class EmbedPressBlockRenderer
      */
     private static function extract_legacy_pdf_config($attributes)
     {
-        $unitoption = $attributes['unitoption'] ?? 'px';
-        $width = !empty($attributes['width']) ? $attributes['width'] . $unitoption : (Helper::get_options_value('enableEmbedResizeWidth') ?: 600) . 'px';
-        $height = !empty($attributes['height']) ? $attributes['height'] . 'px' : (Helper::get_options_value('enableEmbedResizeHeight') ?: 600) . 'px';
+        // These attributes are printed into inline styles: keep the unit to
+        // px/% and the sizes to bare numbers so no extra CSS gets through.
+        $unitoption = ($attributes['unitoption'] ?? 'px') === '%' ? '%' : 'px';
+        $width_value = Helper::sanitize_css_length($attributes['width'] ?? '', '', false);
+        $height_value = Helper::sanitize_css_length($attributes['height'] ?? '', '', false);
+        $width = !empty($width_value) ? $width_value . $unitoption : (Helper::get_options_value('enableEmbedResizeWidth') ?: 600) . 'px';
+        $height = !empty($height_value) ? $height_value . 'px' : (Helper::get_options_value('enableEmbedResizeHeight') ?: 600) . 'px';
 
         $width_class = ($unitoption == '%') ? 'ep-percentage-width' : 'ep-fixed-width';
         $unit_class = ($unitoption === '%') ? 'emebedpress-unit-percent' : '';
 
-        $style_attr = ($unitoption === '%' && !empty($attributes['width']))
-            ? 'max-width:' . $attributes['width'] . '%'
+        $style_attr = ($unitoption === '%' && !empty($width_value))
+            ? 'max-width:' . $width_value . '%'
             : 'max-width:100%';
 
         $dimension = "width:$width;height:$height";
@@ -846,7 +850,8 @@ class EmbedPressBlockRenderer
         $href = $attributes['href'];
         $viewerStyle = $attributes['viewerStyle'] ?? 'modern';
         $unitoption = ($attributes['unitoption'] ?? 'px') === '%' ? '%' : 'px';
-        $width = !empty($attributes['width']) ? $attributes['width'] . $unitoption : '600px';
+        $width_value = Helper::sanitize_css_length($attributes['width'] ?? '', '', false);
+        $width = !empty($width_value) ? $width_value . $unitoption : '600px';
         $powered_by = !empty($attributes['powered_by']);
         $lightboxThumbnail = $attributes['lightboxThumbnail'] ?? '';
 
@@ -1956,8 +1961,8 @@ class EmbedPressBlockRenderer
 
         // Extract basic attributes for Calendar block
         $url = $attributes['url'] ?? '';
-        $width = $attributes['width'] ?? '600';
-        $height = $attributes['height'] ?? '600';
+        $width = Helper::sanitize_css_length($attributes['width'] ?? '', '600', false);
+        $height = Helper::sanitize_css_length($attributes['height'] ?? '', '600', false);
         $powered_by = $attributes['powered_by'] ?? false;
         $is_public = $attributes['is_public'] ?? true;
         $align = $attributes['align'] ?? 'center';

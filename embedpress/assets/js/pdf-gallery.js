@@ -92,6 +92,12 @@
         renderThumbnail: function (canvas, pdfUrl) {
             if (!window.pdfjsLib) return;
 
+            // Both initAll() and the Elementor element_ready hook render the same
+            // canvas. Two overlapping pdf.js renders on one canvas can leave it drawn
+            // vertically flipped, so render each canvas only once.
+            if (canvas.dataset.epThumbState) return;
+            canvas.dataset.epThumbState = 'rendering';
+
             canvas.setAttribute('data-loading', 'true');
 
             var loadingTask = window.pdfjsLib.getDocument(pdfUrl);
@@ -114,11 +120,13 @@
                         canvasContext: ctx,
                         viewport: viewport
                     }).promise.then(function () {
+                        canvas.dataset.epThumbState = 'done';
                         canvas.removeAttribute('data-loading');
                     });
                 });
             }).catch(function () {
                 // Show fallback placeholder
+                canvas.dataset.epThumbState = 'failed';
                 canvas.removeAttribute('data-loading');
                 canvas.style.display = 'none';
                 var wrap = canvas.parentElement;

@@ -1,6 +1,10 @@
 <?php
 namespace EmbedPress\Ends\Back\Settings;
 
+(defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
+
+
+
 use EmbedPress\Includes\Classes\Helper;
 use EmbedPress\Includes\Classes\EmbedPress_Plugin_Usage_Tracker;
 

@@ -1019,6 +1019,7 @@ jQuery(document).ready(function ($) {
 
             currentIndex = index;
             const videoId = $(items[currentIndex]).data('vid');
+            const videoSig = $(items[currentIndex]).attr('data-vid-sig');
             const videoPopup = createVideoPopup();
             const videoIframe = videoPopup.find('#videoIframe');
             const videoDescriptionContainer = videoPopup.find('#videoDescription');
@@ -1027,7 +1028,7 @@ jQuery(document).ready(function ($) {
             const prevBtn = videoPopup.find('#prevVideo');
 
             if (videoId) {
-                fetchVideoData(videoId, videoIframe, videoDescriptionContainer);
+                fetchVideoData(videoId, videoSig, videoIframe, videoDescriptionContainer);
                 videoPopup.show();
                 updateNavigationButtons(nextBtn, prevBtn, items);
 
@@ -1067,11 +1068,12 @@ jQuery(document).ready(function ($) {
         nextBtn.toggle(currentIndex < items.length - 1);
     }
 
-    function fetchVideoData(videoId, videoIframe, videoDescriptionContainer) {
+    function fetchVideoData(videoId, videoSig, videoIframe, videoDescriptionContainer) {
         const data = {
             action: 'fetch_video_description',
-            vid: videoId
-        }; 
+            vid: videoId,
+            sig: videoSig
+        };
 
         $.post(embedpressFrontendData.ajaxurl, data, function (response) {
             if (response.success) {

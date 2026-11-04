@@ -1,4 +1,12 @@
 const attributes = {
+	// Must be declared so save() markup (class + id built from these) survives a
+	// reload; otherwise the block shows "unexpected or invalid content" (#318).
+	id: {
+		type: "string"
+	},
+	clientId: {
+		type: "string"
+	},
 	url: {
 		type: 'string',
 		default: ''

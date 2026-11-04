@@ -250,6 +250,12 @@ class Embedpress_Calendar extends Widget_Base
 	protected function render()
 	{
 		$settings = $this->get_settings();
+		// Printed into inline styles; keep only plain numbers/units.
+		foreach (['embedpress_elementor_calendar_width', 'embedpress_elementor_calendar_height'] as $key) {
+			if (isset($settings[$key])) {
+				$settings[$key] = Helper::sanitize_elementor_dimension($settings[$key]);
+			}
+		}
 		$id = 'embedpress-calendar-' .esc_attr( $this->get_id());
 		$dimension = "width: " . esc_attr($settings['embedpress_elementor_calendar_width']['size']) . "px; height: " . esc_attr($settings['embedpress_elementor_calendar_height']['size']) . "px";
 

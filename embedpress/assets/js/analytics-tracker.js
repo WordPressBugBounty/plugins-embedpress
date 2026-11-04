@@ -1,6 +1,18 @@
 (function () {
     'use strict';
 
+    // Stable content ID (32-bit FNV-1a) from an embed URL. btoa() was wrong here:
+    // every https:// URL shares the first base64 chars, so distinct embeds merged,
+    // and btoa() throws on non-Latin-1 URLs (e.g. a PDF with a non-English name).
+    function hashEmbedUrl(str) {
+        var h = 0x811c9dc5;
+        for (var i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return h.toString(36);
+    }
+
     // Cookie utility functions
     function setCookie(name, value, days, isSession = false) {
         let expires = '';
@@ -309,7 +321,7 @@
                 window.location.href;
 
             // Create a hash-based ID that will be consistent for the same content
-            contentId = 'ep-' + embedType + '-' + btoa(embedUrl).replace(/[^a-zA-Z0-9]/g, '').substring(0, 10);
+            contentId = 'ep-' + embedType + '-' + hashEmbedUrl(embedUrl);
         }
 
         element.setAttribute('data-embedpress-content', contentId);

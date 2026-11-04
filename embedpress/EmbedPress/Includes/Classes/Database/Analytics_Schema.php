@@ -2,6 +2,8 @@
 
 namespace EmbedPress\Includes\Classes\Database;
 
+use EmbedPress\Includes\Classes\Helper;
+
 defined('ABSPATH') or die("No direct script access allowed.");
 
 /**
@@ -20,7 +22,7 @@ class Analytics_Schema
     /**
      * Database version for schema updates
      */
-    const DB_VERSION = '1.1.1';
+    const DB_VERSION = '1.2.0';
 
     /**
      * Create all analytics tables
@@ -41,27 +43,49 @@ class Analytics_Schema
         $tables_exist = self::check_tables_exist();
 
         if (version_compare($current_version, self::DB_VERSION, '<') || !$tables_exist) {
-
-            self::create_content_table($charset_collate);
-            self::create_views_table($charset_collate);
-            self::create_browser_info_table($charset_collate);
-            self::create_milestones_table($charset_collate);
-            self::create_referrers_table($charset_collate);
-
-            // dbDelta silently skips column additions in some MySQL/charset
-            // configurations. Apply explicit ALTER TABLE for newer columns
-            // so upgrades from older installs always pick them up.
-            self::ensure_broken_embed_columns();
-            self::ensure_browser_info_columns();
-
-            // Clean up old referrer visitor options (no longer needed)
-            self::cleanup_old_referrer_visitor_options();
-
-            // Update database version
-            update_option('embedpress_analytics_db_version', self::DB_VERSION);
-
-            // Log table creation for debugging
+            // Runs on init for every visitor, so a failed schema query must
+            // never fatal the site. If one still throws, the version stays
+            // unsaved and the upgrade retries on the next request.
+            try {
+                Helper::run_schema_queries(function () use ($charset_collate) {
+                    self::upgrade_schema($charset_collate);
+                });
+            } catch (\Throwable $e) {
+                if (defined('WP_DEBUG') && WP_DEBUG) {
+                    error_log('EmbedPress: analytics schema upgrade failed, retrying next request — ' . $e->getMessage());
+                }
+                return;
+            }
         }
+    }
+
+    /**
+     * Create/upgrade every analytics table and record the schema version.
+     *
+     * @param string $charset_collate
+     * @return void
+     */
+    private static function upgrade_schema($charset_collate)
+    {
+        // dbDelta() expects plain "CREATE TABLE name": with IF NOT EXISTS it
+        // reads the table name as "IF" and runs "DESCRIBE IF;".
+        self::create_content_table($charset_collate);
+        self::create_views_table($charset_collate);
+        self::create_browser_info_table($charset_collate);
+        self::create_milestones_table($charset_collate);
+        self::create_referrers_table($charset_collate);
+
+        // dbDelta silently skips column additions in some MySQL/charset
+        // configurations. Apply explicit ALTER TABLE for newer columns
+        // so upgrades from older installs always pick them up.
+        self::ensure_broken_embed_columns();
+        self::ensure_browser_info_columns();
+
+        // Clean up old referrer visitor options (no longer needed)
+        self::cleanup_old_referrer_visitor_options();
+
+        // Update database version
+        update_option('embedpress_analytics_db_version', self::DB_VERSION);
     }
 
     /**
@@ -211,7 +235,7 @@ class Analytics_Schema
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_content';
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        $sql = "CREATE TABLE $table_name (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             content_id varchar(255) NOT NULL,
             content_type varchar(50) NOT NULL DEFAULT 'unknown',
@@ -229,7 +253,7 @@ class Analytics_Schema
             last_check_at datetime DEFAULT NULL,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             UNIQUE KEY unique_page_embed (page_url(191), embed_type(50)),
             KEY idx_content_type (content_type),
             KEY idx_embed_type (embed_type),
@@ -256,7 +280,7 @@ class Analytics_Schema
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_views';
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        $sql = "CREATE TABLE $table_name (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             content_id varchar(255) NOT NULL,
             user_id varchar(255) DEFAULT NULL,
@@ -269,7 +293,7 @@ class Analytics_Schema
             interaction_data longtext DEFAULT NULL,
             view_duration int(11) unsigned DEFAULT 0,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             KEY idx_content_id (content_id(191)),
             KEY idx_user_id (user_id(191)),
             KEY idx_session_id (session_id(191)),
@@ -299,7 +323,7 @@ class Analytics_Schema
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_browser_info';
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        $sql = "CREATE TABLE $table_name (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             user_id varchar(255) DEFAULT NULL,
             session_id varchar(255) NOT NULL,
@@ -315,7 +339,7 @@ class Analytics_Schema
             city varchar(100) DEFAULT NULL,
             user_agent text DEFAULT NULL,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             UNIQUE KEY unique_user_fingerprint (user_id(191), browser_fingerprint(50)),
             KEY idx_user_id (user_id(191)),
             KEY idx_session_id (session_id(191)),
@@ -344,7 +368,7 @@ class Analytics_Schema
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_milestones';
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        $sql = "CREATE TABLE $table_name (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             milestone_type enum('total_views', 'total_embeds', 'daily_views', 'monthly_views') NOT NULL,
             milestone_value bigint(20) unsigned NOT NULL,
@@ -352,7 +376,7 @@ class Analytics_Schema
             is_notified tinyint(1) DEFAULT 0,
             achieved_at datetime DEFAULT CURRENT_TIMESTAMP,
             notified_at datetime DEFAULT NULL,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             KEY idx_milestone_type (milestone_type),
             KEY idx_milestone_value (milestone_value),
             KEY idx_is_notified (is_notified),
@@ -376,7 +400,7 @@ class Analytics_Schema
 
         $table_name = $wpdb->prefix . 'embedpress_analytics_referrers';
 
-        $sql = "CREATE TABLE IF NOT EXISTS $table_name (
+        $sql = "CREATE TABLE $table_name (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             referrer_url text NOT NULL,
             referrer_domain varchar(255) NOT NULL,
@@ -393,7 +417,7 @@ class Analytics_Schema
             last_visit datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             created_at datetime DEFAULT CURRENT_TIMESTAMP,
             updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
+            PRIMARY KEY  (id),
             UNIQUE KEY unique_referrer_url (referrer_url(191)),
             KEY idx_referrer_domain (referrer_domain(191)),
             KEY idx_referrer_source (referrer_source),

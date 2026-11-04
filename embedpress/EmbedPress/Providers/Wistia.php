@@ -272,6 +272,12 @@ class Wistia extends ProviderAdapter implements ProviderInterface
 
     public function fakeDynamicResponse($embed, $options = [])
     {
+        // This filter runs for every block on the page. Only act on a URL this
+        // provider handles; otherwise return the embed untouched so we don't
+        // overwrite another block's output.
+        if (empty($options['url']) || !$this->validateUrl(new Url($options['url']))) {
+            return $embed;
+        }
         $options = $this->getMergedOptions($options);
         return $this->buildEmbedHtml($options);
     }

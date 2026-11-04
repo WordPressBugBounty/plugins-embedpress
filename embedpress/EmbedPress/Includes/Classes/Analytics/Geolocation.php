@@ -179,19 +179,13 @@ class Geolocation
 
     /**
      * Best-effort public client IP. Only consulted when a remote lookup is allowed.
+     * Proxy headers are trusted only behind embedpress_trust_proxy_headers, see
+     * Data_Collector::client_ip().
      */
     public static function client_ip(): string
     {
-        foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'REMOTE_ADDR'] as $key) {
-            if (empty($_SERVER[$key])) {
-                continue;
-            }
-            $candidate = trim(explode(',', sanitize_text_field(wp_unslash($_SERVER[$key])))[0]);
-            if (filter_var($candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                return $candidate;
-            }
-        }
-        return '';
+        $ip = Data_Collector::client_ip();
+        return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) ? $ip : '';
     }
 
     /**

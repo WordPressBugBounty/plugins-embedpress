@@ -1,4 +1,6 @@
 <?php
+(defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
+
 /*
  * Side of the settings page
  * all undefined vars like $template etc come from the main template

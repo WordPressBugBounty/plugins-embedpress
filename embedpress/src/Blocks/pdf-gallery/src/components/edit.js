@@ -99,9 +99,19 @@ function ensurePdfjsLoaded(callback) {
     pdfjsLoadPromise.then(callback);
 }
 
+// PDFs whose thumbnail render is in flight or done, keyed by URL
+var epThumbInFlight = {};
+
 function renderPdfThumbnail(canvas, pdfUrl, onRendered) {
+    // The effect re-runs on every pdfItems change. Claim the PDF before any async
+    // work so a re-run can't start a second render of the same item.
+    if (epThumbInFlight[pdfUrl]) return;
+    epThumbInFlight[pdfUrl] = true;
+    function release() { delete epThumbInFlight[pdfUrl]; }
+
     ensurePdfjsLoaded(function (ok) {
         if (!ok || !window.pdfjsLib) {
+            release();
             console.error('[EP PDF Gallery] PDF.js not available, cannot render:', pdfUrl);
             return;
         }
@@ -115,19 +125,27 @@ function renderPdfThumbnail(canvas, pdfUrl, onRendered) {
                 scale = Math.max(scale, 1);
                 var viewport = page.getViewport({ scale: scale });
 
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-                var ctx = canvas.getContext('2d');
-                page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function () {
+                // Render off-screen in this document: PDF.js registers the PDF's fonts
+                // here, and the block's canvas lives in the editor iframe, which can't see them.
+                var offscreen = document.createElement('canvas');
+                offscreen.width = viewport.width;
+                offscreen.height = viewport.height;
+                page.render({ canvasContext: offscreen.getContext('2d'), viewport: viewport }).promise.then(function () {
+                    canvas.width = offscreen.width;
+                    canvas.height = offscreen.height;
+                    canvas.getContext('2d').drawImage(offscreen, 0, 0);
                     canvas.dataset.rendered = pdfUrl;
-                    if (onRendered) onRendered(canvas);
+                    if (onRendered) onRendered(offscreen);
                 }).catch(function (err) {
+                    release();
                     console.error('[EP PDF Gallery] Page render failed:', err);
                 });
             }).catch(function (err) {
+                release();
                 console.error('[EP PDF Gallery] getPage failed:', err);
             });
         }).catch(function (err) {
+            release();
             console.error('[EP PDF Gallery] getDocument failed:', err);
         });
     });
@@ -262,10 +280,21 @@ function Edit(props) {
 
                 // No cache — render client-side and upload
                 renderPdfThumbnail(canvas, item.url, function (renderedCanvas) {
+                    // A failed upload drops the claim, or a re-mounted canvas (e.g. after a
+                    // layout switch) would stay blank for this PDF until reload.
+                    function release() { delete epThumbInFlight[item.url]; }
                     var result = uploadPdfThumbnail(renderedCanvas, item.url, item.fileName, item.id);
-                    if (result) {
-                        result.then(applyThumbnail);
+                    if (!result) {
+                        release();
+                        return;
                     }
+                    result.then(function (thumbData) {
+                        if (!thumbData) {
+                            release();
+                            return;
+                        }
+                        applyThumbnail(thumbData);
+                    });
                 });
             });
         });

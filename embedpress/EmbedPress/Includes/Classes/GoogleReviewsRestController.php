@@ -56,7 +56,10 @@ class GoogleReviewsRestController
         register_rest_route(self::NS, '/google-reviews/place-counts', [
             'methods'             => 'GET',
             'callback'            => [__CLASS__, 'place_counts'],
-            'permission_callback' => [__CLASS__, 'can_edit'],
+            // Paid lookup: hits the managed Google Places proxy, so gate it on
+            // can_use_paid() like /search and /preview, not the Contributor-level
+            // can_edit().
+            'permission_callback' => [__CLASS__, 'can_use_paid'],
             'args'                => [
                 'place_ids' => ['type' => 'string', 'required' => true],
             ],
@@ -347,9 +350,39 @@ class GoogleReviewsRestController
         // arbitrary paid lookups.
         $ids = array_slice(array_values($ids), 0, 10);
 
-        $counts = GoogleReviewsRenderer::managed_place_counts($ids);
-        if (is_wp_error($counts)) {
-            return new WP_REST_Response(['counts' => (object) []], 200);
+        // BACKEND GUARD: the counts run through the managed EmbedPress proxy.
+        // Refuse when the site is NOT connected, exactly as search() does, so a
+        // direct REST call can't spend the managed API budget without a
+        // connection. A user with their own key never reaches this route.
+        if (GoogleReviewsManaged::get_auth() === []) {
+            return new WP_Error(
+                'embedpress_gr_not_connected',
+                __('Connect to the EmbedPress API to look up place details.', 'embedpress'),
+                ['status' => 403]
+            );
+        }
+
+        // Serve counts from a short per-place cache and only fetch the ones we
+        // don't already have, so repeated hydration doesn't re-hit the proxy.
+        $counts  = [];
+        $missing = [];
+        foreach ($ids as $id) {
+            $cached = get_transient('embedpress_gr_counts_' . md5($id));
+            if (is_array($cached)) {
+                $counts[$id] = $cached;
+            } else {
+                $missing[] = $id;
+            }
+        }
+
+        if ($missing) {
+            $fetched = GoogleReviewsRenderer::managed_place_counts($missing);
+            if (!is_wp_error($fetched) && is_array($fetched)) {
+                foreach ($fetched as $id => $row) {
+                    $counts[$id] = $row;
+                    set_transient('embedpress_gr_counts_' . md5($id), $row, 6 * HOUR_IN_SECONDS);
+                }
+            }
         }
 
         return new WP_REST_Response(['counts' => (object) $counts], 200);

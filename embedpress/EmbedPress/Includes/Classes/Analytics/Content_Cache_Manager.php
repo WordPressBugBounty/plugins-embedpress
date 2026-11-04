@@ -2,6 +2,10 @@
 
 namespace EmbedPress\Includes\Classes\Analytics;
 
+(defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
+
+
+
 /**
  * Content Cache Manager
  * 

@@ -47,9 +47,17 @@ class Helper
 
 	public function ajax_video_popup_description()
 	{
-		if (isset($_POST['vid'])) {
+		$vid = isset($_POST['vid']) ? sanitize_text_field(wp_unslash($_POST['vid'])) : '';
+		$sig = isset($_POST['sig']) ? sanitize_text_field(wp_unslash($_POST['sig'])) : '';
+
+		// Public (nopriv) endpoint: only fetch a video the site itself rendered.
+		// Each gallery item carries an HMAC of its id; refuse anything else.
+		if (!self::verify_yt_video_sig($sig, $vid)) {
+			wp_send_json_error(['error' => 'Invalid request.'], 403);
+		}
+
+		if ($vid !== '') {
 			$api_key = self::get_api_key();
-			$vid = sanitize_text_field($_POST['vid']);
 
 			$video_data = Helper::get_youtube_video_data($api_key, $vid);
 
@@ -2024,6 +2032,86 @@ class Helper
 	}
 
 	/**
+	 * Run schema work (dbDelta + ALTERs) with mysqli in WordPress's default
+	 * error mode.
+	 *
+	 * WordPress turns mysqli exceptions off when it connects, and dbDelta()
+	 * depends on that: it probes each table with DESCRIBE and treats a failed
+	 * query as "table missing". Some hosts and plugins switch mysqli back to
+	 * exception mode, which turns that probe into an uncaught
+	 * mysqli_sql_exception on init and takes the whole site down. The caller's
+	 * mode is restored afterwards.
+	 *
+	 * @param callable $callback
+	 * @return mixed The callback's return value.
+	 */
+	public static function run_schema_queries(callable $callback)
+	{
+		if (!class_exists('mysqli_driver')) {
+			return $callback();
+		}
+
+		$driver = new \mysqli_driver();
+		$mode   = $driver->report_mode;
+		mysqli_report(MYSQLI_REPORT_OFF);
+		try {
+			return $callback();
+		} finally {
+			mysqli_report($mode);
+		}
+	}
+
+	/**
+	 * Reduce a user-supplied width/height to a bare CSS length.
+	 *
+	 * Shortcode, block and Elementor dimensions end up inside inline `style`
+	 * attributes. esc_attr() stops a quote breakout but not a `;`, so a value
+	 * such as `100%;position:fixed;inset:0` would add real declarations for
+	 * anyone who can edit a post. Anything that is not a number with an
+	 * optional unit falls back to $default.
+	 *
+	 * @param mixed  $value
+	 * @param string $default     Returned when $value is not a plain length.
+	 * @param bool   $allow_units False accepts a bare number only, for callers
+	 *                            that append their own unit.
+	 * @return string
+	 */
+	public static function sanitize_css_length($value, $default = '', $allow_units = true)
+	{
+		if (is_int($value) || is_float($value)) {
+			$value = (string) $value;
+		}
+		if (!is_string($value)) {
+			return (string) $default;
+		}
+
+		$value   = trim($value);
+		$pattern = $allow_units ? '/^\d+(?:\.\d+)?(?:px|%|vw|vh|em|rem)?$/i' : '/^\d+(?:\.\d+)?$/';
+
+		return preg_match($pattern, $value) ? $value : (string) $default;
+	}
+
+	/**
+	 * Sanitize an Elementor slider setting (`['size' => …, 'unit' => …]`) that
+	 * is printed as a width/height. Widget settings are saved as JSON by
+	 * anyone who can edit the post, so they get the same treatment as
+	 * shortcode attributes.
+	 *
+	 * @param mixed    $setting
+	 * @param string[] $allowed_units The first entry is the fallback unit.
+	 * @return array
+	 */
+	public static function sanitize_elementor_dimension($setting, $allowed_units = ['px', '%'])
+	{
+		$setting         = is_array($setting) ? $setting : [];
+		$setting['size'] = self::sanitize_css_length($setting['size'] ?? '', '', false);
+		$unit            = $setting['unit'] ?? '';
+		$setting['unit'] = in_array($unit, $allowed_units, true) ? $unit : $allowed_units[0];
+
+		return $setting;
+	}
+
+	/**
 	 * Sign the YouTube pagination params the server itself rendered.
 	 *
 	 * The public pagination endpoints (AJAX `youtube_rest_api` and REST
@@ -2061,6 +2149,33 @@ class Helper
 			return false;
 		}
 		return hash_equals(self::yt_page_sig($playlist_id, $page_token, $page_size), $sig);
+	}
+
+	/**
+	 * HMAC for a single video id, emitted on each gallery item that opens the
+	 * description popup. `fetch_video_description` is a nopriv AJAX endpoint, so
+	 * a capability check is not an option; it verifies this signature instead and
+	 * refuses any id the site did not render, so a logged-out visitor can't spend
+	 * the site's YouTube API quota or write a cache row for an arbitrary id.
+	 */
+	public static function yt_video_sig($video_id)
+	{
+		return hash_hmac('sha256', 'ep-yt-video|' . (string) $video_id, wp_salt('nonce'));
+	}
+
+	/**
+	 * Verify a signature from yt_video_sig() and the shape of the id. Must pass
+	 * before any outbound API request or transient write.
+	 */
+	public static function verify_yt_video_sig($sig, $video_id)
+	{
+		if (!is_string($sig) || !preg_match('/^[a-f0-9]{64}$/', $sig)) {
+			return false;
+		}
+		if (!is_string($video_id) || !preg_match('/^[A-Za-z0-9_-]{11}$/', $video_id)) {
+			return false;
+		}
+		return hash_equals(self::yt_video_sig($video_id), $sig);
 	}
 
 

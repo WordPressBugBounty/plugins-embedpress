@@ -110,7 +110,7 @@ class YoutubeLayout
                 continue;
             }
             ?>
-            <div class="item" data-vid="<?php echo $vid; ?>">
+            <div class="item" data-vid="<?php echo $vid; ?>" data-vid-sig="<?php echo esc_attr(Helper::yt_video_sig($vid)); ?>">
                 <div class="thumb" style="background: <?php echo "url({$thumbnail}) no-repeat center"; ?>">
                     <div class="play-icon">
                         <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS. 'images/youtube.svg'); ?>" alt="">
@@ -153,7 +153,7 @@ class YoutubeLayout
                 continue;
             }
             ?>
-            <div class="item" data-vid="<?php echo $vid; ?>">
+            <div class="item" data-vid="<?php echo $vid; ?>" data-vid-sig="<?php echo esc_attr(Helper::yt_video_sig($vid)); ?>">
                 <div class="thumb" style="background: <?php echo "url({$thumbnail}) no-repeat center"; ?>">
                     <div class="play-icon">
                         <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS. 'images/youtube.svg'); ?>" alt="">

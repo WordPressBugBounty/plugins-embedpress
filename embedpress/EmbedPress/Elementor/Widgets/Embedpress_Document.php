@@ -590,6 +590,12 @@ class Embedpress_Document extends Widget_Base
     protected function render()
     {
         $settings = $this->get_settings();
+        // Printed into inline styles; keep only plain numbers/units.
+        foreach (['embedpress_elementor_document_width', 'embedpress_elementor_document_height'] as $key) {
+            if (isset($settings[$key])) {
+                $settings[$key] = Helper::sanitize_elementor_dimension($settings[$key]);
+            }
+        }
 
 		Helper::get_enable_settings_data_for_scripts($settings);
 

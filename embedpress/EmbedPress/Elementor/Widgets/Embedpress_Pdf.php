@@ -1165,6 +1165,7 @@ class Embedpress_Pdf extends Widget_Base
         ?>
         <div class="embedpress-document-embed ose-document ep-doc-<?php echo esc_attr(md5('embedpress-pdf-' . $client_id)); ?>"
              style="max-width: <?php echo esc_attr($maxWidth); ?>; <?php echo esc_attr($alignStyle); ?>"
+             data-emid="<?php echo esc_attr('embedpress-pdf-' . $client_id); ?>"
              data-embed-type="PDF"<?php echo $stats_attrs; // phpcs:ignore -- attrs are pre-escaped in helper ?>>
             <div class="ep-pdf-thumbnail-card" style="display:inline-block;text-align:center;max-width:100%;cursor:pointer;">
                 <div class="ep-pdf-thumbnail-wrap"
@@ -1207,6 +1208,7 @@ class Embedpress_Pdf extends Widget_Base
         $stats_attrs = $this->get_stats_optout_attrs($settings);
         ?>
         <div class="embedpress-document-embed ose-document ep-doc-<?php echo esc_attr(md5('embedpress-pdf-' . $client_id)); ?>"
+             data-emid="<?php echo esc_attr('embedpress-pdf-' . $client_id); ?>"
              data-embed-type="PDF"<?php echo $stats_attrs; // phpcs:ignore -- attrs are pre-escaped in helper ?>>
             <div class="ep-pdf-thumbnail-wrap"
                  data-pdf-url="<?php echo esc_url($url); ?>"
@@ -1227,6 +1229,12 @@ class Embedpress_Pdf extends Widget_Base
     public function render()
     {
         $settings = $this->get_settings();
+        // Printed into inline styles; keep only plain numbers/units.
+        foreach (['embedpress_elementor_document_width', 'embedpress_elementor_document_height'] as $key) {
+            if (isset($settings[$key])) {
+                $settings[$key] = Helper::sanitize_elementor_dimension($settings[$key]);
+            }
+        }
 
 		Helper::get_enable_settings_data_for_scripts($settings);
 

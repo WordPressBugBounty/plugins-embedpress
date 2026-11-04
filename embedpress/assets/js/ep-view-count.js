@@ -7,7 +7,9 @@
  *
  *      👁 N views   ⤓ M downloads
  *
- * Views are self-recorded on first paint (session-deduped server-side).
+ * Views are self-recorded on first paint (one per visitor per day server-side).
+ * Writes carry the wrapper's server-rendered data-ep-vc-sig; the endpoints
+ * refuse a content id the site didn't render with a badge.
  * Downloads are recorded when the bundled PDF.js viewer posts a
  * {source:'embedpress-pdf-viewer', type:'download'} message from inside its
  * iframe — i.e., when the visitor clicks Save/Download/Open from the PDF.js
@@ -53,6 +55,26 @@
             || el.getAttribute('data-src')
             || el.getAttribute('href')
             || '';
+    }
+
+    // URL reported as embed_url. Lightbox/trigger embeds have no inline iframe,
+    // so getEmbedUrl() is empty for them; use the thumbnail's data-pdf-url
+    // instead. Kept separate from getEmbedUrl() because that one feeds
+    // deriveContentId(), and changing it would re-key existing counts.
+    function getTrackedUrl(el) {
+        var url = getEmbedUrl(el);
+        if (url) return url;
+        var thumb = el.querySelector('[data-pdf-url]');
+        return (thumb && thumb.getAttribute('data-pdf-url')) || '';
+    }
+
+    // The embed a viewer iframe belongs to. The shared PDF lightbox iframe sits
+    // under <body>, so ep-pdf-lightbox.js stores the embed that opened it on
+    // the iframe; inline viewers are found by walking up to their wrapper.
+    function embedFromFrame(frame) {
+        if (!frame) return null;
+        if (frame.epOwnerEmbed && frame.epOwnerEmbed.isConnected) return frame.epOwnerEmbed;
+        return frame.closest('[data-embed-type]');
     }
 
     // A source-id is only usable if it actually identifies the embed. Blocks
@@ -300,7 +322,7 @@
         processed.add(el);
 
         var contentId = deriveContentId(el, embedType);
-        var embedUrl  = getEmbedUrl(el);
+        var embedUrl  = getTrackedUrl(el);
         contentIdIndex[contentId] = el;
 
         if (viewAllowed(el) && cfg.trackUrl) {
@@ -308,7 +330,8 @@
                 content_id: contentId,
                 session_id: sessionId,
                 embed_type: embedType,
-                embed_url: embedUrl
+                embed_url: embedUrl,
+                vc_sig: el.getAttribute('data-ep-vc-sig')
             }).then(function (count) {
                 if (count === null) return getJson(cfg.restUrl, contentId);
                 return count;
@@ -356,7 +379,9 @@
         var detail = ev && ev.detail;
         if (!detail || !detail.contentId) return;
         var el = contentIdIndex[detail.contentId];
-        if (!el || !cfg.restUrl) return;
+        // Same per-embed gate as processElement(): the tracker fires this for
+        // every embed it sees, including ones with the view counter turned off.
+        if (!el || !cfg.restUrl || !viewAllowed(el)) return;
         getJson(cfg.restUrl, detail.contentId).then(function (c) {
             if (c !== null) setViewCount(el, c);
         });
@@ -383,15 +408,23 @@
         // identity stable across the viewer's internal reloads/bfcache, so we
         // fall back to matching the viewer iframe by its own `file=` src — the
         // most reliable cross-browser signal — before the host-URL fallback.
+        // The flipbook posts from a blank frame nested inside its viewer iframe,
+        // so also accept the iframe whose window is the sender's parent. An
+        // exact match still wins over a parent match.
         var sourceFrame = null;
         try {
+            var sourceParent = ev.source && ev.source.parent !== ev.source ? ev.source.parent : null;
+            var parentFrame = null;
             var frames = document.getElementsByTagName('iframe');
             for (var i = 0; i < frames.length; i++) {
-                if (frames[i].contentWindow === ev.source) { sourceFrame = frames[i]; break; }
+                var win = frames[i].contentWindow;
+                if (win === ev.source) { sourceFrame = frames[i]; break; }
+                if (!parentFrame && sourceParent && win === sourceParent) parentFrame = frames[i];
             }
+            if (!sourceFrame) sourceFrame = parentFrame;
         } catch (e) { /* cross-origin — try fallbacks below */ }
 
-        var el = sourceFrame ? sourceFrame.closest('[data-embed-type]') : null;
+        var el = embedFromFrame(sourceFrame);
 
         // Firefox fallback: the message carries the viewer's own href, whose
         // `file=` param identifies the PDF. Match the iframe whose src points
@@ -419,7 +452,7 @@
                             var iu = new URL(isrc, window.location.href);
                             var ifile = iu.searchParams.get('file');
                             if (ifile && decodeURIComponent(ifile) === target) {
-                                el = iframes[k].closest('[data-embed-type]');
+                                el = embedFromFrame(iframes[k]);
                             }
                         } catch (e2) { /* skip this iframe */ }
                     }
@@ -438,7 +471,7 @@
 
         var embedType = el.getAttribute('data-embed-type');
         var contentId = el.getAttribute('data-embedpress-content') || deriveContentId(el, embedType);
-        var embedUrl  = getEmbedUrl(el);
+        var embedUrl  = getTrackedUrl(el);
 
         // Optimistically bump the visible count NOW so it feels instant — the
         // flipbook's watermark/blob download and the REST round-trip can take a
@@ -452,7 +485,8 @@
             content_id: contentId,
             session_id: sessionId,
             embed_type: embedType,
-            embed_url: embedUrl
+            embed_url: embedUrl,
+            vc_sig: el.getAttribute('data-ep-vc-sig')
         }).then(function (count) {
             if (count === null) return;
             setDownloadCount(el, count);

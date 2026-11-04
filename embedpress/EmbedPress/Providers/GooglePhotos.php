@@ -309,7 +309,12 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
 
     public function fakeDynamicResponse($html, $params)
     {
- 
+        // This filter runs for every block on the page. Only act on a URL this
+        // provider handles; otherwise return the HTML untouched so we don't
+        // overwrite another block's output.
+        if (empty($params['url']) || !$this->validateUrl(new Url($params['url']))) {
+            return $html;
+        }
 
         $src_url = urldecode($params['url']);
 

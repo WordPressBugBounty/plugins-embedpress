@@ -1085,21 +1085,33 @@ class Data_Collector
      */
     private function get_user_ip()
     {
-        $ip_keys = ['HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP', 'REMOTE_ADDR'];
+        return self::client_ip();
+    }
 
-        foreach ($ip_keys as $key) {
-            if (!empty($_SERVER[$key])) {
-                $ip = $_SERVER[$key];
-                if (strpos($ip, ',') !== false) {
-                    $ip = trim(explode(',', $ip)[0]);
-                }
-                if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
-                    return $ip;
+    /**
+     * The visitor IP every analytics path uses (stored rows, geolocation, the
+     * public-write throttle), so they can't disagree.
+     *
+     * REMOTE_ADDR is the only address the server sets itself. CF-Connecting-IP,
+     * X-Forwarded-For and friends are client-controlled and spoofable, so read
+     * them only when the site is behind a trusted proxy and opts in via this filter.
+     *
+     * @return string
+     */
+    public static function client_ip()
+    {
+        if (apply_filters('embedpress_trust_proxy_headers', false)) {
+            foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP'] as $key) {
+                if (!empty($_SERVER[$key])) {
+                    $ip = trim(explode(',', sanitize_text_field(wp_unslash($_SERVER[$key])))[0]);
+                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                        return $ip;
+                    }
                 }
             }
         }
 
-        return isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+        return isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
     }
 
     /**

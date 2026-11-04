@@ -70,6 +70,12 @@
         renderThumbnail: function (canvas, pdfUrl) {
             if (!window.pdfjsLib) return;
 
+            // Both initAll() and the Elementor element_ready hook render the same
+            // canvas. Two overlapping pdf.js renders on one canvas can leave it drawn
+            // vertically flipped, so render each canvas only once.
+            if (canvas.dataset.epThumbState) return;
+            canvas.dataset.epThumbState = 'rendering';
+
             canvas.setAttribute('data-loading', 'true');
 
             var loadingTask = window.pdfjsLib.getDocument(pdfUrl);
@@ -88,10 +94,12 @@
                         canvasContext: ctx,
                         viewport: viewport
                     }).promise.then(function () {
+                        canvas.dataset.epThumbState = 'done';
                         canvas.removeAttribute('data-loading');
                     });
                 });
             }).catch(function () {
+                canvas.dataset.epThumbState = 'failed';
                 canvas.removeAttribute('data-loading');
                 canvas.style.display = 'none';
                 var wrap = canvas.parentElement;
@@ -206,6 +214,10 @@
             if (!pdfUrl) return;
 
             var viewerSrc = this.buildViewerUrl(pdfUrl, viewerStyle, viewerParams);
+            // The shared lightbox iframe lives under <body>, outside every embed
+            // wrapper, so ep-view-count.js can't find the embed with closest().
+            // Remember which embed opened it so its download is credited there.
+            this.iframe.epOwnerEmbed = wrapEl.closest('[data-embed-type]');
             this.iframe.src = viewerSrc;
 
             this.lightboxEl.classList.add('ep-pdf-lightbox--open');
@@ -217,6 +229,7 @@
             if (!this.lightboxEl) return;
             this.lightboxEl.classList.remove('ep-pdf-lightbox--open');
             this.iframe.src = '';
+            this.iframe.epOwnerEmbed = null;
             document.body.style.overflow = '';
             this.isOpen = false;
         },

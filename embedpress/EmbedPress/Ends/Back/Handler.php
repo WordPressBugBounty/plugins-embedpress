@@ -7,6 +7,7 @@ use EmbedPress\Ends\Handler as EndHandlerAbstract;
 use EmbedPress\Shortcode;
 use Embera\Embera;
 use EmbedPress\Includes\Classes\Helper;
+use EmbedPress\Includes\Classes\WPRemoteHttpClient;
 
 (defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
 
@@ -408,7 +409,7 @@ class Handler extends EndHandlerAbstract
                     Shortcode::addServiceProvider($serviceProviderClassName, $serviceProviderUrls);
                 }
             }
-            $embera = new Embera([], Shortcode::get_collection());
+            $embera = new Embera([], Shortcode::get_collection(), new WPRemoteHttpClient([]));
 
             $urlInfo = $embera->getUrlData($response['url']);
             if (isset($urlInfo[$response['url']]) && $urlInfo[$response['url']]['provider_name']) {
