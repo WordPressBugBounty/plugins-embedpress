@@ -168,13 +168,14 @@
     border-left-color: #5b4e96;
 }
 
-/* Halloween 2026 */
-.halloween_2026_notice {
-    padding: 15px 0;
+/* Black Friday 2026 — Figma: Black-Friday-2026 → Admin Notice EmbedPress (node 723-9094). */
+.bfcm_2026_notice {
+    /* WordPress already pads dismissible notices 8px top/bottom; this lands the bar on Figma's 80px. */
+    padding: 2.5px 0;
     font-family: "Inter", sans-serif;
 }
 
-.halloween_2026_notice p.notice-message {
+.bfcm_2026_notice p.notice-message {
     margin: 0 0 10px;
     padding: 0;
     font-size: 14px;
@@ -184,20 +185,20 @@
     text-transform: none;
 }
 
-.halloween_2026_notice p.notice-message strong {
+.bfcm_2026_notice p.notice-message strong {
     font-weight: 600;
 }
 
-.halloween_2026_notice p.notice-message .notice-emoji {
+.bfcm_2026_notice p.notice-message .notice-emoji {
     display: inline-block;
     margin-right: 2px;
 }
 
-.halloween_2026_notice .notice-links {
+.bfcm_2026_notice .notice-links {
     gap: 12px;
 }
 
-.halloween_2026_notice a.button.button-primary {
+.bfcm_2026_notice a.button.button-primary {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
@@ -212,24 +213,33 @@
     color: #ffffff;
 }
 
-.halloween_2026_notice a.button.button-primary:hover,
-.halloween_2026_notice a.button.button-primary:focus {
+.bfcm_2026_notice a.button.button-primary:hover,
+.bfcm_2026_notice a.button.button-primary:focus {
     background-color: #4141b5;
     color: #ffffff;
 }
 
-.halloween_2026_notice .embedpress-notice-dismiss-button {
+.bfcm_2026_notice .embedpress-notice-dismiss-button {
     color: #424242;
 }
 
-div#wpnotice-embedpress-_halloween_2026_notice {
+div#wpnotice-embedpress-_bfcm_2026_notice {
     gap: 44px !important;
     padding-left: 40px;
     border-left: 3px solid #5252DC;
 }
 
+div#wpnotice-embedpress-_bfcm_2026_notice .wpnotice-thumbnail-wrapper {
+    flex: none;
+}
+
+div#wpnotice-embedpress-_bfcm_2026_notice .wpnotice-thumbnail-wrapper img {
+    width: 181px;
+    height: auto;
+}
+
 @media screen and (max-width: 767px) {
-    div#wpnotice-embedpress-_halloween_2026_notice {
+    div#wpnotice-embedpress-_bfcm_2026_notice {
         display: none !important;
     }
 }

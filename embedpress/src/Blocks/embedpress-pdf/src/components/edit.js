@@ -612,7 +612,7 @@ function Edit(props) {
 
 		// Button / Link / Text modes: show trigger element in editor
 		if ((displayMode === 'button' || displayMode === 'link' || displayMode === 'text') && mime === 'application/pdf') {
-			const label = triggerText || 'View PDF';
+			const label = triggerText || __('View PDF', 'embedpress');
 
 			const triggerStyle = {};
 			if (triggerColor) triggerStyle.color = triggerColor;

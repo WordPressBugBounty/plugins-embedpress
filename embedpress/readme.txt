@@ -1,4 +1,4 @@
-=== EmbedPress ===
+=== EmbedPress – PDF Embedder, 3D PDF FlipBook, Google Reviews, YouTube Videos, Upload & Embed PDF documents ===
 Contributors: EmbedPress, asif2bd, re_enter_rupok, wpdevteam, seakashdiu, alimuzzamanalim
 Author: WPDeveloper
 Author URI: https://wpdeveloper.com
@@ -6,7 +6,7 @@ Tags: embed, embed YouTube, embed PDF, Google Docs, Social Feeds
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 5.6
-Stable tag: 4.7.2
+Stable tag: 4.7.3
 License: GPLv3 or later
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -407,6 +407,14 @@ Some admin screens load images from embedpress.com and cloud.zoobbe.com (What's 
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
+
+= [4.7.3] – 2026-11-16 =
+- Fixed: Passwords of protected embeds can no longer be guessed through site search (security fix).
+- Fixed: SmugMug gallery links now show a gallery card instead of a blank box.
+- Fixed: Google Reviews no longer outputs review markup that Google Search Console reported as invalid.
+- Fixed: PHP 8.4 no longer shows deprecation notices from the embed library.
+- Fixed: The default "View PDF" label of the PDF button and link can now be translated, including with WPML.
+- Few minor bug fixes and improvements.
 
 = [4.7.2] – 2026-11-04 =
 - Fixed: oEmbed discovery could be pointed at internal addresses on the server (security fix).

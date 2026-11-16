@@ -173,9 +173,11 @@ const attributes = {
         type: "string",
         default: 'left',
     },
+    // Empty = default label. save() writes the untranslated "View PDF" and
+    // EmbedPressBlockRenderer localizes it at render (#376).
     triggerText: {
         type: "string",
-        default: 'View PDF',
+        default: '',
     },
     triggerColor: {
         type: "string",

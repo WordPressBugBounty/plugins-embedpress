@@ -11,6 +11,7 @@ use EmbedPress\Providers\TikTok;
 use EmbedPress\Providers\Spreaker;
 use EmbedPress\Providers\Wrapper;
 use EmbedPress\Providers\GooglePhotos;
+use EmbedPress\Providers\Smugmug;
 
 class Feature_Enhancer
 {
@@ -156,6 +157,18 @@ class Feature_Enhancer
 			$google_photos = new GooglePhotos($url, $atts);
 
 			if ($google_photos->validateUrl($google_photos->getUrl(false))) {
+				return true;
+			}
+		}
+
+		// SmugMug galleries: WP core's oEmbed list matches every *.smugmug.com
+		// URL and passes SmugMug's album iframe through, but that widget now
+		// renders an empty page. Route galleries to our provider, which swaps
+		// it for a gallery card. Photo pages and CDN images (both carry an
+		// "/i-<key>" segment) keep the core path. See #345.
+		if (strpos($url, 'smugmug.com/') !== false && strpos($url, '/i-') === false) {
+			$smugmug = new Smugmug($url, $atts);
+			if ($smugmug->validateUrl($smugmug->getUrl(false))) {
 				return true;
 			}
 		}

@@ -42,12 +42,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/WPDevelopers/Embera.git",
-                "reference": "616e54e80a49eb992bc067c34d1e0ab65324b09b"
+                "reference": "c7fbe172e54efd012a17e74683dac8adb90a8c0d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WPDevelopers/Embera/zipball/616e54e80a49eb992bc067c34d1e0ab65324b09b",
-                "reference": "616e54e80a49eb992bc067c34d1e0ab65324b09b",
+                "url": "https://api.github.com/repos/WPDevelopers/Embera/zipball/c7fbe172e54efd012a17e74683dac8adb90a8c0d",
+                "reference": "c7fbe172e54efd012a17e74683dac8adb90a8c0d",
                 "shasum": ""
             },
             "require": {
@@ -62,9 +62,9 @@
             "suggest": {
                 "ext-curl": "Fetch data using curl instead of using file_get_contents"
             },
-            "time": "2025-06-29T09:13:30+00:00",
+            "time": "2026-11-15T06:30:54+00:00",
             "type": "library",
-            "installation-source": "source",
+            "installation-source": "dist",
             "autoload": {
                 "psr-4": {
                     "Embera\\": "src/Embera"
@@ -125,6 +125,6 @@
             "install-path": "../wpdevelopers/embera"
         }
     ],
-    "dev": true,
+    "dev": false,
     "dev-package-names": []
 }

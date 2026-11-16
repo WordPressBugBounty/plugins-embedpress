@@ -128,62 +128,83 @@ trait Shared
             ],
         ];
 
-        $notices->add(
-            'review',
-            $_review_notice,
-            [
-                'start'       => $notices->strtotime('+15 day'),
-                // No automatic recurrence: "Never show again" / "I already did" /
-                // the close button dismiss permanently (per-user meta), and
-                // "Maybe Later" snoozes once (the library re-shows it for a short
-                // window, then it stays expired).
-                'recurrence'  => false,
-                'dismissible' => true,
-                // Static marker, NOT EMBEDPRESS_VERSION: a version-tied refresh
-                // re-armed this notice on every release. Changing this value
-                // resets the schedule once (migrating stored queues off the old
-                // 30-day recurrence); it never resets a permanent dismissal.
-                'refresh'     => self::$notice_schedule_revision,
-                'display_if'  => !$this->is_embedpress_admin_page(),
-            ]
-        );
-
-        $notices->add(
-            'optin',
-            [$this->insights, 'notice'],
-            [
-                'start'       => $notices->strtotime('+10 day'),
-                'recurrence'  => false,
-                'dismissible' => true,
-                'refresh'     => self::$notice_schedule_revision,
-                'do_action'   => 'wpdeveloper_notice_clicked_for_embedpress',
-                'display_if'  => !is_array($notices->is_installed('embedpress-pro/embedpress-pro.php')) && !$this->is_embedpress_admin_page()
-            ]
-        );
-
-        $halloween_message = '<div class="halloween_2026_notice"><p class="notice-message"><span class="notice-emoji">👻</span> <strong>Halloween Sale:</strong> Custom branding, ads, content protection, analytics and more with 250+ embed sources – now <strong>up to 35% OFF!</strong></p>
+        // Black Friday 2026 (Figma: Black-Friday-2026 → Admin Notice EmbedPress, node 723-9094).
+        $bfcm_2026_message = '<div class="bfcm_2026_notice"><p class="notice-message"><span class="notice-emoji">🛍️</span> <strong>Black Friday Sale:</strong> Embed YouTube, PDFs, Google Docs &amp; 250+ sources, with custom branding, protection &amp; analytics &ndash; <strong>now up to 40% OFF!</strong></p>
         <div class="notice-links">
-            <a class="button button-primary" href="https://embedpress.com/halloween2026/admin-notice" target="_blank">Upgrade To Pro Now</a>
-            <a class="embedpress-notice-dismiss-button dismiss-btn" data-dismiss="true" href="#" target="_blank">I Don&rsquo;t Want Any Discount</a>
+            <a class="button button-primary" href="https://embedpress.com/bfcm2026/admin-notice" target="_blank">Upgrade To Pro Now</a>
+            <a class="embedpress-notice-dismiss-button dismiss-btn" data-dismiss="true" href="#" target="_blank">I Want To Pay Full Price</a>
         </div>
         </div>';
-        $_halloween_2026_notice = [
-            'thumbnail' => $_assets_url . 'images/full-logo.svg',
-            'html'      => $halloween_message,
-        ];
+
+        // The main Dashboard screen. $pagenow also matches when WordPress
+        // lives in a subdirectory, on a multisite subsite, or when the URL
+        // carries a query string, which a REQUEST_URI comparison missed.
+        global $pagenow;
+        $is_wp_dashboard = is_admin() && !wp_doing_ajax() && $pagenow === 'index.php';
 
         $notices->add(
-            '_halloween_2026_notice',
-            $_halloween_2026_notice,
+            '_bfcm_2026_notice',
             [
-                'start'       => strtotime('14th October 2026'),
+                'thumbnail' => $_assets_url . 'images/full-logo.svg',
+                'html'      => $bfcm_2026_message,
+            ],
+            [
+                'start'       => strtotime('15th November 2026'),
                 'recurrence'  => false,
                 'dismissible' => true,
-                'refresh'     => EMBEDPRESS_VERSION,
-                "expire"      => strtotime('11:59:59pm 5th November 2026'),
-                'display_if' => !is_plugin_active('embedpress-pro/embedpress-pro.php') && ($_SERVER['REQUEST_URI'] === '/wp-admin/' || $_SERVER['REQUEST_URI'] === '/wp-admin/index.php'),
+                'expire'      => strtotime('11:59:59pm 14th December 2026'),
+                'display_if'  => !is_plugin_active('embedpress-pro/embedpress-pro.php') && $is_wp_dashboard,
             ]
         );
+
+        // The notice library shows one notice per page: the queued notice with
+        // the earliest start date that is not dismissed or expired. It does not
+        // check display_if first. The review and opt-in notices usually started
+        // long before the sale, so on most installs they took that slot and the
+        // sale notice never appeared. While the sale notice can show on this
+        // page, leave those two out for this request only. Their schedule and
+        // dismissal state are not changed, and they come back on other pages
+        // and after the sale.
+        $bfcm_2026 = $notices->notices['_bfcm_2026_notice'];
+        $show_bfcm_2026 = $bfcm_2026->options('display_if')
+            && $notices->time() > $bfcm_2026->options('start')
+            && !$bfcm_2026->is_expired()
+            && !$bfcm_2026->dismiss->is_dismissed();
+
+        if (!$show_bfcm_2026) {
+            $notices->add(
+                'review',
+                $_review_notice,
+                [
+                    'start'       => $notices->strtotime('+15 day'),
+                    // No automatic recurrence: "Never show again" / "I already did" /
+                    // the close button dismiss permanently (per-user meta), and
+                    // "Maybe Later" snoozes once (the library re-shows it for a short
+                    // window, then it stays expired).
+                    'recurrence'  => false,
+                    'dismissible' => true,
+                    // Static marker, NOT EMBEDPRESS_VERSION: a version-tied refresh
+                    // re-armed this notice on every release. Changing this value
+                    // resets the schedule once (migrating stored queues off the old
+                    // 30-day recurrence); it never resets a permanent dismissal.
+                    'refresh'     => self::$notice_schedule_revision,
+                    'display_if'  => !$this->is_embedpress_admin_page(),
+                ]
+            );
+
+            $notices->add(
+                'optin',
+                [$this->insights, 'notice'],
+                [
+                    'start'       => $notices->strtotime('+10 day'),
+                    'recurrence'  => false,
+                    'dismissible' => true,
+                    'refresh'     => self::$notice_schedule_revision,
+                    'do_action'   => 'wpdeveloper_notice_clicked_for_embedpress',
+                    'display_if'  => !is_array($notices->is_installed('embedpress-pro/embedpress-pro.php')) && !$this->is_embedpress_admin_page()
+                ]
+            );
+        }
 
         $notices->init();
 

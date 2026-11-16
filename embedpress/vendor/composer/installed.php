@@ -1,19 +1,19 @@
 <?php return array(
     'root' => array(
         'name' => 'embedpress/embedpress',
-        'pretty_version' => 'dev-latest',
-        'version' => 'dev-latest',
-        'reference' => '34a883439958c61ca2e94e8f0fa7b46a2fc577d4',
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => '121122964a85a78ccf7f5644f83a6a6cafd949fc',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'embedpress/embedpress' => array(
-            'pretty_version' => 'dev-latest',
-            'version' => 'dev-latest',
-            'reference' => '34a883439958c61ca2e94e8f0fa7b46a2fc577d4',
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '121122964a85a78ccf7f5644f83a6a6cafd949fc',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -31,7 +31,7 @@
         'wpdevelopers/embera' => array(
             'pretty_version' => 'dev-latest',
             'version' => 'dev-latest',
-            'reference' => '616e54e80a49eb992bc067c34d1e0ab65324b09b',
+            'reference' => 'c7fbe172e54efd012a17e74683dac8adb90a8c0d',
             'type' => 'library',
             'install_path' => __DIR__ . '/../wpdevelopers/embera',
             'aliases' => array(),

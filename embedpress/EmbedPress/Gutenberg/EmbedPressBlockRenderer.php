@@ -614,6 +614,49 @@ class EmbedPressBlockRenderer
         return (null === $replaced) ? $content : $replaced;
     }
 
+    /**
+     * Localize the default PDF trigger label inside saved block HTML (#376).
+     *
+     * With an empty Display Text, the PDF block's save() writes the English
+     * literal "View PDF" into the Button / Link / Text trigger, and saved
+     * content is returned as-is — so the label never went through __() and
+     * stayed English on translated pages (WPML) and non-English sites.
+     *
+     * Swapping it at render time fixes existing posts without changing save()
+     * output (no `deprecated[]` entry, no block-recovery prompt). Only a trigger
+     * whose saved label is exactly the untranslated default is touched, and only
+     * when the block's trigger text is empty/default — a custom label, or one a
+     * translator already replaced in a translated post, is left alone.
+     *
+     * @param string $content    Saved block HTML.
+     * @param array  $attributes Block attributes.
+     * @return string Content with the default label localized, or unchanged.
+     */
+    private static function localize_pdf_trigger_label($content, $attributes)
+    {
+        if (empty($content) || false === strpos($content, 'ep-pdf-trigger')) {
+            return $content;
+        }
+        if (!Helper::is_default_pdf_trigger_text($attributes['triggerText'] ?? '')) {
+            return $content;
+        }
+
+        $label = Helper::get_pdf_trigger_text('');
+        if ($label === Helper::PDF_TRIGGER_DEFAULT_TEXT) {
+            return $content; // No translation for the current locale — nothing to swap.
+        }
+
+        $replaced = preg_replace_callback(
+            '~(<span\b[^>]*\bclass="[^"]*\bep-pdf-trigger\b[^"]*"[^>]*>)\s*' . preg_quote(Helper::PDF_TRIGGER_DEFAULT_TEXT, '~') . '\s*(</span>)~i',
+            function ($m) use ($label) {
+                return $m[1] . esc_html($label) . $m[2];
+            },
+            $content
+        );
+
+        return (null === $replaced) ? $content : $replaced;
+    }
+
     public static function render_embedpress_pdf($attributes, $content = '', $block = null)
     {
         // Per-post dynamic source — rewrite the editor-preview URL inside the
@@ -626,6 +669,9 @@ class EmbedPressBlockRenderer
         if ($previous_url !== '') {
             $content = self::rewrite_content_url($content, $previous_url, $attributes['href']);
         }
+
+        // Saved Button / Link / Text trigger carries the English default label.
+        $content = self::localize_pdf_trigger_label($content, $attributes);
 
         // Extract basic attributes for PDF block
         $href = $attributes['href'] ?? '';
@@ -924,7 +970,7 @@ class EmbedPressBlockRenderer
     {
         $href = $attributes['href'];
         $viewerStyle = $attributes['viewerStyle'] ?? 'modern';
-        $triggerText = !empty($attributes['triggerText']) ? $attributes['triggerText'] : 'View PDF';
+        $triggerText = Helper::get_pdf_trigger_text($attributes['triggerText'] ?? '');
         $lightboxAlign = $attributes['lightboxAlign'] ?? 'left';
 
         $alignStyle = '';

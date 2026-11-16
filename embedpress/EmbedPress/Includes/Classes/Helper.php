@@ -424,6 +424,47 @@ class Helper
 	}
 
 	/**
+	 * Untranslated default label of the PDF Button / Link / Text trigger.
+	 *
+	 * The PDF block's save() writes this literal into post content when the
+	 * trigger text is empty, so it stays English and byte-stable for block
+	 * validation; it is localized at render time instead (#376).
+	 */
+	const PDF_TRIGGER_DEFAULT_TEXT = 'View PDF';
+
+	/**
+	 * Whether a PDF trigger text means "use the default label": empty, or the
+	 * untranslated default that older blocks, Elementor widgets and shortcodes
+	 * stored before the label became translatable.
+	 *
+	 * @param mixed $text Trigger text from block attributes / widget settings / shortcode.
+	 * @return bool
+	 */
+	public static function is_default_pdf_trigger_text($text)
+	{
+		if (!is_scalar($text)) {
+			return true;
+		}
+		$text = trim((string) $text);
+		return $text === '' || $text === self::PDF_TRIGGER_DEFAULT_TEXT;
+	}
+
+	/**
+	 * Label to print for a PDF trigger: the user's text, or the translated
+	 * default label when the text is empty or the untranslated default (#376).
+	 *
+	 * @param mixed $text Trigger text from block attributes / widget settings / shortcode.
+	 * @return string Unescaped label.
+	 */
+	public static function get_pdf_trigger_text($text)
+	{
+		if (self::is_default_pdf_trigger_text($text)) {
+			return __('View PDF', 'embedpress');
+		}
+		return (string) $text;
+	}
+
+	/**
 	 * Poster image for a PDF, resolved server-side.
 	 *
 	 * Without this the lightbox/trigger markup ships a bare

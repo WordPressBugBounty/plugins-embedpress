@@ -378,7 +378,9 @@ class Embedpress_Pdf extends Widget_Base
             [
                 'label'   => __('Display Text', 'embedpress'),
                 'type'    => Controls_Manager::TEXT,
-                'default' => 'View PDF',
+                // Empty = translated "View PDF" label, resolved in render (#376).
+                'default' => '',
+                'placeholder' => __('View PDF', 'embedpress'),
                 'condition' => [
                     'embedpress_pdf_display_mode' => ['button', 'link', 'text'],
                 ],
@@ -1198,7 +1200,7 @@ class Embedpress_Pdf extends Widget_Base
     private function render_trigger_element($url, $settings, $client_id, $mode)
     {
         $viewerStyle = $settings['embedpress_pdf_viewer_style'] ?? 'modern';
-        $triggerText = !empty($settings['embedpress_pdf_trigger_text']) ? $settings['embedpress_pdf_trigger_text'] : 'View PDF';
+        $triggerText = Helper::get_pdf_trigger_text($settings['embedpress_pdf_trigger_text'] ?? '');
 
         $paramString = $this->getParamData($settings);
         $viewerParams = '';

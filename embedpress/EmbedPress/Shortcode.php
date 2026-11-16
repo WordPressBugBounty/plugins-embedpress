@@ -1522,7 +1522,7 @@ KAMAL;
             'height' => esc_attr($plgSettings->enableEmbedResizeHeight),
             'powered_by' => !empty($plgSettings->embedpress_document_powered_by) ? esc_attr($plgSettings->embedpress_document_powered_by) : esc_attr('no'),
             'display_mode' => 'inline',
-            'trigger_text' => 'View PDF',
+            'trigger_text' => '', // Empty = translated "View PDF" label (#376).
         ];
 
         if (!empty($plgSettings->pdf_custom_color_settings)) {
@@ -1600,7 +1600,7 @@ KAMAL;
             if (preg_match('/key=(.+)$/', $param_string, $matches)) {
                 $viewer_params = $matches[1];
             }
-            $trigger_text = isset($attributes['trigger_text']) ? $attributes['trigger_text'] : 'View PDF';
+            $trigger_text = Helper::get_pdf_trigger_text($attributes['trigger_text'] ?? '');
             ?>
             <div class="embedpress-document-embed ep-doc-<?php echo esc_attr(md5($id)); ?>">
                 <div class="ep-pdf-thumbnail-wrap"

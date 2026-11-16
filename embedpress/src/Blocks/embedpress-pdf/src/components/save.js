@@ -315,6 +315,9 @@ const Save = ({ attributes }) => {
 
     // Button / Link / Text modes: render trigger element that opens lightbox
     if ((displayMode === 'button' || displayMode === 'link' || displayMode === 'text') && mime === 'application/pdf') {
+        // Keep this literal untranslated: save() output must not depend on the
+        // editor's language (block validation). The PHP renderer swaps it for
+        // the translated label at render — see localize_pdf_trigger_label() (#376).
         const label = triggerText || 'View PDF';
 
         const triggerStyle = {};

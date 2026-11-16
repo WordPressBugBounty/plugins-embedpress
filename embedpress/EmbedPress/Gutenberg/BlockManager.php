@@ -668,9 +668,10 @@ class BlockManager
                 'type' => 'string',
                 'default' => 'left'
             ],
+            // Empty = translated "View PDF" label, resolved at render (#376).
             'triggerText' => [
                 'type' => 'string',
-                'default' => 'View PDF'
+                'default' => ''
             ],
             'triggerColor' => [
                 'type' => 'string',

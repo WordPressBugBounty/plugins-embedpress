@@ -219,7 +219,9 @@ const Inspector = ({ attributes, setAttributes }) => {
                     <Fragment>
                         <TextControl
                             label={__('Display Text', 'embedpress')}
-                            value={triggerText || 'View PDF'}
+                            value={triggerText || ''}
+                            placeholder={__('View PDF', 'embedpress')}
+                            help={__('Leave empty to use the default label, translated into the page language.', 'embedpress')}
                             onChange={(val) => setAttributes({ triggerText: val })}
                             __nextHasNoMarginBottom
                         />

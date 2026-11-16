@@ -951,7 +951,10 @@ class GoogleReviewsRenderer
 
         ob_start();
         ?>
-        <article class="ep-gr-review" itemscope itemtype="https://schema.org/Review">
+        <?php /* No microdata here: standalone Review items lack itemReviewed and a
+                 typed author, which Search Console flags (#295). Structured data
+                 comes from build_schema_jsonld() when the schema toggle is on. */ ?>
+        <article class="ep-gr-review">
             <header class="ep-gr-review-head">
                 <?php if ($args['show_photo']) : ?>
                     <?php /* Initials placeholder sits underneath; the photo overlays it
@@ -964,7 +967,7 @@ class GoogleReviewsRenderer
                     </span>
                 <?php endif; ?>
                 <div class="ep-gr-meta">
-                    <div class="ep-gr-author" itemprop="author"><?php echo esc_html($author); ?></div>
+                    <div class="ep-gr-author"><?php echo esc_html($author); ?></div>
                     <?php if ($is_local_guide || $rev_count > 0) : ?>
                         <div class="ep-gr-reviewer-meta">
                             <?php if ($is_local_guide) : ?>
@@ -1006,7 +1009,7 @@ class GoogleReviewsRenderer
 
             <?php if ($text) : ?>
                 <div class="ep-gr-body">
-                    <div class="ep-gr-text" itemprop="reviewBody"><?php echo esc_html($text); ?></div>
+                    <div class="ep-gr-text"><?php echo esc_html($text); ?></div>
                     <?php /* JS reveals this only when the text actually overflows the clamp. */ ?>
                     <button type="button" class="ep-gr-readmore" hidden aria-expanded="false">
                         <span class="ep-gr-readmore-more"><?php esc_html_e('Read more', 'embedpress'); ?></span>
