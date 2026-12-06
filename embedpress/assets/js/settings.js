@@ -163,16 +163,29 @@ jQuery(document).ready(function ($) {
 
     rangeSlider();
 
-    $('.template__wrapper .input__switch .logo__adjust__toggler').on('click', function (e) {
+    // Branding page: fill the slider track up to the current value.
+    let paintRangeFill = function (el) {
+        let min = parseFloat(el.min || 0), max = parseFloat(el.max || 100);
+        let pct = max > min ? ((parseFloat(el.value) - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--ep-fill', pct + '%');
+    };
+    $('.embedpress__branding .logo__adjust input[type="range"]').each(function () {
+        paintRangeFill(this);
+    }).on('input', function () {
+        paintRangeFill(this);
+    });
+
+    // The toggler sits inside the switch on Settings and beside it on Branding.
+    $('.template__wrapper .logo__adjust__toggler').on('click', function (e) {
         e.preventDefault();
         $('.logo__adjust__wrap').not($(this).parents('.form__control__wrap').children('.logo__adjust__wrap')).slideUp();
-        $('.template__wrapper .input__switch .logo__adjust__toggler').not($(this)).removeClass('show');
-        $(this).toggleClass('show');
+        $('.template__wrapper .logo__adjust__toggler').not($(this)).removeClass('show').attr('aria-expanded', 'false');
+        $(this).toggleClass('show').attr('aria-expanded', $(this).hasClass('show') ? 'true' : 'false');
         $(this).parents('.form__control__wrap').children('.logo__adjust__wrap').slideToggle();
     })
 
     $('.form__control__wrap .input__switch input').on('click', function () {
-        $(this).siblings('.logo__adjust__toggler.show').trigger('click');
+        $(this).closest('.form__control__wrap').find('.logo__adjust__toggler.show').trigger('click');
     })
 
     let proFeatureAlert = function () {
@@ -184,6 +197,19 @@ jQuery(document).ready(function ($) {
         $(document).on('click', '.pro__alert__card .button', function (e) {
             e.preventDefault();
             $(this).parents('.pro__alert__wrap').fadeOut();
+        });
+
+        // Close on a click outside the card or on Escape.
+        $(document).on('click', '.pro__alert__wrap', function (e) {
+            if (e.target === this) {
+                $(this).fadeOut();
+            }
+        });
+
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Escape') {
+                $('.pro__alert__wrap:visible').fadeOut();
+            }
         });
     }
 
@@ -369,44 +395,68 @@ jQuery(document).ready(function ($) {
     function validateUrl(value) {
         return /^(?:(?:(?:https?|ftp):)?\/\/)(?:\S+(?::\S*)?@)?(?:(?!(?:10|127)(?:\.\d{1,3}){3})(?!(?:169\.254|192\.168)(?:\.\d{1,3}){2})(?!172\.(?:1[6-9]|2\d|3[0-1])(?:\.\d{1,3}){2})(?:[1-9]\d?|1\d\d|2[01]\d|22[0-3])(?:\.(?:1?\d{1,2}|2[0-4]\d|25[0-5])){2}(?:\.(?:[1-9]\d?|1\d\d|2[0-4]\d|25[0-4]))|(?:(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)(?:\.(?:[a-z\u00a1-\uffff0-9]-*)*[a-z\u00a1-\uffff0-9]+)*(?:\.(?:[a-z\u00a1-\uffff]{2,})))(?::\d{2,5})?(?:[/?#]\S*)?$/i.test(value);
     }
-    // Generate Shortcode
-    let $shortcodePreview = $('#ep-shortcode');
+    // Generate Shortcode: one field and one button. "Generate" turns the
+    // pasted link into a shortcode in the same field, then the button becomes
+    // "Click to copy". Editing the field switches it back to "Generate".
+    let $shortcodeBtn = $('#ep-shortcode-btn');
+    let $shortcodeLink = $('#ep-link');
+    let $shortcodeHint = $('.ep-shortcode__hint');
+
+    function shortcodeLabel(state) {
+        return $shortcodeBtn.data('label-' + state) || state;
+    }
+
+    function setShortcodeState(state) {
+        clearTimeout($shortcodeBtn.data('copiedTimer'));
+        $shortcodeBtn
+            .attr('data-state', state)
+            .toggleClass('is-copy', state !== 'generate')
+            .toggleClass('is-copied', state === 'copied')
+            .find('span').text(shortcodeLabel(state));
+        $shortcodeLink.toggleClass('is-shortcode', state !== 'generate');
+        $shortcodeHint.text(state === 'generate' ? '' : ($shortcodeBtn.data('hint-ready') || ''));
+    }
 
     $(document).on('click', '#ep-shortcode-btn', function (e) {
         e.preventDefault();
-        let $linkNode = $('#ep-link');
-        let link = $linkNode.val();
-        if (!validateUrl(link)) {
+        let value = $.trim($shortcodeLink.val());
+
+        if ($shortcodeBtn.attr('data-state') === 'copy' || $shortcodeBtn.attr('data-state') === 'copied') {
+            copyToClipboard(value);
+            setShortcodeState('copied');
+            $shortcodeBtn.data('copiedTimer', setTimeout(() => setShortcodeState('copy'), 2000));
+            return;
+        }
+
+        if (!validateUrl(value)) {
             show_attention_alert('Please enter a valid URL.');
-            $linkNode.val('');
-            $shortcodePreview.val('');
+            $shortcodeLink.trigger('focus');
             return;
         }
-        $linkNode.val('');
-        var arr = link.split('.');
-        if (arr[arr.length - 1] === 'pdf') {
-            $shortcodePreview.val('[embedpress_pdf]' + link + '[/embedpress_pdf]');
-        }
-        else {
-            $shortcodePreview.val('[embedpress]' + link + '[/embedpress]');
-        }
-        $shortcodePreview.focus();
+
+        let isPdf = /\.pdf(?:[?#].*)?$/i.test(value);
+        let shortcode = isPdf
+            ? '[embedpress_pdf]' + value + '[/embedpress_pdf]'
+            : '[embedpress]' + value + '[/embedpress]';
+
+        $shortcodeLink.val(shortcode).data('generated', shortcode);
+        setShortcodeState('copy');
+        $shortcodeLink.trigger('focus').trigger('select');
     });
 
-    $(document).on('click', '#ep-shortcode-cp', function (e) {
-        e.preventDefault();
-        let shortcode = $shortcodePreview.val();
-        if (shortcode.length < 1) {
-            show_error_alert('Please enter a valid URL and generate a shortcode first.');
-            return;
+    // Changing the generated shortcode (or pasting a new link) starts over.
+    $(document).on('input', '#ep-link', function () {
+        if ($shortcodeBtn.attr('data-state') !== 'generate' && $(this).val() !== $(this).data('generated')) {
+            setShortcodeState('generate');
         }
-        copyToClipboard(shortcode);
-        $shortcodePreview.removeClass('active');
-        show_success_alert('Copied to your clipboard successfully.');
     });
 
-    $shortcodePreview.on('focus', function (e) {
-        $(this).select();
+    // Enter in the field runs the button: generate, or copy once generated.
+    $(document).on('keydown', '#ep-link', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            $shortcodeBtn.trigger('click');
+        }
     });
 
     function show_attention_alert(message = '') {

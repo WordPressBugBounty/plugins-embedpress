@@ -27,139 +27,127 @@ $ep_is_pro_active = apply_filters('embedpress/is_allow_rander', false);
 
 ?>
 
-<div class="embedpress__settings background__white radius-25 p40">
-    <h3><?php esc_html_e("Instagram Settings", "embedpress"); ?></h3>
+<?php
+$ep_ig_has_accounts = is_array($get_data) && count($get_data) > 0;
+$ep_ig_doc_url = 'https://embedpress.com/docs/generate-instagram-access-token/';
+$ep_ig_logo = EMBEDPRESS_URL_ASSETS . 'images/sources/icons/instagram.svg';
+$ep_ig_glyph = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M0 0h24v24H0z" /><path fill="currentColor" d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 0 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" /></svg>';
+?>
+<div class="embedpress__settings background__white radius-25 p40 ep-ig">
+    <div class="ep-ig__head">
+        <img class="ep-ig__logo" src="<?php echo esc_url($ep_ig_logo); ?>" alt="" aria-hidden="true">
+        <div class="ep-ig__intro">
+            <h3><?php esc_html_e("Instagram Settings", "embedpress"); ?></h3>
+            <p><?php esc_html_e('Connect your Instagram accounts to embed their feeds anywhere on your site.', 'embedpress'); ?></p>
+        </div>
+        <div class="ep-ig__head-actions">
+            <a class="ep-ig__doc" href="<?php echo esc_url($ep_ig_doc_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('How to get a token', 'embedpress'); ?></a>
+            <?php if ($ep_ig_has_accounts) : ?>
+                <button id="open-modal-btn" type="button" class="account-button personal-account ep-ig__btn" title="<?php esc_attr_e('Add Instagram account', 'embedpress'); ?>">
+                    <span aria-hidden="true">+</span> <?php esc_html_e('Add account', 'embedpress'); ?>
+                </button>
+            <?php endif; ?>
+        </div>
+    </div>
+
     <div class="embedpress__settings__form">
         <div class="account-section">
-            <div class="account-wrap full-width-layout">
-                <p>
+            <div class="modal-overlay">
+                <div class="modal">
+                    <form class="instagram_account__form form__inline modal-content ep-ig__form" action="" method="POST" id="instagram-form">
+                        <span class="close-btn" role="button" aria-label="<?php esc_attr_e('Close', 'embedpress'); ?>">✕</span>
+                        <h4 class="ep-ig__form-title"><?php esc_html_e('Connect an Instagram account', 'embedpress'); ?></h4>
+                        <p class="ep-ig__form-lead"><?php esc_html_e('Choose the account type and paste its access token.', 'embedpress'); ?></p>
+                        <label for="account-option"><?php echo esc_html__('Account type', 'embedpress'); ?></label>
+                        <div class="form-group">
+                            <select name="account-option" id="account-option" class="form__control">
+                                <option value="personal"><?php echo esc_html__('Personal', 'embedpress'); ?></option>
+                                <option value="business"><?php echo esc_html__('Business', 'embedpress'); ?></option>
+                            </select>
+                        </div>
 
-                    <?php if (is_array($get_data) && count($get_data) > 0) : ?>
-                        <button id="open-modal-btn" href="<?php echo esc_url($personal_token_url); ?>" class="account-button personal-account" target="_self" title="Add Personal Account">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <path fill="none" d="M0 0h24v24H0z" />
-                                <path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 0 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
-                            </svg>
-                            <?php echo esc_html__('Connect with Instagram', 'embedpress'); ?>
-                        </button>
-                    <?php endif; ?>
+                        <label for="instagram-access-token"><?php echo esc_html__('Access token', 'embedpress'); ?></label>
+                        <input type="text" name="instagram-access-token" id="instagram-access-token" class="instagram-access-token form__control" placeholder="<?php echo esc_attr__('Enter valid access token.', 'embedpress') ?>" required>
 
-                <div class="modal-overlay">
-                    <div class="modal">
-                        <!-- Modal content -->
-                        <form class="instagram_account__form form__inline modal-content" action="" method="POST" id="instagram-form">
-                            <span class="close-btn">✕</span>
-                            <label for="account-option"><?php echo esc_html__('Account Type: '); ?></label>
-                            <div class="form-group">
-                                <select name="account-option" id="account-option" class="form__control">
-                                    <option value="personal"><?php echo esc_html__('Personal', 'embedpress'); ?></option>
-                                    <option value="business"><?php echo esc_html__('Business', 'embedpress'); ?></option>
-                                </select>
+                        <div class="form-footer">
+                            <button class="button button__themeColor copy__button" type="submit"><span><?php echo esc_html__('Connect', 'embedpress'); ?></span></button>
+
+                            <div>
+                                <a class="for-business hidden" target="_blank" rel="noopener" href="<?php echo esc_url($ep_ig_doc_url); ?>"><?php echo esc_html__('Get access token', 'embedpress'); ?></a>
+                                <a class="for-personal" target="_blank" rel="noopener" href="<?php echo esc_url($ep_ig_doc_url); ?>"><?php echo esc_html__('Get access token', 'embedpress'); ?></a>
                             </div>
-
-                            <label for="instagram-access-token"><?php echo esc_html__('Access Token: '); ?></label>
-                            <input type="text" name="instagram-access-token" id="instagram-access-token" class="instagram-access-token form__control" placeholder="<?php echo esc_attr__('Enter valid access token.', 'embedpress') ?>" required>
-
-                            <div class="form-footer">
-                                <button class="button button__themeColor copy__button" type="submit"><span><?php echo esc_html__('Connect', 'embedpress'); ?></span></button>
-
-                                <div>
-                                    <a class="for-business hidden" target="_blank" href="<?php echo esc_url('https://embedpress.com/docs/generate-instagram-access-token/'); ?>"><?php echo esc_html__('Get access token', 'embedpress'); ?></a>
-                                    <a class="for-personal" target="_blank" href="<?php echo esc_url('https://embedpress.com/docs/generate-instagram-access-token/'); ?>"><?php echo esc_html__('Get access token', 'embedpress'); ?></a>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
+                        </div>
+                    </form>
                 </div>
+            </div>
 
-                </p>
-                <table class="emebedpress">
-                    <thead>
-                        <tr>
-                            <th><?php echo esc_html__('Account', 'embedpress'); ?></th>
-                            <!-- <th><?php echo esc_html__('Username', 'embedpress'); ?></th> -->
-                            <th><?php echo esc_html__('Access Token', 'embedpress'); ?></th>
-                            <!-- <th><?php echo esc_html__('Expire Date', 'embedpress'); ?></th> -->
-                            <th><?php echo esc_html__('Type', 'embedpress'); ?></th>
-                            <th><?php echo esc_html__('Profile Link', 'embedpress'); ?></th>
-                            <th><?php echo esc_html__('Sync', 'embedpress'); ?></th>
-                            <th><?php echo esc_html__('Action', 'embedpress'); ?></th>
-
-                        </tr>
-                    </thead>
-                    <tbody>
-
-                        <?php if (is_array($get_data) && count($get_data) > 0) : ?>
-                            <?php
-                            $avater_url = EMBEDPRESS_URL_ASSETS . 'images/default-avatar.svg';
-
-                            if (!empty($get_data['account_type']) && (strtolower($get_data['account_type'])  === 'business')) {
-                                $avater_url = '';
-                            }
-
-                            ?>
+            <?php if ($ep_ig_has_accounts) : ?>
+                <div class="account-wrap full-width-layout ep-ig__accounts">
+                    <table class="emebedpress ep-ig__table">
+                        <thead>
+                            <tr>
+                                <th><?php echo esc_html__('Account', 'embedpress'); ?></th>
+                                <th><?php echo esc_html__('Access Token', 'embedpress'); ?></th>
+                                <th><?php echo esc_html__('Type', 'embedpress'); ?></th>
+                                <th><?php echo esc_html__('Profile Link', 'embedpress'); ?></th>
+                                <th><?php echo esc_html__('Sync', 'embedpress'); ?></th>
+                                <th><?php echo esc_html__('Action', 'embedpress'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
                             <?php foreach ($get_data as $data) : ?>
-
-                                <?php if (!empty($feed_data[$data['user_id']]['feed_userinfo']['profile_picture_url'])) :
+                                <?php
+                                if (!empty($feed_data[$data['user_id']]['feed_userinfo']['profile_picture_url'])) {
                                     $avater_url = $feed_data[$data['user_id']]['feed_userinfo']['profile_picture_url'];
-                                else :
+                                } else {
                                     $avater_url = EMBEDPRESS_URL_ASSETS . 'images/default-avatar.svg';
-                                endif; ?>
-
+                                }
+                                if (!empty($data['user_id'])) {
+                                    $is_connected = true;
+                                }
+                                ?>
                                 <tr data-userid="<?php echo esc_attr($data['user_id']); ?>" data-username="<?php echo esc_attr($data['username']); ?>" data-accounttype="<?php echo esc_attr($data['account_type']); ?>">
                                     <td class="instagram-user-account">
-                                        <div class="user-image"><img class="user-avatar" src="<?php echo esc_url($avater_url); ?>"></div>
+                                        <div class="user-image"><img class="user-avatar" src="<?php echo esc_url($avater_url); ?>" alt=""></div>
                                         <div>
-
-                                            <div class="username"><?php echo esc_html($data['username']) ?></div>
+                                            <div class="username">@<?php echo esc_html($data['username']) ?></div>
                                             <div class="userid"><?php echo esc_html($data['user_id']) ?></div>
                                         </div>
                                     </td>
-                                    <?php
-                                    if (!empty($data['user_id'])) {
-                                        $is_connected = true;
-                                    }
-                                    ?>
-                                    <td style="width: 300px;">
-                                        <input type="text" readonly="" value="<?php echo esc_attr($data['access_token']); ?>" maxlength="20" pattern="">
-                                        <span>...</span>
-                                        <!-- <button class="button button-primary"><i class="dashicons dashicons-admin-page"></i></button> -->
+                                    <td class="ep-ig__token">
+                                        <input type="text" readonly="" value="<?php echo esc_attr($data['access_token']); ?>" maxlength="20" pattern="" aria-label="<?php esc_attr_e('Access token', 'embedpress'); ?>">
                                     </td>
-                                    <!-- <td>1312</td> -->
-                                    <td style="text-transform: uppercase;"><?php echo esc_attr($data['account_type']); ?></td>
-
-                                    <td><button class="user-profile-link" title="<?php echo esc_attr('https://instagram.com/' . $data['username']) ?>"><?php esc_html_e('Copy', 'embedpress'); ?></button></td>
-
-                                    <td class="instagram-sync-data" data-userid="<?php echo esc_attr($data['user_id']) ?>" data-acceess-token="<?php echo esc_attr($data['access_token']) ?>" data-account-type="<?php echo esc_attr($data['account_type']) ?>">
+                                    <td><span class="ep-ig__type"><?php echo esc_html($data['account_type']); ?></span></td>
+                                    <td><button type="button" class="user-profile-link ep-ig__ghost" title="<?php echo esc_attr('https://instagram.com/' . $data['username']) ?>"><?php esc_html_e('Copy', 'embedpress'); ?></button></td>
+                                    <td class="instagram-sync-data" data-userid="<?php echo esc_attr($data['user_id']) ?>" data-acceess-token="<?php echo esc_attr($data['access_token']) ?>" data-account-type="<?php echo esc_attr($data['account_type']) ?>" title="<?php esc_attr_e('Sync feed', 'embedpress'); ?>">
                                         <i class="dashicons dashicons-update-alt emcs-dashicon"></i>
                                     </td>
                                     <td class="instagram-action-btns">
-                                        <button class="button button-secondary ep-ig-sc-trigger" title="<?php esc_attr_e('Generate Shortcode', 'embedpress'); ?>" data-username="<?php echo esc_attr($data['username']); ?>" data-accounttype="<?php echo esc_attr($data['account_type']); ?>"><i class="dashicons dashicons-shortcode"></i></button>
-                                        <button class="button button-secondary account-delete-button"><i class="dashicons dashicons-trash"></i></button>
+                                        <button type="button" class="button button-secondary ep-ig-sc-trigger" title="<?php esc_attr_e('Generate Shortcode', 'embedpress'); ?>" data-username="<?php echo esc_attr($data['username']); ?>" data-accounttype="<?php echo esc_attr($data['account_type']); ?>"><i class="dashicons dashicons-shortcode"></i></button>
+                                        <button type="button" class="button button-secondary account-delete-button" title="<?php esc_attr_e('Remove account', 'embedpress'); ?>"><i class="dashicons dashicons-trash"></i></button>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
-                        <?php endif; ?>
-
-
-                    </tbody>
-
-                </table>
-
-                <?php if (is_array($get_data) && count($get_data) == 0) : ?>
-                    <div class="no-account-connected">
-                        <button id="open-modal-btn" href="<?php echo esc_url($personal_token_url); ?>" class="account-button personal-account" target="_self" title="Add Personal Account">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                                <path fill="none" d="M0 0h24v24H0z" />
-                                <path d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.216.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122 0 2.717-.01 3.056-.06 4.122-.05 1.065-.218 1.79-.465 2.428a4.883 4.883 0 0 1-1.153 1.772 4.915 4.915 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06-2.717 0-3.056-.01-4.122-.06-1.065-.05-1.79-.218-2.428-.465a4.89 4.89 0 0 1-1.772-1.153 4.904 4.904 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12c0-2.717.01-3.056.06-4.122.05-1.066.217-1.79.465-2.428a4.88 4.88 0 0 1 1.153-1.772A4.897 4.897 0 0 1 5.45 2.525c.638-.248 1.362-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm6.5-.25a1.25 1.25 0 0 0-2.5 0 1.25 1.25 0 0 0 2.5 0zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z" />
-                            </svg>
-                            <?php echo esc_html__('Connect with Instagram', 'embedpress'); ?>
-                        </button>
-                    </div>
-                <?php endif; ?>
-            </div>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else : ?>
+                <div class="no-account-connected ep-ig__empty">
+                    <img class="ep-ig__empty-icon" src="<?php echo esc_url($ep_ig_logo); ?>" alt="" aria-hidden="true">
+                    <h4><?php esc_html_e('No Instagram account connected yet', 'embedpress'); ?></h4>
+                    <p><?php esc_html_e('Connect a personal or business account with its access token. EmbedPress uses it to load your posts into feeds.', 'embedpress'); ?></p>
+                    <button id="open-modal-btn" type="button" class="account-button personal-account ep-ig__btn" title="<?php esc_attr_e('Connect with Instagram', 'embedpress'); ?>">
+                        <?php echo $ep_ig_glyph; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG defined above. ?>
+                        <?php echo esc_html__('Connect with Instagram', 'embedpress'); ?>
+                    </button>
+                    <ol class="ep-ig__steps">
+                        <li><span>1</span><a href="<?php echo esc_url($ep_ig_doc_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('Get an access token', 'embedpress'); ?></a></li>
+                        <li><span>2</span><?php esc_html_e('Paste it and connect', 'embedpress'); ?></li>
+                        <li><span>3</span><?php esc_html_e('Add the feed with a block or shortcode', 'embedpress'); ?></li>
+                    </ol>
+                </div>
+            <?php endif; ?>
         </div>
-
     </div>
 </div>
 

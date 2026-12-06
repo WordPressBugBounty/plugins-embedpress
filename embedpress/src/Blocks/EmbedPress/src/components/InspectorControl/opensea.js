@@ -6,6 +6,7 @@ import { wrapFiltered } from '../../../../GlobalCoponents/helper';
 import ControlHeader from '../../../../GlobalCoponents/control-heading';
 import { getParams } from '../../../../../utils/functions';
 import LockControl from '../../../../GlobalCoponents/lock-control';
+import ScheduleControl from '../../../../GlobalCoponents/schedule-control';
 import ContentShare from '../../../../GlobalCoponents/social-share-control';
 import AdControl from '../../../../GlobalCoponents/ads-control';
 import { EPIcon } from '../../../../GlobalCoponents/icons';
@@ -891,6 +892,7 @@ export default function OpenSea({ attributes, setAttributes, isOpensea, isOpense
 
                 <AdControl attributes={attributes} setAttributes={setAttributes} />
                 <LockControl attributes={attributes} setAttributes={setAttributes} />
+                <ScheduleControl attributes={attributes} setAttributes={setAttributes} />
                 <ContentShare attributes={attributes} setAttributes={setAttributes} />
             </div>
         )

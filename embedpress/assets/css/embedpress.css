@@ -174,6 +174,12 @@
     height: 100%;
 }
 
+/* Figma's oEmbed iframe loses its width/height in the responsive wrapper (#384). */
+.ose-figma .embera-embed-responsive, .ose-figma .embera-embed-responsive iframe {
+    width: 100%;
+    height: 100%;
+}
+
 .ose-flourish iframe {
     border: none;
 }
@@ -4754,4 +4760,279 @@ figure .ep-youtube__content__block .thumb {
     font-size: 14px;
     font-weight: 600;
     color: #5b4e96;
+}
+
+/* SmugMug photo grid (#346): API-backed gallery. The grid grows with "Load
+ * more", so release the fixed embed height EmbedPress sets inline. */
+.ose-smugmug:has(.smugmug-album) {
+    height: auto !important;
+    max-height: none !important;
+}
+.ose-smugmug .embera-embed-responsive:has(> .smugmug-album) {
+    padding: 0 !important;
+    height: auto !important;
+}
+.ose-smugmug .smugmug-album {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e6e7eb;
+    border-radius: 12px;
+    background: #fff;
+    color: #1d2327;
+    text-align: left;
+}
+.ose-smugmug .smugmug-album__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 14px;
+}
+.ose-smugmug .smugmug-album__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.ose-smugmug .smugmug-album__title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.ose-smugmug .smugmug-album__meta {
+    font-size: 13px;
+    color: #646970;
+}
+.ose-smugmug .smugmug-album__link {
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5b4e96;
+    text-decoration: none;
+}
+.ose-smugmug .smugmug-album__link:hover,
+.ose-smugmug .smugmug-album__link:focus-visible {
+    text-decoration: underline;
+}
+.ose-smugmug .smugmug-album__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 6px;
+}
+@keyframes ep-smugmug-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+.ose-smugmug .smugmug-album__item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    /* Shimmer shows until the lazy thumbnail paints over it. */
+    background: linear-gradient(90deg, #eef0f3 25%, #f6f7f9 50%, #eef0f3 75%) 0 0 / 200% 100%;
+    animation: ep-smugmug-shimmer 1.4s linear infinite;
+    cursor: zoom-in;
+}
+.ose-smugmug .smugmug-album__img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+.ose-smugmug .smugmug-album__caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 24px 10px 8px;
+    background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0));
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+.ose-smugmug .smugmug-album__item:hover .smugmug-album__img,
+.ose-smugmug .smugmug-album__item:focus-visible .smugmug-album__img {
+    transform: scale(1.05);
+}
+.ose-smugmug .smugmug-album__item:hover .smugmug-album__caption,
+.ose-smugmug .smugmug-album__item:focus-visible .smugmug-album__caption {
+    opacity: 1;
+    transform: none;
+}
+.ose-smugmug .smugmug-album__item:focus-visible {
+    outline: 3px solid #5b4e96;
+    outline-offset: 2px;
+}
+.ose-smugmug .smugmug-album__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.ose-smugmug .smugmug-album__more {
+    min-width: 160px;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: #5b4e96;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+.ose-smugmug .smugmug-album__more:hover,
+.ose-smugmug .smugmug-album__more:focus-visible {
+    background: #4a3f7d;
+}
+.ose-smugmug .smugmug-album__more.is-loading {
+    opacity: .65;
+    cursor: progress;
+}
+.ose-smugmug .smugmug-album__count {
+    font-size: 12px;
+    color: #646970;
+}
+.ose-smugmug .smugmug-album__notice {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-left: 3px solid #dba617;
+    background: #fcf9e8;
+    font-size: 13px;
+    color: #1d2327;
+}
+
+/* SmugMug lightbox: lives on <body>, outside the embed wrapper. */
+html.ep-smugmug-lightbox-open {
+    overflow: hidden;
+}
+.ep-smugmug-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 72px;
+    background: rgba(10, 10, 14, .92);
+}
+.ep-smugmug-lightbox[hidden] {
+    display: none;
+}
+.ep-smugmug-lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+}
+.ep-smugmug-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 160px);
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    transition: opacity .2s ease;
+}
+.ep-smugmug-lightbox.is-loading .ep-smugmug-lightbox__img {
+    opacity: .3;
+}
+.ep-smugmug-lightbox__caption {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    color: #e8e8ec;
+    font-size: 14px;
+}
+.ep-smugmug-lightbox__counter {
+    color: #a0a0ab;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.ep-smugmug-lightbox__close,
+.ep-smugmug-lightbox__nav {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+.ep-smugmug-lightbox__close:hover,
+.ep-smugmug-lightbox__nav:hover:not(:disabled),
+.ep-smugmug-lightbox__close:focus-visible,
+.ep-smugmug-lightbox__nav:focus-visible {
+    background: rgba(255, 255, 255, .25);
+}
+.ep-smugmug-lightbox__close {
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 28px;
+    line-height: 1;
+}
+.ep-smugmug-lightbox__nav {
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    margin-top: -24px;
+    font-size: 34px;
+    line-height: 1;
+}
+.ep-smugmug-lightbox__nav:disabled {
+    opacity: .25;
+    cursor: default;
+}
+.ep-smugmug-lightbox__prev {
+    left: 16px;
+}
+.ep-smugmug-lightbox__next {
+    right: 16px;
+}
+@media (max-width: 600px) {
+    .ose-smugmug .smugmug-album {
+        padding: 10px;
+    }
+    .ose-smugmug .smugmug-album__grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 4px;
+    }
+    .ep-smugmug-lightbox {
+        padding: 56px 8px;
+    }
+    .ep-smugmug-lightbox__nav {
+        top: auto;
+        bottom: 12px;
+        margin-top: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ose-smugmug .smugmug-album__item {
+        animation: none;
+    }
+    .ose-smugmug .smugmug-album__img,
+    .ose-smugmug .smugmug-album__caption {
+        transition: none;
+    }
 }

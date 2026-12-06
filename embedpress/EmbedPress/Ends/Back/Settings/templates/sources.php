@@ -51,7 +51,7 @@ $sources = [
     ["name" => "Gumroad", "icon" => $icon_src . "/gumroad.png", "type" => "product",  "doc_url" => "https://embedpress.com/docs/embed-gumroad-product/"],
     ["name" => "Meetup", "icon" => $icon_src . "/meetup.png", "type" => "event",  "doc_url" => "https://embedpress.com/docs/embed-meetup-groups-events-wordpress/"],
     ["name" => "Wordwall", "icon" => $icon_src . "/wordwall.png", "type" => "lesson", "doc_url" => "https://embedpress.com/docs/how-to-embed-wordwall-lessons-in-wordpress/"],
-    ["name" => "SmugMug", "icon" => $icon_src . "/smugmug.png", "type" => "image",  "doc_url" => "https://embedpress.com/docs/embed-smugmug-images-wordpress/"],
+    ["name" => "SmugMug", "icon" => $icon_src . "/smugmug.png", "type" => "image", "settings" => true, "settings_url" => admin_url('admin.php') . "?page=embedpress&page_type=smugmug", "doc_url" => "https://embedpress.com/docs/embed-smugmug-images-wordpress/", "arival_status" => "updated"],
     ["name" => "Kickstarter", "icon" => $icon_src . "/kickstarter.png", "type" => "video", "doc_url" => "https://embedpress.com/docs/embed-kickstarter-videos-wordpress/"],
     ["name" => "Getty Images", "icon" => $icon_src . "/getty-images.png", "type" => "image",  "doc_url" => "https://embedpress.com/docs/embed-getty-images-wordpress/"],
     ["name" => "Matterport 3D Scans", "icon" => $icon_src . "/matterport.png", "type" => "3d", "doc_url" => "https://embedpress.com/docs/how-to-embed-matterport-3d-scans/"],
@@ -71,6 +71,7 @@ $sources = [
     ["name" => "Speaker Deck", "icon" => $icon_src . "/speakerdeck.png", "type" => "presentation", "doc_url" => "https://embedpress.com/docs/embed-speakerdeck-presentations-wordpress/"],
     ["name" => "ReverbNation", "icon" => $icon_src . "/reverbnation.png", "type" => "audio", "doc_url" => "https://embedpress.com/docs/embed-reverbnation-audio-wordpress/"],
     ["name" => "Vidyard", "icon" => $icon_src . "/vidyard.png", "type" => "video", "doc_url" => "https://embedpress.com/docs/embed-vidyard-in-wordpress/"],
+    ["name" => "Vidstead", "arival_status" => "new", "icon" => $icon_src . "/vidstead.svg", "type" => "video", "doc_url" => "https://embedpress.com/docs/how-to-embed-vidstead-videos-in-wordpress/"],
     ["name" => "LearningApps", "icon" => $icon_src . "/learningapps.png", "type" => "app", "doc_url" => "https://embedpress.com/docs/how-to-embed-learningapps-apps-in-wordpress/"],
     ["name" => "iHeartRadio", "icon" => $icon_src . "/iHeartradio.png", "type" => "podcast", "doc_url" => "https://embedpress.com/docs/how-to-embed-iheartradio-podcasts-in-wordpress/"],
     ["name" => "Hearthis.at", "icon" => $icon_src . "/hearthis.png", "type" => "audio", "doc_url" => "https://embedpress.com/docs/how-to-embed-hearthis-audio-in-wordpress/"],
@@ -156,13 +157,38 @@ $sources = [
 ?>
 
 
+<?php
+$status_filters = [
+    'all'     => __('All', 'embedpress'),
+    'new'     => __('New', 'embedpress'),
+    'popular' => __('Popular', 'embedpress'),
+    'updated' => __('Updated', 'embedpress'),
+];
+?>
 <div class="source-settings-page">
+
+    <div class="source-filter-bar">
+        <div class="source-filter-chips" role="group" aria-label="<?php esc_attr_e('Filter sources by status', 'embedpress'); ?>">
+            <?php foreach ($status_filters as $status_key => $status_label) : ?>
+                <button type="button" class="source-filter-chip<?php echo 'all' === $status_key ? ' is-active' : ''; ?>" data-status="<?php echo esc_attr($status_key); ?>" aria-pressed="<?php echo 'all' === $status_key ? 'true' : 'false'; ?>">
+                    <?php echo esc_html($status_label); ?>
+                    <span class="source-filter-count"></span>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        <div class="source-search">
+            <label class="screen-reader-text" for="ep-source-search"><?php esc_html_e('Search sources', 'embedpress'); ?></label>
+            <svg class="source-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="ep-source-search" class="source-search__input" placeholder="<?php esc_attr_e('Search sources, e.g. YouTube', 'embedpress'); ?>" autocomplete="off" spellcheck="false">
+        </div>
+    </div>
+    <p class="source-filter-summary" aria-live="polite"></p>
 
     <div class="tab-content-section">
         <?php
         $index = 0;
         foreach ($sources as $source) : ?>
-            <div class="source-item" data-tab="<?php echo esc_attr($source['type']); ?>">
+            <div class="source-item" data-tab="<?php echo esc_attr($source['type']); ?>" data-status="<?php echo esc_attr(!empty($source['arival_status']) ? $source['arival_status'] : ''); ?>">
                 <div class="source-left">
                     <div class="icon">
                         <img class="source-image" src="<?php echo esc_url($source['icon']); ?>" alt="<?php echo esc_attr($source['name']); ?>">
@@ -209,37 +235,165 @@ $sources = [
         <?php $index++;
         endforeach; ?>
     </div>
+
+    <p class="source-filter-empty" hidden><?php esc_html_e('No sources match your search or filter.', 'embedpress'); ?></p>
 </div>
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
         var tabButtons = document.querySelectorAll(".tab-button");
         var tabItems = document.querySelectorAll(".source-item");
+        var chips = document.querySelectorAll(".source-filter-chip");
+        var summary = document.querySelector(".source-filter-summary");
+        var emptyMessage = document.querySelector(".source-filter-empty");
+        var summaryTemplate = <?php echo wp_json_encode(
+            /* translators: 1: number of sources shown, 2: total number of sources in the category. */
+            __('Showing %1$s of %2$s sources', 'embedpress')
+        ); ?>;
+
+        // Two filters work together: the category from the sidebar (tab)
+        // and the status chip (new / popular / updated).
+        var state = { tab: "all", status: "all", query: "" };
+        var searchInput = document.getElementById("ep-source-search");
+
+        function normalize(text) {
+            return (text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        }
+
+        // Search matches the source name only.
+        tabItems.forEach(function(item) {
+            var name = item.querySelector(".source-name");
+            item.setAttribute("data-search", normalize(name ? name.textContent : ""));
+        });
+
+        function matchesQuery(item) {
+            if (!state.query) {
+                return true;
+            }
+            // Every typed word must start a word of the name, so "ms" finds
+            // MS Word but not Google Forms.
+            var words = item.getAttribute("data-search").split(" ");
+            return state.query.split(" ").every(function(part) {
+                return words.some(function(word) {
+                    return word.indexOf(part) === 0;
+                });
+            });
+        }
+
+        function inTab(item) {
+            return state.tab === "all" || item.getAttribute("data-tab").split(" ").includes(state.tab);
+        }
+
+        function apply() {
+            var shown = 0;
+            var inCategory = 0;
+            var counts = { all: 0, new: 0, popular: 0, updated: 0 };
+
+            tabItems.forEach(function(item) {
+                var status = item.getAttribute("data-status");
+                var matchesTab = inTab(item) && matchesQuery(item);
+                var visible = matchesTab && (state.status === "all" || status === state.status);
+
+                item.style.display = visible ? "flex" : "none";
+
+                if (matchesTab) {
+                    inCategory++;
+                    counts.all++;
+                    if (counts.hasOwnProperty(status)) {
+                        counts[status]++;
+                    }
+                }
+                if (visible) {
+                    shown++;
+                }
+            });
+
+            chips.forEach(function(chip) {
+                var key = chip.getAttribute("data-status");
+                chip.querySelector(".source-filter-count").textContent = counts[key];
+                chip.disabled = key !== "all" && counts[key] === 0;
+            });
+
+            if (summary) {
+                summary.textContent = summaryTemplate.replace("%1$s", shown).replace("%2$s", inCategory);
+            }
+            if (emptyMessage) {
+                emptyMessage.hidden = shown !== 0;
+            }
+        }
+
+        function setStatus(status) {
+            state.status = status;
+            chips.forEach(function(chip) {
+                var active = chip.getAttribute("data-status") === status;
+                chip.classList.toggle("is-active", active);
+                chip.setAttribute("aria-pressed", active ? "true" : "false");
+            });
+        }
 
         tabButtons.forEach(function(button) {
             button.addEventListener("click", function() {
                 tabButtons.forEach(function(btn) {
                     btn.classList.remove("active");
                 });
-
                 button.classList.add("active");
+                state.tab = button.getAttribute("data-tab");
 
-                var tabName = button.getAttribute("data-tab");
-
-                tabItems.forEach(function(item) {
-                    var dataTabs = item.getAttribute("data-tab").split(' ');
-                    if (tabName === "all" || dataTabs.includes(tabName)) {
-                        item.style.display = "flex";
-                    } else {
-                        item.style.display = "none";
-                    }
-                });
+                // A status with no sources in the new category would show an
+                // empty list, so fall back to All.
+                var keep = state.status;
+                setStatus("all");
+                apply();
+                var chip = document.querySelector('.source-filter-chip[data-status="' + keep + '"]');
+                if (keep !== "all" && chip && !chip.disabled) {
+                    setStatus(keep);
+                    apply();
+                }
             });
         });
 
-        var allButton = document.querySelector(".tab-button[data-tab='all']");
-        if (allButton) {
-            allButton.click();
+        chips.forEach(function(chip) {
+            chip.addEventListener("click", function() {
+                setStatus(chip.getAttribute("data-status"));
+                apply();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener("input", function() {
+                state.query = normalize(searchInput.value);
+                // Search the whole list: a status chip that hides every match
+                // would look like "no results", so fall back to All.
+                apply();
+                var active = document.querySelector('.source-filter-chip[data-status="' + state.status + '"]');
+                if (state.status !== "all" && active && active.disabled) {
+                    setStatus("all");
+                    apply();
+                }
+            });
+
+            searchInput.addEventListener("keydown", function(event) {
+                if (event.key === "Escape" && searchInput.value) {
+                    event.preventDefault();
+                    searchInput.value = "";
+                    state.query = "";
+                    apply();
+                }
+            });
+        }
+
+        // Open the category picked from the sidebar dropdown on another page
+        // (?source_tab=video), otherwise show every source.
+        var requestedTab = new URLSearchParams(window.location.search).get("source_tab");
+        var startButton = null;
+        if (requestedTab && window.CSS && CSS.escape) {
+            startButton = document.querySelector('.tab-button[data-tab="' + CSS.escape(requestedTab) + '"]');
+        }
+        startButton = startButton || document.querySelector(".tab-button[data-tab='all']");
+        if (startButton) {
+            startButton.click();
+        } else {
+            apply();
         }
     });
 </script>

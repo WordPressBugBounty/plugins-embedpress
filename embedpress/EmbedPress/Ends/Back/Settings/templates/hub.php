@@ -1,6 +1,6 @@
 <?php
 /*
- * Hub Settings page
+ * Overview page (page_type=hub)
  *  All undefined vars comes from 'render_settings_page' method
  */
 
@@ -100,63 +100,66 @@ $username = $current_user->display_name ? $current_user->display_name : $current
 <section class="embedpress-hub-section">
     <div class="embedpress-banner-wrapper <?php echo $is_pro_active ? 'pro-plugin-active' : ''; ?>">
         <?php if (!$is_pro_active): ?>
-            <!-- Free Version Banner -->
-            <div class="embedpress-banner embedpress-banner-active">
-                <div class="embedpress-row">
-                    <div class=" embdpress-col-6 ">
-                        <div class="embedpress-flex embedpress-item-center embedpress-banner-box embedpress-plan-wrapper">
-                            <div class="embedpress-left-content">
-                                <div class="embedpress-flex embedpress-mb-16 embedpress-item-center">
-                                    <div class="embedpress-line-height-0 embedpress-mr-4 banner-icon">
-                                        <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/lock.svg'); ?>" alt="<?php esc_attr_e('Lock Icon', 'embedpress'); ?>">
-                                    </div>
-
-                                    <h2 class="embedpress-font-xl embedpress-font-family-dmsans embedpress-banner-header"><?php esc_html_e('Free Plan', 'embedpress'); ?></h2>
-                                </div>
-                                <p class="embedpress-font-m embedpress-font-family-dmsans embedpress-banner-sub-header">
-                                    <?php
-                                    printf(
-                                        /* translators: %s: "View upgrades" link */
-                                        esc_html__('You’re using the free version with access to 250+ sources, basic updates, and forum support. %s.', 'embedpress'),
-                                        '<a href="' . esc_url('https://wpdeveloper.com/in/upgrade-embedpress') . '" target="_blank" class="embdpress-hilight-text">' . esc_html__('View upgrades', 'embedpress') . '</a>'
-                                    );
-                                    ?>
-                                </p>
-                            </div>
-                            <div class="embedpress-right-content">
-                                <div class="embedpress-img-wrapper">
-                                    <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/stAllproduct.png'); ?>" alt="<?php esc_attr_e('All Products Image', 'embedpress'); ?>">
-                                </div>
-                            </div>
+            <!-- Free version: Pro upgrade and branding cards -->
+            <?php
+            $ep_upgrade_url = 'https://wpdeveloper.com/in/upgrade-embedpress';
+            $ep_pro_features = [
+                ['icon' => '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', 'label' => __('Geo & device analytics', 'embedpress')],
+                ['icon' => '<path d="M12 22c4.4 0 7-3 7-7 0-4-3-6-4-9-1.5 2-2 3.5-2 5-1.5-1-2.5-3-2.5-5C7 8 5 11 5 15c0 4 2.6 7 7 7Z"/>', 'label' => __('Drop-off heatmaps', 'embedpress')],
+                ['icon' => '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>', 'label' => __('Video tracking', 'embedpress')],
+                ['icon' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', 'label' => __('Email & PDF reports', 'embedpress')],
+                ['icon' => '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>', 'label' => __('Content protection', 'embedpress')],
+                ['icon' => '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/>', 'label' => __('Priority support', 'embedpress')],
+            ];
+            ?>
+            <div class="ep-upsell">
+                <div class="ep-upsell__card ep-upsell__card--pro">
+                    <div class="ep-upsell__head">
+                        <span class="ep-upsell__icon ep-upsell__icon--crown" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.5 4L12 4l5.5 7L22 7l-2 12H4L2 7Z"/></svg>
+                        </span>
+                        <div>
+                            <h2 class="ep-upsell__title"><?php esc_html_e('Get more from every embed', 'embedpress'); ?></h2>
+                            <p class="ep-upsell__text"><?php esc_html_e('EmbedPress Pro adds insights, protection and support.', 'embedpress'); ?></p>
                         </div>
                     </div>
-                    <div class=" embdpress-col-6 ">
-                        <div class="embedpress-flex embedpress-item-center embedpress-brand-wrapper">
-                            <div class="embedpress-left-content">
-                                <div class="embedpress-flex embedpress-mb-16 embedpress-item-center ">
-                                    <div class="embedpress-line-height-0 embedpress-mr-4 banner-icon">
-                                        <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/brand-icon.png'); ?>" alt="<?php esc_attr_e('Brand Icon', 'embedpress'); ?>">
-                                    </div>
+                    <ul class="ep-upsell__features">
+                        <?php foreach ($ep_pro_features as $ep_feature) : ?>
+                            <li>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $ep_feature['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG paths defined above. ?></svg>
+                                <?php echo esc_html($ep_feature['label']); ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <div class="ep-upsell__actions">
+                        <a href="<?php echo esc_url($ep_upgrade_url); ?>" target="_blank" rel="noopener" class="ep-upsell__btn"><?php esc_html_e('Upgrade to Pro', 'embedpress'); ?></a>
+                        <a href="<?php echo esc_url('https://embedpress.com/embedpress-free-vs-pro/'); ?>" target="_blank" rel="noopener" class="ep-upsell__link"><?php esc_html_e('Compare plans', 'embedpress'); ?></a>
+                    </div>
+                </div>
 
-                                    <h2 class="embedpress-font-xl embedpress-font-family-dmsans embedpress-banner-header"><?php esc_html_e('Brand Your Work', 'embedpress'); ?></h2>
-                                </div>
-                                <p class="embedpress-font-m embedpress-font-family-dmsans embedpress-banner-sub-header">
-                                    <?php
-                                    printf(
-                                        /* translators: %s: link to upgrade page */
-                                        esc_html__('Stand out with every embed. Add your logo and drive traffic back to your site. %s', 'embedpress'),
-                                        '<a href="' . esc_url('https://wpdeveloper.com/in/upgrade-embedpress') . '" target="_blank" class="embdpress-hilight-text"> ' . esc_html__('Upgrade now to unlock branding!', 'embedpress') . ' </a>'
-                                    );
-                                    ?>
-                                </p>
-                            </div>
-                            <div class="embedpress-right-content">
-                                <div class="embedpress-preview-area embedpress-height-95">
-                                    <div class=" embedpress-font-m embedpress-tag"><?php esc_html_e('Premium', 'embedpress'); ?></div>
-                                    <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/img-in.png'); ?>" alt="<?php esc_attr_e('Premium Feature Preview', 'embedpress'); ?>">
-                                </div>
-                            </div>
+                <div class="ep-upsell__card ep-upsell__card--brand">
+                    <div class="ep-upsell__brand-text">
+                        <div class="ep-upsell__head">
+                            <span class="ep-upsell__icon ep-upsell__icon--brand" aria-hidden="true">
+                                <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/brand-icon.png'); ?>" alt="">
+                            </span>
+                            <h2 class="ep-upsell__title"><?php esc_html_e('Brand Your Work', 'embedpress'); ?></h2>
                         </div>
+                        <p class="ep-upsell__text"><?php esc_html_e('Stand out with every embed and bring visitors back.', 'embedpress'); ?></p>
+                        <ul class="ep-upsell__brand-list">
+                            <li><?php esc_html_e('Your logo on videos and documents', 'embedpress'); ?></li>
+                            <li><?php esc_html_e('Logo links to your website', 'embedpress'); ?></li>
+                            <li><?php esc_html_e('Set position and opacity', 'embedpress'); ?></li>
+                        </ul>
+                        <div class="ep-upsell__actions">
+                            <a href="<?php echo esc_url($ep_upgrade_url); ?>" target="_blank" rel="noopener" class="ep-upsell__strong-link"><?php esc_html_e('Upgrade now to unlock branding!', 'embedpress'); ?></a>
+                        </div>
+                    </div>
+                    <div class="ep-upsell__brand-preview" aria-hidden="true">
+                        <span class="ep-upsell__brand-crown">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 24 21" fill="none"><path d="M19.68 17.28H4.32a1.44 1.44 0 1 0 0 2.88h15.36a1.44 1.44 0 1 0 0-2.88Z" fill="#FF9900"/><path d="M22.08 2.88a1.92 1.92 0 0 0-.95 3.58c-1.11 2.63-2.84 4.24-4.46 4.1-1.8-.15-3.27-2.28-4.08-5.84a2.4 2.4 0 1 0-1.18 0c-.81 3.56-2.28 5.7-4.08 5.84-1.61.14-3.35-1.47-4.46-4.1a1.92 1.92 0 1 0-1.16.24l1.85 9.62h16.88l1.85-9.62a1.92 1.92 0 0 0-.21-3.82Z" fill="#FFB020"/></svg>
+                        </span>
+                        <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/img-in.png'); ?>" alt="">
                     </div>
                 </div>
             </div>
@@ -263,9 +266,6 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                                If the license is enabled/valid, also add this class to the button: embedpress-manage-license-btn-enable.   -->
 
                             <a href="<?php echo esc_url('https://store.wpdeveloper.com'); ?>" target="_blank" class="embedpress-btn embedpress-license-btn  embedpress-manages-license-btn ">
-                                <span class="embedpress-line-height-0 ">
-                                    <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/key-removebg-preview 2.svg'); ?>" alt="<?php esc_attr_e('License Key Icon', 'embedpress'); ?>">
-                                </span>
                                 <?php esc_html_e('Manage License', 'embedpress'); ?>
                             </a>
                         </div>
@@ -340,9 +340,6 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                                If the license is enabled/valid, also add this class to the button: embedpress-manage-license-btn-enable.   -->
 
                             <a href="<?php echo esc_url(admin_url('admin.php?page=embedpress&page_type=license')); ?>" class="embedpress-btn embedpress-license-btn  embedpress-manages-license-btn ">
-                                <span class="embedpress-line-height-0 ">
-                                    <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/key-removebg-preview 2.svg'); ?>" alt="<?php esc_attr_e('License Key Icon', 'embedpress'); ?>">
-                                </span>
                                 <?php esc_html_e('Manage License', 'embedpress'); ?>
                             </a>
                         </div>
@@ -460,6 +457,8 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                     ['name' => 'PDF', 'provider' => 'pdf', 'icon' => $icon_src . '/pdf.svg', 'settings_url' => '', 'doc_url' => 'https://wpdeveloper.com/embed-pdf-documents-wordpress', 'arival_status' => 'popular'],
                     ['name' => 'Google Docs', 'provider' => 'google-docs', 'icon' => $icon_src . '/google-docs.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-docs-wordpress/', 'arival_status' => 'popular'],
                     ['name' => 'Google Slides', 'provider' => 'google-slides', 'icon' => $icon_src . '/google-slides.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-slides-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'Google Sheets', 'provider' => 'google-sheets', 'icon' => $icon_src . '/google-sheets.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-sheets-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'MS Word', 'provider' => 'ms-word', 'icon' => $icon_src . '/word.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-word-document-in-wordpress/', 'arival_status' => 'popular'],
 
                 ]
             ],
@@ -484,6 +483,7 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                     ['name' => 'Facebook Live', 'provider' => 'facebook-live', 'icon' => $icon_src . '/facebooklive.png', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-facebook-posts-wordpress/', 'arival_status' => 'popular'],
                     ['name' => 'Instagram', 'provider' => 'instagram', 'icon' => $icon_src . '/instagram.svg', 'settings_url' => esc_url(admin_url('admin.php?page=embedpress&page_type=instagram')), 'doc_url' => 'https://embedpress.com/docs/embed-instagram-wordpress/', 'arival_status' => 'popular'],
                     ['name' => 'OpenSea NFT', 'provider' => 'opensea', 'icon' => $icon_src . '/opensea.svg', 'settings_url' => esc_url(admin_url('admin.php?page=embedpress&page_type=opensea')), 'doc_url' => 'https://embedpress.com/docs/embed-opensea-nft-collections-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'X', 'provider' => 'x', 'icon' => $icon_src . '/x.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-twitter-tweets-wordpress/', 'arival_status' => 'popular'],
                 ]
             ],
             // Audio & Music
@@ -493,6 +493,9 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                 'sources' => [
                     ['name' => 'Google Photos', 'provider' => 'google-photos', 'icon' => $icon_src . '/google-photos.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-photos-in-wordpress/', 'arival_status' => 'popular'],
                     ['name' => 'Google Maps', 'provider' => 'google-maps', 'icon' => $icon_src . '/map.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-maps-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'Calendly', 'provider' => 'calendly', 'icon' => $icon_src . '/calendly.svg', 'settings_url' => esc_url(admin_url('admin.php?page=embedpress&page_type=calendly')), 'doc_url' => 'https://embedpress.com/docs/how-to-embed-calendly-events-with-embedpress/', 'arival_status' => 'popular'],
+                    ['name' => 'Google Calendar', 'provider' => 'google-calendar', 'icon' => $icon_src . '/google-calendar.svg', 'settings_url' => esc_url(admin_url('admin.php?page=embedpress&page_type=google-calendar')), 'doc_url' => 'https://embedpress.com/docs/embed-google-calendar-in-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'Google Forms', 'provider' => 'google-forms', 'icon' => $icon_src . '/google-forms.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-forms-wordpress/', 'arival_status' => 'popular'],
                 ]
             ]
         ];
@@ -521,7 +524,7 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                                         <div class="embedpress-hub-item-actions">
 
                                             <?php if (!empty($source['settings_url'])): ?>
-                                                <a href="<?php echo esc_url($source['settings_url']); ?>" class="embedpress-hub-item-link" title="<?php esc_attr_e('Settings', 'embedpress'); ?>">
+                                                <a href="<?php echo esc_url($source['settings_url']); ?>" class="embedpress-hub-item-link" title="<?php esc_attr_e('Settings', 'embedpress'); ?>" aria-label="<?php /* translators: %s: source name */ echo esc_attr( sprintf( __( '%s settings', 'embedpress' ), $source['name'] ) ); ?>">
                                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <g clip-path="url(#a)" stroke="#988FBD" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M6.883 2.878c.284-1.17 1.95-1.17 2.234 0a1.15 1.15 0 0 0 1.715.71c1.029-.626 2.207.551 1.58 1.58a1.148 1.148 0 0 0 .71 1.715c1.17.284 1.17 1.95 0 2.234a1.15 1.15 0 0 0-.71 1.715c.626 1.029-.551 2.207-1.58 1.58a1.148 1.148 0 0 0-1.715.71c-.284 1.17-1.95 1.17-2.234 0a1.15 1.15 0 0 0-1.715-.71c-1.029.626-2.207-.551-1.58-1.58a1.15 1.15 0 0 0-.71-1.715c-1.17-.284-1.17-1.95 0-2.234a1.15 1.15 0 0 0 .71-1.715c-.626-1.029.551-2.207 1.58-1.58a1.149 1.149 0 0 0 1.715-.71Z" />
@@ -537,7 +540,7 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                                             <?php endif; ?>
 
                                             <?php if (!empty($source['doc_url'])): ?>
-                                                <a href="<?php echo esc_url($source['doc_url']); ?>" target="_blank" class="embedpress-hub-item-link" title="<?php esc_attr_e('Documentation', 'embedpress'); ?>">
+                                                <a href="<?php echo esc_url($source['doc_url']); ?>" target="_blank" class="embedpress-hub-item-link" title="<?php esc_attr_e('Documentation', 'embedpress'); ?>" aria-label="<?php /* translators: %s: source name */ echo esc_attr( sprintf( __( '%s documentation', 'embedpress' ), $source['name'] ) ); ?>">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                                                         <g clip-path="url(#a)" stroke="#988FBD" stroke-linecap="round" stroke-linejoin="round">
                                                             <path d="M9.333 2v2.667a.667.667 0 0 0 .667.666h2.666" />

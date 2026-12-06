@@ -609,6 +609,7 @@ class BlockManager
         $attributes = array_merge($attributes, $this->get_nft_attributes());
         $attributes = array_merge($attributes, $this->get_ad_manager_attributes());
         $attributes = array_merge($attributes, $this->get_content_protection_attributes());
+        $attributes = array_merge($attributes, $this->get_schedule_attributes());
         $attributes = array_merge($attributes, $this->get_social_sharing_attributes());
         $attributes = array_merge($attributes, $this->get_custom_branding_attributes());
 
@@ -797,6 +798,7 @@ class BlockManager
         ];
 
         $attributes = array_merge($attributes, $this->get_content_protection_attributes());
+        $attributes = array_merge($attributes, $this->get_schedule_attributes());
         $attributes = array_merge($attributes, $this->get_social_sharing_attributes());
         $attributes = array_merge($attributes, $this->get_custom_branding_attributes());
 
@@ -929,6 +931,7 @@ class BlockManager
         ];
 
         $attributes = array_merge($attributes, $this->get_content_protection_attributes());
+        $attributes = array_merge($attributes, $this->get_schedule_attributes());
         $attributes = array_merge($attributes, $this->get_social_sharing_attributes());
         $attributes = array_merge($attributes, $this->get_custom_branding_attributes());
 
@@ -978,6 +981,46 @@ class BlockManager
                 'type' => 'string',
                 'default' => 'center'
             ]
+        ];
+    }
+
+    /**
+     * Embed schedule attributes (#381). Mirrors
+     * src/Blocks/GlobalCoponents/schedule-attributes.js; read by
+     * Embed_Schedule::filter_block().
+     */
+    private function get_schedule_attributes()
+    {
+        return [
+            'scheduleEmbed' => [
+                'type' => 'boolean',
+                'default' => false
+            ],
+            'scheduleStart' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'scheduleEnd' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'scheduleBeforeMessage' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            'scheduleAfterMessage' => [
+                'type' => 'string',
+                'default' => ''
+            ],
+            // Pro: countdown before the start, another embed after the end.
+            'scheduleCountdown' => [
+                'type' => 'boolean',
+                'default' => false
+            ],
+            'scheduleAfterUrl' => [
+                'type' => 'string',
+                'default' => ''
+            ],
         ];
     }
 

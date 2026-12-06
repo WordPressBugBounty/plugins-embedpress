@@ -176,22 +176,61 @@ export default function AnalyticsDashboard() {
     };
 
     /**
-     * Generate PDF from HTML content using browser's print functionality
+     * Print the report HTML so the browser can save it as a PDF.
+     *
+     * This used to open a popup, call print() and close the popup one second
+     * later. The popup is opened after an await, so popup blockers could stop
+     * it, and closing it while the print dialog was still open left the
+     * dialog with an empty or half-rendered page, which saved as a broken
+     * PDF.
+     *
+     * The report is printed from an iframe instead. The iframe has a real
+     * A4-sized box parked off screen: Firefox lays a frame out at the
+     * frame's own size, so a 0x0 or hidden iframe printed as blank or
+     * squashed pages there. The iframe is removed only after the print
+     * dialog closes.
      */
     const generatePDFFromHTML = (htmlContent, filename) => {
-        // Create a new window with the HTML content
-        const printWindow = window.open('', '_blank');
-        printWindow.document.write(htmlContent);
-        printWindow.document.close();
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.setAttribute('tabindex', '-1');
+        iframe.style.cssText = 'position:fixed;top:0;left:-10000px;width:210mm;height:297mm;border:0;';
+        document.body.appendChild(iframe);
 
-        // Wait for content to load, then trigger print
-        printWindow.onload = () => {
-            printWindow.print();
-            // Close the window after printing
-            setTimeout(() => {
-                printWindow.close();
-            }, 1000);
+        const frameWindow = iframe.contentWindow;
+        const frameDocument = frameWindow.document;
+        frameDocument.open();
+        frameDocument.write(htmlContent);
+        frameDocument.close();
+
+        // "Save as PDF" names the file after the document title.
+        if (filename) {
+            frameDocument.title = filename.replace(/\.pdf$/i, '');
+        }
+
+        let removed = false;
+        const cleanup = () => {
+            if (removed) return;
+            removed = true;
+            iframe.remove();
         };
+
+        let printed = false;
+        const print = () => {
+            if (printed) return;
+            printed = true;
+            frameWindow.addEventListener('afterprint', () => setTimeout(cleanup, 0));
+            // Safety net if afterprint never fires.
+            setTimeout(cleanup, 10 * 60 * 1000);
+            frameWindow.focus();
+            frameWindow.print();
+        };
+
+        // Let layout and fonts settle before printing.
+        const ready = frameDocument.fonts && frameDocument.fonts.ready
+            ? frameDocument.fonts.ready
+            : Promise.resolve();
+        ready.then(() => setTimeout(print, 150), () => setTimeout(print, 150));
     };
 
     const handleRefreshCache = async () => {
@@ -281,7 +320,7 @@ export default function AnalyticsDashboard() {
                                             </select>
                                         </div>
                                     </div>
-                                    <ProOverlay showOverlay={!isProActive}>
+                                    <ProOverlay showOverlay={!isProActive} preview={activeTabOne === 'time' ? 'chart' : 'bars'} title={activeTabOne === 'time' ? __('See how views, clicks and impressions change over time', 'embedpress') : __('See which countries your viewers come from', 'embedpress')}>
                                         {activeTabOne === 'time' && (
                                             <SplineChart
                                                 data={analyticsData}
@@ -321,7 +360,7 @@ export default function AnalyticsDashboard() {
                                     </div>
                                 </div>
 
-                                <ProOverlay showOverlay={!isProActive}>
+                                <ProOverlay showOverlay={!isProActive} preview="donut" title={__('See the devices and browsers your viewers use', 'embedpress')}>
                                     <div className="pie-placeholder">
                                         {activeTabTwo === 'device' && (
                                             <>
@@ -390,24 +429,24 @@ export default function AnalyticsDashboard() {
                                 <div className="ep-card-header">
                                     <h4>{__('UTM Traffic Source', 'embedpress')}</h4>
                                 </div>
-                                <ProOverlay showOverlay={!isProActive}>
+                                <ProOverlay showOverlay={!isProActive} preview="utm" title={__('See which sites and campaigns send you traffic', 'embedpress')}>
                                     <div className='tab-table-content-wrapper'>
 
                                         <div className='tab-table-content'>
                                             <table>
                                                 <thead>
                                                     <tr>
-                                                        <th>{__('Trafic Source', 'embedpress')}</th>
+                                                        <th>{__('Traffic Source', 'embedpress')}</th>
                                                         <th>{__('Views', 'embedpress')}</th>
                                                         <th>{__('Clicks', 'embedpress')}</th>
-                                                        <th>{__('CTR (%)', 'embedpress')}</th>
+                                                        <th>{__('CTR', 'embedpress')}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
                                                     {displayAnalyticsData?.referralAnalytics?.data?.referrers && displayAnalyticsData.referralAnalytics.data.referrers.length > 0 ?
                                                         displayAnalyticsData.referralAnalytics.data.referrers.map((referrer, index) => (
                                                             <tr key={referrer.id || index}>
-                                                                <td>{referrer.referrer_domain}</td>
+                                                                <td title={referrer.referrer_domain}>{referrer.referrer_domain}</td>
                                                                 <td>{referrer.total_views?.toLocaleString() || 0}</td>
                                                                 <td>{referrer.total_clicks?.toLocaleString() || 0}</td>
                                                                 <td>{referrer.click_through_rate || 0}%</td>
@@ -450,7 +489,7 @@ export default function AnalyticsDashboard() {
                                     </div>
                                 </div>
 
-                                <ProOverlay showOverlay={!isProActive}>
+                                <ProOverlay showOverlay={!isProActive} preview="embeds" title={__('See views, clicks and impressions for every embed', 'embedpress')}>
                                     <div className="tab-table-content">
                                         {activeTabThree === 'analytics' && (
                                             <>

@@ -9,46 +9,17 @@ const AnalyticsSkelton = () => {
                     <div className="skeleton-filter"></div>
                 </div>
                 <div className="ep-overview-cards">
-                    <div className="ep-card skeleton-card">
-                        <div className="card-top">
-                            <div className="skeleton-icon"></div>
-                            <div className="skeleton-text-group">
-                                <div className="skeleton-number"></div>
+                    {/* One placeholder per overview card (Overview.js renders five). */}
+                    {[0, 1, 2, 3, 4].map((i) => (
+                        <div className="ep-card skeleton-card" key={i}>
+                            <div className="card-top">
+                                <div className="skeleton-icon"></div>
                                 <div className="skeleton-label"></div>
                             </div>
+                            <div className="skeleton-number"></div>
+                            <div className="skeleton-sub"></div>
                         </div>
-                        <div className="skeleton-sub"></div>
-                    </div>
-                    <div className="ep-card skeleton-card">
-                        <div className="card-top">
-                            <div className="skeleton-icon"></div>
-                            <div className="skeleton-text-group">
-                                <div className="skeleton-number"></div>
-                                <div className="skeleton-label"></div>
-                            </div>
-                        </div>
-                        <div className="skeleton-sub"></div>
-                    </div>
-                    <div className="ep-card skeleton-card">
-                        <div className="card-top">
-                            <div className="skeleton-icon"></div>
-                            <div className="skeleton-text-group">
-                                <div className="skeleton-number"></div>
-                                <div className="skeleton-label"></div>
-                            </div>
-                        </div>
-                        <div className="skeleton-sub"></div>
-                    </div>
-                    <div className="ep-card skeleton-card">
-                        <div className="card-top">
-                            <div className="skeleton-icon"></div>
-                            <div className="skeleton-text-group">
-                                <div className="skeleton-number"></div>
-                                <div className="skeleton-label"></div>
-                            </div>
-                        </div>
-                        <div className="skeleton-sub"></div>
-                    </div>
+                    ))}
                 </div>
             </div>
 

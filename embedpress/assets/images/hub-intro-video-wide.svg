@@ -1,0 +1,28 @@
+<svg width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="epv-bg" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6E61AE"/>
+      <stop offset="1" stop-color="#3F3573"/>
+    </linearGradient>
+    <radialGradient id="epv-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(270 24) rotate(90) scale(120)">
+      <stop offset="0" stop-color="#B7A9F2" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#B7A9F2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#epv-bg)"/>
+  <rect width="320" height="180" fill="url(#epv-glow)"/>
+  <!-- editor window -->
+  <rect x="36" y="22" width="248" height="136" rx="10" fill="#FFFFFF" fill-opacity=".1" stroke="#FFFFFF" stroke-opacity=".18"/>
+  <circle cx="50" cy="35" r="3" fill="#FF8A80"/>
+  <circle cx="60" cy="35" r="3" fill="#FFD27A"/>
+  <circle cx="70" cy="35" r="3" fill="#7EDDA6"/>
+  <rect x="86" y="32" width="90" height="6" rx="3" fill="#FFFFFF" fill-opacity=".25"/>
+  <!-- embed block -->
+  <rect x="52" y="50" width="216" height="92" rx="7" fill="#2B2350" fill-opacity=".55"/>
+  <path d="M52 124 L104 92 L138 114 L176 84 L268 132 V135 A7 7 0 0 1 261 142 H59 A7 7 0 0 1 52 135 Z" fill="#8C7FD0" fill-opacity=".45"/>
+  <circle cx="236" cy="72" r="9" fill="#FFD27A" fill-opacity=".85"/>
+  <!-- player bar -->
+  <rect x="62" y="130" width="196" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".3"/>
+  <rect x="62" y="130" width="78" height="3" rx="1.5" fill="#FFFFFF"/>
+  <circle cx="140" cy="131.5" r="4" fill="#FFFFFF"/>
+</svg>

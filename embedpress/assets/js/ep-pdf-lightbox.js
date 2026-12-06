@@ -283,7 +283,7 @@
 
     // Elementor re-init support
     function registerElementorHandler() {
-        if (typeof elementorFrontend === 'undefined') return;
+        if (typeof elementorFrontend === 'undefined' || !elementorFrontend.hooks) return;
         elementorFrontend.hooks.addAction(
             'frontend/element_ready/embedpress_pdf.default',
             function ($scope) {
@@ -304,8 +304,9 @@
     }
 
     if (typeof jQuery !== 'undefined') {
-        // If elementorFrontend is already available, register immediately
-        if (typeof elementorFrontend !== 'undefined') {
+        // elementorFrontend exists before init() runs, but its `hooks` are only
+        // created by init(), so register immediately only once they exist (#441).
+        if (typeof elementorFrontend !== 'undefined' && elementorFrontend.hooks) {
             registerElementorHandler();
         } else {
             // Otherwise wait for it to initialize

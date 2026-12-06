@@ -17,8 +17,8 @@ class GoogleReviewsAdminPage
     {
         add_action('admin_menu', [__CLASS__, 'add_menu'], 30);
         // Menu ordering (QA #4) is owned by EmbedpressSettings::reorder_submenu_items
-        // (admin_menu priority 999) — "Google Reviews" is placed right after
-        // Analytics in its canonical priority map. Don't add a second reorder
+        // (admin_menu priority 999) — "Google Reviews" sits right after
+        // Branding in its canonical slug map. Don't add a second reorder
         // here; it would just be overwritten by that later-running one.
 
         // Admin notices from WordPress core and other plugins are deliberately

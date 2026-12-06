@@ -607,7 +607,7 @@
 
                                 var iframeDoc = iframeWindow.document;
 
-                                $(iframe).load(function () {
+                                $(iframe).on('load', function () {
                                     var maximumChecksAllowed = 8;
                                     var checkIndex = 0;
 

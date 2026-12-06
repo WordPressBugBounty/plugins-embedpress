@@ -1,0 +1,24 @@
+/* EmbedPress embed schedule (#381) */
+
+.ep-embed-schedule {
+    max-width: 100%;
+}
+
+.ep-embed-schedule__message[hidden] {
+    display: none !important;
+}
+
+.ep-embed-schedule__message {
+    box-sizing: border-box;
+    padding: 24px;
+    border: 1px dashed rgba(0, 0, 0, .18);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .03);
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.ep-embed-schedule__message p {
+    margin: 0;
+}

@@ -59,7 +59,7 @@ $milestone-colors: (
     opacity: 0;
     transition: all 0.5s ease-out;
     z-index: 1000000;
-    font-family: "DM Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
     &--visible {
         transform: translateY(0);
@@ -144,7 +144,7 @@ $milestone-colors: (
     font-weight: 500;
     color: #707070;
     line-height: 1.5;
-    font-family: "DM Sans", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
     strong {
         font-weight: 700;
@@ -357,4 +357,12 @@ $milestone-colors: (
         transform: translateY(100%);
         opacity: 0;
     }
+}
+
+// Unlock to Pro: same button as the Hub upgrade card.
+@import "../Shared/styles/unlock-premium-button";
+
+.milestone-cta,
+a.milestone-cta {
+    @include ep-unlock-premium-button;
 }

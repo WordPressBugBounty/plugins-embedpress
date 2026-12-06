@@ -191,11 +191,11 @@
     var params = {};
 
     window.onload = function () {
-      // Access the parent window
-      var parentWindow = window.parent;
-
-      // Get the iframes within the parent window
-      var iframes = parentWindow.document.getElementsByTagName("iframe");
+      // The viewer's own URL is the iframe src, so read it from location instead
+      // of searching window.parent.document. The block editor isolates its
+      // document (Document-Isolation-Policy on HTTPS, WordPress 7.1+), and any
+      // access to window.parent.document throws there, so the preview never started.
+      var iframes = [{ contentWindow: window, src: window.location.href }];
 
       for (var i = 0; i < iframes.length; i++) {
         if (iframes[i].contentWindow === window) {

@@ -76,7 +76,7 @@ class Wistia extends ProviderAdapter implements ProviderInterface
 
 
         return (bool) (
-            preg_match('~(?:\w+\.)?wistia\.com/embed/(iframe|playlists)/([^/]+)~i', $urlString) ||
+            preg_match('~(?:\w+\.)?wistia\.com/embed/(iframe|playlists|medias)/([^/]+)~i', $urlString) ||
             preg_match('~(?:\w+\.)?wistia\.com/medias/([^/]+)~i', $urlString)
         );
     }

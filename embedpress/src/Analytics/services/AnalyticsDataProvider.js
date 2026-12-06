@@ -201,44 +201,44 @@ class AnalyticsDataProvider {
      */
     async getAllAnalyticsData(dateRange = 30, startDate = null, endDate = null, filters = {}) {
         try {
+            // Every request starts at once. The Pro reports used to wait for
+            // the first batch and then run one after another, so the page
+            // took as long as all of them added together.
+            const featuresPromise = this.getFeatureStatus();
+
             const [
                 overview,
                 views,
                 content,
                 browser,
                 milestones,
-                features
+                features,
+                deviceAnalytics,
+                referralAnalytics,
+                geoAnalytics,
+                uniqueViewersPerEmbed
             ] = await Promise.all([
                 this.getOverviewData(dateRange, startDate, endDate, filters),
                 this.getViewsAnalytics(dateRange, startDate, endDate),
                 this.getContentAnalytics(dateRange, startDate, endDate),
                 this.getBrowserAnalytics(dateRange, startDate, endDate),
                 this.getMilestoneData(),
-                this.getFeatureStatus()
+                featuresPromise,
+                // Device analytics (available for both free and pro).
+                this.getDeviceAnalytics(dateRange, startDate, endDate),
+                // Referral analytics (available for all users).
+                this.getReferralAnalytics(dateRange, startDate, endDate).catch((error) => {
+                    console.warn('Failed to fetch referral analytics:', error);
+                    return null;
+                }),
+                // Pro reports, only when the feature is on.
+                featuresPromise.then((f) => (f?.features?.geo_tracking
+                    ? this.getGeoAnalytics(dateRange, startDate, endDate)
+                    : null)),
+                featuresPromise.then((f) => (f?.features?.unique_viewers_per_embed
+                    ? this.getUniqueViewersPerEmbed(dateRange, startDate, endDate)
+                    : null))
             ]);
-
-            // Get device analytics (available for both free and pro)
-            let deviceAnalytics = await this.getDeviceAnalytics(dateRange, startDate, endDate);
-
-            // Get referral analytics (now available for all users)
-            let referralAnalytics = null;
-            try {
-                referralAnalytics = await this.getReferralAnalytics(dateRange, startDate, endDate);
-            } catch (error) {
-                console.warn('Failed to fetch referral analytics:', error);
-            }
-
-            // Get pro features if available
-            let geoAnalytics = null;
-            let uniqueViewersPerEmbed = null;
-
-            if (features?.features?.geo_tracking) {
-                geoAnalytics = await this.getGeoAnalytics(dateRange, startDate, endDate);
-            }
-
-            if (features?.features?.unique_viewers_per_embed) {
-                uniqueViewersPerEmbed = await this.getUniqueViewersPerEmbed(dateRange, startDate, endDate);
-            }
 
             return {
                 overview,

@@ -1,3 +1,4 @@
+import scheduleAttributes from '../../../GlobalCoponents/schedule-attributes';
 /**
  * EmbedPress Document Block Attributes
  *
@@ -258,8 +259,14 @@ const attributes = {
         type: 'string',
         default: 'In case you don\'t have the password, kindly reach out to content owner or administrator to request access.'
     },
+    clientId: {
+        type: 'string',
+    },
 
 
+
+    // Embed schedule (#381)
+    ...scheduleAttributes,
 };
 
 

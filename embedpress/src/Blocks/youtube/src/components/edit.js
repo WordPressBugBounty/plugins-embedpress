@@ -15,8 +15,11 @@ const { __ } = wp.i18n;
 const { useState, useEffect } = wp.element;
 const { useBlockProps } = wp.blockEditor;
 import { youtubeIcon } from '../../../GlobalCoponents/icons';
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
-export default function YouTubeEdit({ attributes, setAttributes, isSelected }) {
+export default function YouTubeEdit({ attributes, setAttributes, isSelected, clientId }) {
+	// Stable per-embed id: set once, replaced only on duplication (#439).
+	useStableClientId(clientId, attributes.clientId, setAttributes);
 	const blockProps = useBlockProps();
 	const { url: attributeUrl, iframeSrc, width, height } = attributes;
 

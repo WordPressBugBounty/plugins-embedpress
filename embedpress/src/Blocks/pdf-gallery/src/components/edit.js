@@ -23,6 +23,7 @@ import Inspector from "../inspector";
 import { PdfIcon } from "../../../GlobalCoponents/icons";
 import { isPro, removeAlert } from '../../../GlobalCoponents/helper';
 import { getPlayButtonIconPath, getPlayButtonIconViewBox } from '../play-button-icons';
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 const isProPluginActive = typeof embedpressGutenbergData !== 'undefined' && embedpressGutenbergData.isProPluginActive;
 
@@ -239,12 +240,8 @@ function Edit(props) {
     // Keep ref in sync for async callbacks
     useEffect(() => { pdfItemsRef.current = pdfItems; }, [pdfItems]);
 
-    // Set clientId on mount
-    useEffect(() => {
-        if (!attributes.clientId) {
-            setAttributes({ clientId });
-        }
-    }, []);
+    // Stable per-embed id: set once, replaced only on duplication (#439).
+    useStableClientId(clientId, attributes.clientId, setAttributes);
 
     // Render PDF thumbnails via PDF.js, then upload as real images
     // First tries to get a cached thumbnail from the server to avoid regeneration

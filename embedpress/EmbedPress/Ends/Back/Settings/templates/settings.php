@@ -20,8 +20,11 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 
 ?>
 
-<div class="embedpress__settings  background__white radius-16 p-24">
-	<h3><?php esc_html_e('Global Embed iFrame', 'embedpress'); ?></h3>
+<div class="embedpress__settings ep-settings-page background__white radius-16 p-24">
+	<div class="ep-settings__head">
+		<h3><?php esc_html_e('Settings', 'embedpress'); ?></h3>
+		<p><?php esc_html_e('Defaults for every embed on this site. A block, widget or shortcode can still set its own values.', 'embedpress'); ?></p>
+	</div>
 	<div class="shortcode-settings-wrapper">
 		<div class="embedpress__settings embedpress_general_settings__form">
 			<div class="embedpress__settings__form">
@@ -31,11 +34,17 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 					echo  $nonce_field;
 					?>
 					<div class="mb-20">
+						<div class="ep-settings__section">
+							<h4><?php esc_html_e('Embed size', 'embedpress'); ?></h4>
+						</div>
 						<div class="form__group">
-							<p class="form__label"><?php esc_html_e('Embed iFrame Width', 'embedpress'); ?></p>
+							<div class="form__label">
+								<label class="ep-settings__name" for="ep-embed-width"><?php esc_html_e('Width', 'embedpress'); ?></label>
+								<span class="ep-settings__hint"><?php esc_html_e('Used when an embed does not set its own width.', 'embedpress'); ?></span>
+							</div>
 							<div class="form__control__wrap">
 								<div class="input__flex">
-									<input type="number" name="enableEmbedResizeWidth" class="form__control"
+									<input type="number" id="ep-embed-width" min="1" name="enableEmbedResizeWidth" class="form__control"
 										data-default="<?php echo esc_attr($enableEmbedResizeWidth); ?>"
 										value="<?php echo esc_attr($enableEmbedResizeWidth); ?>">
 									<span class="frame__unit">px</span>
@@ -43,19 +52,28 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 							</div>
 						</div>
 						<div class="form__group">
-							<p class="form__label"><?php esc_html_e('Embed iFrame Height', 'embedpress'); ?></p>
+							<div class="form__label">
+								<label class="ep-settings__name" for="ep-embed-height"><?php esc_html_e('Height', 'embedpress'); ?></label>
+								<span class="ep-settings__hint"><?php esc_html_e('Used when an embed does not set its own height.', 'embedpress'); ?></span>
+							</div>
 							<div class="form__control__wrap">
 								<div class="input__flex">
-									<input type="number" name="enableEmbedResizeHeight" class="form__control"
+									<input type="number" id="ep-embed-height" min="1" name="enableEmbedResizeHeight" class="form__control"
 										data-default="<?php echo esc_attr($enableEmbedResizeHeight); ?>"
 										value="<?php echo esc_attr($enableEmbedResizeHeight); ?>">
 									<span class="frame__unit">px</span>
 								</div>
 							</div>
 						</div>
+						<div class="ep-settings__section">
+							<h4><?php esc_html_e('Loading and display', 'embedpress'); ?></h4>
+						</div>
 						<div class="form__group">
-							<p class="form__label"><?php esc_html_e('Lazy Load', 'embedpress');
-													echo !$pro_active ? ' <span class="isPro">PRO</span>' : ''; ?> </p>
+							<div class="form__label">
+								<span class="ep-settings__name"><?php esc_html_e('Lazy Load', 'embedpress');
+													echo !$pro_active ? ' <span class="isPro">PRO</span>' : ''; ?></span>
+								<span class="ep-settings__hint"><?php esc_html_e('Load embeds only when they scroll into view, so pages open faster.', 'embedpress'); ?></span>
+							</div>
 							<div class="form__control__wrap">
 								<label class="input__switch switch__text <?php echo $pro_active ? '' : 'isPro'; ?>">
 									<input type="checkbox" name="g_lazyload"
@@ -69,8 +87,11 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 								} ?>
 							</div>
 						</div>
-						<div class="form__group<?php echo !is_embedpress_pro_active() ? ' pdf_custom_color_settings' : ''; ?>">
-							<p class="form__label"><?php echo esc_html__('PDF Custom Color', 'embedpress'); ?></p>
+						<div class="form__group ep-pdf-color-group<?php echo !is_embedpress_pro_active() ? ' pdf_custom_color_settings' : ''; ?>">
+							<div class="form__label">
+								<span class="ep-settings__name"><?php echo esc_html__('PDF Custom Color', 'embedpress'); ?></span>
+								<span class="ep-settings__hint"><?php esc_html_e('Give every PDF viewer the same toolbar color. Turn it on, then open Settings to pick the color.', 'embedpress'); ?></span>
+							</div>
 							<div class="form__control__wrap">
 								<label class="input__switch switch__text">
 									<input type="checkbox" name="pdf_custom_color_settings"
@@ -84,21 +105,61 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 								</label>
 
 								<div class="logo__adjust__wrap">
-									<div class="form__control__wrap">
-										<div class="input__flex">
-											<input type="color" id="embedpress_pdf_global_custom_color"
-												name="custom_color"
-												data-default="<?php echo esc_attr($custom_color); ?>"
-												data-value="<?php echo esc_attr($custom_color); ?>"
-												value="<?php echo esc_attr($custom_color); ?>">
+									<div class="ep-pdf-color">
+										<div class="ep-pdf-color__row">
+											<div class="ep-pdf-color__text">
+												<label for="embedpress_pdf_global_custom_color"><?php esc_html_e('Toolbar color', 'embedpress'); ?></label>
+												<span><?php esc_html_e('Used for the toolbar of every PDF viewer.', 'embedpress'); ?></span>
+											</div>
+											<div class="ep-pdf-color__picker">
+												<input type="color" id="embedpress_pdf_global_custom_color"
+													name="custom_color"
+													data-default="<?php echo esc_attr($custom_color); ?>"
+													data-value="<?php echo esc_attr($custom_color); ?>"
+													value="<?php echo esc_attr($custom_color); ?>">
+												<code class="ep-pdf-color__hex"><?php echo esc_html(strtoupper($custom_color)); ?></code>
+											</div>
+										</div>
+										<div class="ep-pdf-color__preview" aria-hidden="true" style="--ep-pdf-toolbar: <?php echo esc_attr($custom_color); ?>;">
+											<span class="ep-pdf-color__bar">
+												<i></i><i></i><i></i>
+												<b></b>
+												<i></i><i></i>
+											</span>
+											<span class="ep-pdf-color__page"><em></em><em></em><em></em></span>
 										</div>
 									</div>
 								</div>
 
 							</div>
 						</div>
+						<div class="form__group mb0">
+							<div class="form__label">
+								<span class="ep-settings__name"><?php
+													/*translators: % means coming soon text markup*/
+													printf(esc_html__('Loading Animation %s', 'embedpress'), $coming_soon);
+
+													echo !$pro_active ? ' <span class="isPro">PRO</span>' : ''; ?></span>
+								<span class="ep-settings__hint"><?php esc_html_e('Show an animation while an embed loads.', 'embedpress'); ?></span>
+							</div>
+							<div class="form__control__wrap">
+								<label class="input__switch switch__text  isPro">
+									<input type="checkbox" name="g_loading_animation" data-default="1" value="1"
+										disabled>
+									<span></span>
+								</label>
+								<?php include EMBEDPRESS_SETTINGS_PATH . 'templates/partials/alert-coming-soon.php'; ?>
+							</div>
+						</div>
+
+						<div class="ep-settings__section">
+							<h4><?php esc_html_e('Dashboard', 'embedpress'); ?></h4>
+						</div>
 						<div class="form__group turn_off_rating_help">
-							<p class="form__label"><?php echo esc_html__('Help', 'embedpress'); ?></p>
+							<div class="form__label">
+								<span class="ep-settings__name"><?php echo esc_html__('Help', 'embedpress'); ?></span>
+								<span class="ep-settings__hint"><?php esc_html_e('Show the "Need help?" box and upgrade links in the block editor sidebar.', 'embedpress'); ?></span>
+							</div>
 							<div class="form__control__wrap">
 								<label class="input__switch switch__text">
 									<input type="checkbox" name="turn_off_rating_help"
@@ -116,7 +177,10 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 						$license_info = Helper::get_license_info();
 						if (isset($license_info['is_pro_active']) && !$license_info['is_pro_active']) { ?>
 							<div class="form__group turn_off_milestone">
-								<p class="form__label"><?php echo esc_html__('Milestone', 'embedpress'); ?></p>
+								<div class="form__label">
+									<span class="ep-settings__name"><?php echo esc_html__('Milestone', 'embedpress'); ?></span>
+									<span class="ep-settings__hint"><?php esc_html_e('Show a notice in the dashboard when your embeds reach a new view milestone.', 'embedpress'); ?></span>
+								</div>
 								<div class="form__control__wrap">
 									<label class="input__switch switch__text">
 										<input type="checkbox" name="turn_off_milestone"
@@ -129,26 +193,13 @@ $enableEmbedResizeWidth = isset($g_settings['enableEmbedResizeWidth']) ? intval(
 							</div>
 						<?php } ?>
 
-						<div class="form__group mb0">
-							<p class="form__label"><?php
-													/*translators: % means coming soon text markup*/
-													printf(esc_html__('Loading Animation %s', 'embedpress'), $coming_soon);
-
-													echo !$pro_active ? ' <span class="isPro">PRO</span>' : ''; ?>
-							</p>
-							<div class="form__control__wrap">
-								<label class="input__switch switch__text  isPro">
-									<input type="checkbox" name="g_loading_animation" data-default="1" value="1"
-										disabled>
-									<span></span>
-								</label>
-								<?php include EMBEDPRESS_SETTINGS_PATH . 'templates/partials/alert-coming-soon.php'; ?>
-							</div>
-						</div>
 					</div>
 					<?php do_action('embedpress_after_general_settings_fields');  ?>
-					<button class="button button__themeColor radius-10 embedpress-submit-btn" name="submit"
-						value="settings"><?php esc_html_e('Save Changes', 'embedpress'); ?></button>
+					<div class="ep-settings__footer">
+						<span><?php esc_html_e('Changes apply to embeds that use the defaults.', 'embedpress'); ?></span>
+						<button class="button button__themeColor radius-10 embedpress-submit-btn" name="submit"
+							value="settings"><?php esc_html_e('Save Changes', 'embedpress'); ?></button>
+					</div>
 				</form>
 			</div>
 		</div>

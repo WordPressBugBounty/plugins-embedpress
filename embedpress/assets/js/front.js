@@ -1184,3 +1184,161 @@ jQuery(document).on('click', '.ep-load-more-button', function(e) {
     });
 });
 
+// SmugMug gallery grid (#346): "Load more" appends the next signed page, and
+// photos open in an in-page lightbox (prev/next, arrow keys, Esc).
+(function () {
+    var lightbox = null;
+    var state = { items: [], index: 0, opener: null };
+
+    function buildLightbox() {
+        var el = document.createElement('div');
+        el.className = 'ep-smugmug-lightbox';
+        el.setAttribute('role', 'dialog');
+        el.setAttribute('aria-modal', 'true');
+        el.setAttribute('aria-label', 'Photo viewer');
+        el.hidden = true;
+        el.innerHTML =
+            '<button type="button" class="ep-smugmug-lightbox__close" aria-label="Close">&times;</button>' +
+            '<button type="button" class="ep-smugmug-lightbox__nav ep-smugmug-lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
+            '<figure class="ep-smugmug-lightbox__figure">' +
+            '<img class="ep-smugmug-lightbox__img" alt="" />' +
+            '<figcaption class="ep-smugmug-lightbox__caption">' +
+            '<span class="ep-smugmug-lightbox__title"></span>' +
+            '<span class="ep-smugmug-lightbox__counter"></span>' +
+            '</figcaption>' +
+            '</figure>' +
+            '<button type="button" class="ep-smugmug-lightbox__nav ep-smugmug-lightbox__next" aria-label="Next photo">&#8250;</button>';
+        document.body.appendChild(el);
+
+        el.addEventListener('click', function (event) {
+            var t = event.target;
+            if (t.closest('.ep-smugmug-lightbox__close') || t === el) {
+                close();
+            } else if (t.closest('.ep-smugmug-lightbox__prev')) {
+                show(state.index - 1);
+            } else if (t.closest('.ep-smugmug-lightbox__next')) {
+                show(state.index + 1);
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (!lightbox || lightbox.hidden) {
+                return;
+            }
+            if (event.key === 'Escape') {
+                close();
+            } else if (event.key === 'ArrowLeft') {
+                show(state.index - 1);
+            } else if (event.key === 'ArrowRight') {
+                show(state.index + 1);
+            }
+        });
+        return el;
+    }
+
+    function show(index) {
+        if (index < 0 || index >= state.items.length) {
+            return;
+        }
+        state.index = index;
+        var item = state.items[index];
+        var img = lightbox.querySelector('.ep-smugmug-lightbox__img');
+        var thumb = item.querySelector('img');
+        lightbox.classList.add('is-loading');
+        img.onload = function () { lightbox.classList.remove('is-loading'); };
+        img.src = item.getAttribute('href');
+        img.alt = thumb ? thumb.getAttribute('alt') || '' : '';
+        lightbox.querySelector('.ep-smugmug-lightbox__title').textContent = item.getAttribute('data-title') || '';
+        lightbox.querySelector('.ep-smugmug-lightbox__counter').textContent = (index + 1) + ' / ' + state.items.length;
+        lightbox.querySelector('.ep-smugmug-lightbox__prev').disabled = index === 0;
+        lightbox.querySelector('.ep-smugmug-lightbox__next').disabled = index === state.items.length - 1;
+    }
+
+    function open(item) {
+        var album = item.closest('.smugmug-album');
+        lightbox = lightbox || buildLightbox();
+        state.items = Array.prototype.slice.call(album.querySelectorAll('.smugmug-album__item'));
+        state.opener = item;
+        lightbox.hidden = false;
+        document.documentElement.classList.add('ep-smugmug-lightbox-open');
+        show(state.items.indexOf(item));
+        lightbox.querySelector('.ep-smugmug-lightbox__close').focus();
+    }
+
+    function close() {
+        lightbox.hidden = true;
+        lightbox.querySelector('.ep-smugmug-lightbox__img').removeAttribute('src');
+        document.documentElement.classList.remove('ep-smugmug-lightbox-open');
+        if (state.opener) {
+            state.opener.focus();
+        }
+    }
+
+    function loadMore(button) {
+        var album = button.closest('.smugmug-album');
+        var grid = album ? album.querySelector('.smugmug-album__grid') : null;
+        if (!grid || typeof embedpressFrontendData === 'undefined') {
+            return;
+        }
+
+        var body = new URLSearchParams();
+        body.append('action', 'embedpress_smugmug_page');
+        body.append('album', button.getAttribute('data-album') || '');
+        body.append('start', button.getAttribute('data-start') || '');
+        body.append('count', button.getAttribute('data-count') || '');
+        body.append('sig', button.getAttribute('data-sig') || '');
+
+        var label = button.textContent;
+        button.disabled = true;
+        button.classList.add('is-loading');
+
+        fetch(embedpressFrontendData.ajaxurl, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+            body: body.toString()
+        })
+            .then(function (response) { return response.json(); })
+            .then(function (json) {
+                if (!json || !json.success || !json.data) {
+                    throw new Error('bad response');
+                }
+                grid.insertAdjacentHTML('beforeend', json.data.items || '');
+                var counter = album.querySelector('.smugmug-album__count');
+                if (counter && json.data.label) {
+                    counter.textContent = json.data.label;
+                }
+                if (json.data.more) {
+                    button.insertAdjacentHTML('afterend', json.data.more);
+                }
+                button.remove();
+            })
+            .catch(function () {
+                button.disabled = false;
+                button.classList.remove('is-loading');
+                button.textContent = label;
+            });
+    }
+
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) {
+            return;
+        }
+
+        var button = target.closest('.smugmug-album__more');
+        if (button) {
+            event.preventDefault();
+            if (!button.disabled) {
+                loadMore(button);
+            }
+            return;
+        }
+
+        var item = target.closest('.smugmug-album__item');
+        // Let modified clicks (new tab/window) fall through to the plain link.
+        if (item && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+            event.preventDefault();
+            open(item);
+        }
+    });
+})();

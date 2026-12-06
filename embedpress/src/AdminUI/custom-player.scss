@@ -1,12 +1,11 @@
 /**
  * Custom Player admin app — styles
  *
- * Design tokens match the onboarding wizard (DM Sans, $5b4e96 brand,
+ * Design tokens match the onboarding wizard (Inter, $5b4e96 brand,
  * 20px rounded white cards on #f5f7fd background) so the two pages
  * feel like the same product.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
 
 $ep-brand: #5b4e96;
 $ep-brand-dark: #474559;
@@ -35,7 +34,7 @@ $ep-coral: #ff7369;
 
 .ep-cp {
     font-family:
-        "DM Sans",
+        "Inter",
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
@@ -77,61 +76,125 @@ $ep-coral: #ff7369;
         color: $ep-text-secondary;
     }
 
-    /* ---------- Tabs ---------- */
+    /* ---------- Tabs (summary cards) ---------- */
     &__tabs {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
-        margin-bottom: 20px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+
+        @media (max-width: 960px) {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
     }
     &__tab {
         all: unset;
+        box-sizing: border-box;
         cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        padding: 18px 20px;
         background: #fff;
         border: 1px solid $ep-border;
-        border-radius: 12px;
-        padding: 16px 20px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
+        border-radius: 14px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
         position: relative;
-        transition: all 0.15s ease;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 
         &:hover {
-            border-color: lighten($ep-brand, 20%);
-            box-shadow: 0 2px 8px rgba(91, 78, 150, 0.06);
+            border-color: #d5d1e8;
+            box-shadow: 0 4px 12px rgba(16, 24, 40, 0.06);
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(91, 78, 150, 0.25);
         }
 
         &--active {
             border-color: $ep-brand;
-            background: $ep-brand-light;
-            box-shadow: 0 2px 8px rgba(91, 78, 150, 0.1);
+            background: #faf9fe;
+            box-shadow: 0 0 0 1px $ep-brand, 0 4px 14px rgba(91, 78, 150, 0.1);
+
+            &:hover {
+                border-color: $ep-brand;
+                box-shadow: 0 0 0 1px $ep-brand, 0 4px 14px rgba(91, 78, 150, 0.12);
+            }
+
+            &:focus-visible {
+                box-shadow: 0 0 0 1px $ep-brand, 0 0 0 4px rgba(91, 78, 150, 0.25);
+            }
         }
     }
+    &__tab-icon {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: #f1effa;
+        color: $ep-brand;
+        transition: background 0.15s ease, color 0.15s ease;
+    }
+    &__tab--active &__tab-icon {
+        background: $ep-brand;
+        color: #fff;
+    }
+    &__tab-text {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
     &__tab-label {
-        font-size: 16px;
+        font-size: 15px;
         font-weight: 600;
+        line-height: 1.3;
         color: $ep-text-primary;
     }
-    &__tab--active &__tab-label {
-        color: $ep-brand;
-    }
     &__tab-hint {
-        font-size: 12px;
+        font-size: 13px;
+        line-height: 1.4;
         color: $ep-text-secondary;
     }
     &__tab-count {
-        position: absolute;
-        top: 16px;
-        right: 16px;
-        background: $ep-brand;
-        color: #fff;
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: $ep-text-primary;
+    }
+    &__tab--active &__tab-count {
+        color: $ep-brand;
+    }
+    &__tab-count--loading {
+        width: 28px;
+        height: 20px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #f0f1f6 0%, #e6e7ef 50%, #f0f1f6 100%);
+        background-size: 200% 100%;
+        animation: ep-cp-count-shimmer 1.2s ease-in-out infinite;
+    }
+    &__tab-pro {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #f1effa;
+        color: $ep-brand;
         font-size: 11px;
         font-weight: 600;
-        padding: 2px 8px;
-        border-radius: 10px;
-        min-width: 22px;
-        text-align: center;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
     }
 
     /* ---------- Body card ---------- */
@@ -552,4 +615,154 @@ $ep-coral: #ff7369;
 
         svg { transition: transform 0.2s ease; }
     }
+}
+
+@keyframes ep-cp-count-shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ep-cp__tab-count--loading { animation: none; }
+}
+
+/* ---------- Locked tab teaser (free plan) ----------
+ * A blurred preview of the Pro dashboard, built from made-up figures,
+ * with the upgrade call to action on top (same idea as the analytics
+ * page teasers).
+ */
+.ep-cp {
+    &__panel--teaser {
+        padding: 0;
+        overflow: hidden;
+    }
+
+    &__teaser {
+        position: relative;
+        min-height: 460px;
+    }
+
+    &__teaser-preview {
+        padding: 24px;
+        filter: blur(4px);
+        opacity: 0.85;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    &__teaser-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    &__teaser-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 16px 18px;
+        border: 1px solid $ep-border;
+        border-radius: 12px;
+        background: #fafbfe;
+    }
+
+    &__teaser-stat-label {
+        font-size: 12px;
+        color: $ep-text-secondary;
+    }
+
+    &__teaser-stat-value {
+        font-size: 22px;
+        font-weight: 700;
+        color: $ep-text-primary;
+    }
+
+    &__teaser-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th {
+            padding: 10px 14px;
+            background: #fafbfe;
+            border-bottom: 1px solid $ep-border !important;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: left;
+            text-transform: uppercase;
+            color: $ep-text-secondary;
+        }
+
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid $ep-border !important;
+            font-size: 13px;
+            color: $ep-text-primary;
+        }
+    }
+
+    &__teaser-heatmap {
+        display: flex;
+        align-items: flex-end;
+        gap: 4px;
+        height: 240px;
+        padding: 12px 4px 0;
+        border-bottom: 1px solid $ep-border;
+
+        span {
+            flex: 1 1 0;
+            border-radius: 4px 4px 0 0;
+            background: $ep-brand;
+        }
+    }
+
+    &__teaser-cta {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        text-align: center;
+        background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 70%);
+
+        .ep-cp__upgrade-title {
+            max-width: 420px;
+            font-size: 18px;
+        }
+
+        .ep-cp__upgrade-body {
+            max-width: 600px;
+        }
+
+        .ep-cp__upgrade-cta {
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+    }
+
+    &__teaser-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 12px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #ece8ff;
+        color: $ep-brand;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+}
+
+// Unlock to Pro: same button as the Hub upgrade card.
+@import "../Shared/styles/unlock-premium-button";
+
+.ep-cp .ep-cp__upgrade-cta,
+.ep-cp .ep-cp__teaser-cta .ep-cp__upgrade-cta {
+    @include ep-unlock-premium-button;
 }

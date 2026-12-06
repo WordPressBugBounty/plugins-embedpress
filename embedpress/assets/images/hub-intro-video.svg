@@ -1,0 +1,119 @@
+<svg width="376" height="440" viewBox="0 0 376 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="376" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6F4FD"/>
+      <stop offset="1" stop-color="#E2DCF4"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(330 60) rotate(90) scale(150)">
+      <stop offset="0" stop-color="#C9BEF0" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#C9BEF0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 410) rotate(90) scale(160)">
+      <stop offset="0" stop-color="#D7CFF5" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#D7CFF5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="video" x1="48" y1="146" x2="328" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3A2F6E"/>
+      <stop offset=".55" stop-color="#5B4E96"/>
+      <stop offset="1" stop-color="#8A7BD1"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="200" x2="0" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B9ADEB" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#B9ADEB" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#5B4E96" fill-opacity=".12"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3A2F6E" flood-opacity=".18"/>
+    </filter>
+    <filter id="chip" x="-40%" y="-40%" width="180%" height="200%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3A2F6E" flood-opacity=".16"/>
+    </filter>
+    <clipPath id="videoClip">
+      <rect x="48" y="146" width="280" height="148" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="376" height="440" fill="url(#bg)"/>
+  <rect width="376" height="440" fill="url(#dots)"/>
+  <rect width="376" height="440" fill="url(#glowA)"/>
+  <rect width="376" height="440" fill="url(#glowB)"/>
+
+  <!-- editor window -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="74" width="320" height="300" rx="14" fill="#FFFFFF"/>
+  </g>
+  <path d="M28 88C28 80.268 34.268 74 42 74H334C341.732 74 348 80.268 348 88V102H28V88Z" fill="#F4F2FB"/>
+  <circle cx="46" cy="88" r="4" fill="#FF6B6B"/>
+  <circle cx="60" cy="88" r="4" fill="#FFC24B"/>
+  <circle cx="74" cy="88" r="4" fill="#3DD68C"/>
+  <rect x="104" y="82" width="168" height="12" rx="6" fill="#FFFFFF"/>
+  <rect x="300" y="82" width="34" height="12" rx="6" fill="#5B4E96"/>
+
+  <!-- title skeleton -->
+  <rect x="48" y="118" width="150" height="10" rx="5" fill="#2B2350" fill-opacity=".85"/>
+  <rect x="206" y="118" width="60" height="10" rx="5" fill="#2B2350" fill-opacity=".2"/>
+
+  <!-- embedded video block -->
+  <rect x="44" y="142" width="288" height="156" rx="13" stroke="#5B4E96" stroke-width="2" stroke-dasharray="5 4" fill="none" opacity=".55"/>
+  <g clip-path="url(#videoClip)">
+    <rect x="48" y="146" width="280" height="148" fill="url(#video)"/>
+    <circle cx="282" cy="176" r="14" fill="#FFD76A" fill-opacity=".85"/>
+    <path d="M48 262L108 214L150 246L206 196L268 244L328 206V294H48V262Z" fill="url(#hill)"/>
+    <path d="M48 280L120 246L184 270L252 238L328 266V294H48V280Z" fill="#2B2350" fill-opacity=".45"/>
+    <rect x="48" y="272" width="280" height="22" fill="#1E183B" fill-opacity=".55"/>
+    <rect x="60" y="282" width="210" height="3" rx="1.5" fill="#FFFFFF" fill-opacity=".3"/>
+    <rect x="60" y="282" width="92" height="3" rx="1.5" fill="#FFFFFF"/>
+    <circle cx="152" cy="283.5" r="4" fill="#FFFFFF"/>
+    <rect x="280" y="280" width="10" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".8"/>
+    <rect x="298" y="280" width="18" height="7" rx="1.5" fill="#FFFFFF" fill-opacity=".8"/>
+  </g>
+
+  <!-- body skeleton -->
+  <rect x="48" y="316" width="240" height="8" rx="4" fill="#2B2350" fill-opacity=".14"/>
+  <rect x="48" y="332" width="200" height="8" rx="4" fill="#2B2350" fill-opacity=".14"/>
+  <rect x="48" y="348" width="150" height="8" rx="4" fill="#2B2350" fill-opacity=".14"/>
+
+  <!-- floating: EmbedPress block chip -->
+  <g filter="url(#chip)">
+    <rect x="16" y="28" width="132" height="34" rx="10" fill="#FFFFFF"/>
+  </g>
+  <rect x="24" y="35" width="20" height="20" rx="6" fill="#5B4E96"/>
+  <path d="M30.5 47.5L33 45M37.5 42.5L35 45M32 42.5H31A2.5 2.5 0 0 0 31 47.5H32M36 47.5H37A2.5 2.5 0 0 0 37 42.5H36" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="52" y="38" width="70" height="6" rx="3" fill="#2B2350" fill-opacity=".8"/>
+  <rect x="52" y="48" width="44" height="5" rx="2.5" fill="#2B2350" fill-opacity=".25"/>
+
+  <!-- floating: YouTube -->
+  <g filter="url(#chip)">
+    <rect x="300" y="30" width="48" height="40" rx="11" fill="#FFFFFF"/>
+  </g>
+  <rect x="311" y="41" width="26" height="18" rx="5" fill="#FF3D3D"/>
+  <path d="M321.5 45.5V54.5L329 50L321.5 45.5Z" fill="#FFFFFF"/>
+
+  <!-- floating: PDF -->
+  <g filter="url(#chip)">
+    <rect x="318" y="226" width="44" height="50" rx="11" fill="#FFFFFF"/>
+  </g>
+  <path d="M331 236H344L350 242V264C350 265.105 349.105 266 348 266H331C329.895 266 329 265.105 329 264V238C329 236.895 329.895 236 331 236Z" fill="#FFE9E6"/>
+  <path d="M344 236V242H350" stroke="#F0624D" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="333" y="250" width="13" height="7" rx="2" fill="#F0624D"/>
+
+  <!-- floating: Vimeo -->
+  <g filter="url(#chip)">
+    <rect x="12" y="200" width="44" height="44" rx="11" fill="#FFFFFF"/>
+  </g>
+  <circle cx="34" cy="222" r="13" fill="#E6F6FD"/>
+  <path d="M27 219.5C28.6 218 30 216.9 31 217C32.4 217.2 32.6 219.6 33.2 222.4C33.7 224.8 34.3 225.6 35 225.6C35.9 225.6 38 221.6 38.2 220.4C38.5 218.6 37.6 217.9 36.2 218.5C37 215.8 40.7 215.3 41 218.2C41.3 221.4 37.3 228 34.6 228.5C32 229 31.3 223.9 30.6 221C30.2 219.5 29.8 219 28.2 220.4L27 219.5Z" fill="#1AB7EA"/>
+
+  <!-- floating: published toast -->
+  <g filter="url(#chip)">
+    <rect x="160" y="386" width="170" height="38" rx="12" fill="#FFFFFF"/>
+  </g>
+  <circle cx="182" cy="405" r="10" fill="#E3F8EE"/>
+  <path d="M177.5 405.2L180.7 408.4L186.5 402" stroke="#12A86B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="200" y="399" width="76" height="6" rx="3" fill="#2B2350" fill-opacity=".8"/>
+  <rect x="200" y="409" width="50" height="5" rx="2.5" fill="#2B2350" fill-opacity=".25"/>
+  <rect x="284" y="396" width="36" height="18" rx="9" fill="#5B4E96"/>
+</svg>

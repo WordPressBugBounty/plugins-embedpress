@@ -254,21 +254,111 @@ trait Shared
     /**
      * Admin notices on EmbedPress screens.
      *
-     * WordPress core and other plugins' notices are left untouched (WP.org
-     * guideline 11) — they render above the EmbedPress app. Only EmbedPress's
-     * own promotional notices (review / opt-in) are kept off these screens,
-     * via their `display_if` gate in notices(). Here we just fire the
-     * `ep_admin_notices` hook used for EmbedPress-specific notices.
-     *
-     * Kept under its historical name; it no longer removes any callbacks.
+     * Notices that other plugins and themes add are removed on EmbedPress's
+     * own screens so they don't sit on top of the EmbedPress app. WordPress
+     * core notices (updates, errors, "settings saved") and EmbedPress / Pro
+     * notices are kept. EmbedPress's own promotional notices (review / opt-in)
+     * stay off these screens through their `display_if` gate in notices().
+     * We also fire the `ep_admin_notices` hook used for EmbedPress-specific
+     * notices.
      */
     public function remove_admin_notice()
     {
+        if ($this->is_embedpress_admin_page()) {
+            $this->remove_third_party_notices();
+        }
+
         $current_screen = get_current_screen();
         if ($current_screen && ($current_screen->id == 'toplevel_page_embedpress' || $current_screen->id == 'embedpress_page_embedpress-analytics')) {
             add_action('admin_notices', function () {
                 do_action('ep_admin_notices');
             });
         }
+    }
+
+    /**
+     * Unhook admin notice callbacks that come from other plugins or themes.
+     *
+     * Each callback is traced to the file it is defined in. Callbacks from
+     * wp-content/plugins, mu-plugins or themes are removed, except the ones
+     * from EmbedPress and EmbedPress Pro. Core callbacks are left alone.
+     */
+    private function remove_third_party_notices()
+    {
+        global $wp_filter;
+
+        $own_dirs = array_map(
+            function ($slug) {
+                return trailingslashit(wp_normalize_path(WP_PLUGIN_DIR . '/' . $slug));
+            },
+            ['embedpress', 'embedpress-pro']
+        );
+
+        $third_party_dirs = [
+            trailingslashit(wp_normalize_path(WP_PLUGIN_DIR)),
+            trailingslashit(wp_normalize_path(WPMU_PLUGIN_DIR)),
+            trailingslashit(wp_normalize_path(get_theme_root())),
+        ];
+
+        $hooks = ['admin_notices', 'all_admin_notices', 'user_admin_notices', 'network_admin_notices'];
+
+        foreach ($hooks as $hook) {
+            if (empty($wp_filter[$hook]) || !($wp_filter[$hook] instanceof \WP_Hook)) {
+                continue;
+            }
+
+            foreach ($wp_filter[$hook]->callbacks as $priority => $callbacks) {
+                foreach ($callbacks as $callback) {
+                    $file = $this->get_callback_file($callback['function']);
+                    if (!$file) {
+                        continue;
+                    }
+
+                    foreach ($own_dirs as $dir) {
+                        if (strpos($file, $dir) === 0) {
+                            continue 2;
+                        }
+                    }
+
+                    foreach ($third_party_dirs as $dir) {
+                        if (strpos($file, $dir) === 0) {
+                            remove_action($hook, $callback['function'], $priority);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * The file a hook callback is defined in, or '' when it can't be found.
+     *
+     * @param callable|mixed $callback
+     * @return string
+     */
+    private function get_callback_file($callback)
+    {
+        try {
+            if (is_string($callback) && strpos($callback, '::') !== false) {
+                $callback = explode('::', $callback, 2);
+            }
+
+            if (is_array($callback) && count($callback) === 2) {
+                $reflection = new \ReflectionMethod($callback[0], $callback[1]);
+            } elseif (is_object($callback) && !($callback instanceof \Closure)) {
+                $reflection = new \ReflectionMethod($callback, '__invoke');
+            } elseif (is_string($callback) || $callback instanceof \Closure) {
+                $reflection = new \ReflectionFunction($callback);
+            } else {
+                return '';
+            }
+        } catch (\ReflectionException $e) {
+            return '';
+        }
+
+        $file = $reflection->getFileName();
+
+        return $file ? wp_normalize_path($file) : '';
     }
 }

@@ -546,7 +546,7 @@ const EmbedDetailsModal = ({ isOpen, onClose, embedData }) => {
                         <div className="ep-pro-unlock-content">
                             <div className="ep-pro-unlock-actions">
                                 <button className="ep-unlock-btn ep-unlock-btn-primary" onClick={handleUpgradeClick}>
-                                    {__('Unlock Pro Features', 'embedpress')}
+                                    {__('Unlock Premium Features', 'embedpress')}
                                 </button>
                             </div>
                         </div>

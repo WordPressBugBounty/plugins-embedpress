@@ -2,7 +2,107 @@ import React, { useState } from 'react';
 
 const { __ } = wp.i18n;
 
-export default function ProOverlay({ children, showOverlay = true, onEyeClick = null }) {
+// Static, made-up figures for the locked teaser. They are not the site's
+// data: Pro components (and the real numbers) are never rendered for
+// non-Pro users, see the note in ProOverlay below.
+const TEASER_ROWS = {
+    utm: [
+        ['www.google.com', '2,184', '312', '14.3%'],
+        ['l.facebook.com', '968', '171', '17.7%'],
+        ['newsletter.example.com', '645', '98', '15.2%'],
+        ['www.linkedin.com', '512', '64', '12.5%'],
+        ['t.co', '388', '57', '14.7%'],
+        ['www.bing.com', '276', '41', '14.9%'],
+    ],
+    embeds: [
+        ['Product Tour', 'YouTube', '3,412', '486', '9,870'],
+        ['Getting Started Guide', 'PDF', '2,206', '341', '6,512'],
+        ['Customer Story', 'Vimeo', '1,734', '228', '4,903'],
+        ['Podcast Episode 12', 'Spotify', '1,102', '149', '3,276'],
+        ['Pricing Sheet', 'Google Docs', '918', '117', '2,740'],
+        ['Office Location', 'Google Maps', '402', '38', '1,215'],
+    ],
+};
+
+const TEASER_COLUMNS = {
+    utm: ['Traffic Source', 'Views', 'Clicks', 'CTR'],
+    embeds: ['Page Title', 'Source', 'Views', 'Clicks', 'Impressions'],
+};
+
+const TEASER_COUNTRIES = [
+    ['United States', 82], ['United Kingdom', 54], ['Germany', 41],
+    ['India', 36], ['Canada', 27], ['Australia', 19],
+];
+
+function ProTeaserPreview({ preview }) {
+    if (preview === 'donut') {
+        return (
+            <div className="ep-pro-teaser-donut">
+                <svg viewBox="0 0 120 120" width="200" height="200">
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#eceef4" strokeWidth="16" />
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#5b4e96" strokeWidth="16"
+                        strokeDasharray="171 276" transform="rotate(-90 60 60)" />
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#7b6fd0" strokeWidth="16"
+                        strokeDasharray="80 276" strokeDashoffset="-174" transform="rotate(-90 60 60)" />
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#a89ff0" strokeWidth="16"
+                        strokeDasharray="18 276" strokeDashoffset="-257" transform="rotate(-90 60 60)" />
+                </svg>
+                <div className="ep-pro-teaser-legend">
+                    <span><i style={{ background: '#5b4e96' }} />Desktop 62%</span>
+                    <span><i style={{ background: '#7b6fd0' }} />Mobile 30%</span>
+                    <span><i style={{ background: '#a89ff0' }} />Tablet 8%</span>
+                </div>
+            </div>
+        );
+    }
+
+    if (preview === 'chart') {
+        return (
+            <div className="ep-pro-teaser-chart">
+                <svg viewBox="0 0 600 220" preserveAspectRatio="none" width="100%" height="260">
+                    {[40, 90, 140, 190].map((y) => (
+                        <line key={y} x1="0" x2="600" y1={y} y2={y} stroke="#eceef4" strokeWidth="1" />
+                    ))}
+                    <path d="M0 170 C60 150 90 160 140 130 S240 120 290 95 S380 110 430 70 S520 60 600 40 L600 220 L0 220Z" fill="#5b4e96" opacity="0.12" />
+                    <path d="M0 170 C60 150 90 160 140 130 S240 120 290 95 S380 110 430 70 S520 60 600 40" fill="none" stroke="#5b4e96" strokeWidth="3" />
+                    <path d="M0 195 C70 185 110 190 160 175 S260 170 310 155 S400 165 450 140 S540 135 600 120" fill="none" stroke="#e8603f" strokeWidth="3" />
+                </svg>
+            </div>
+        );
+    }
+
+    if (preview === 'bars') {
+        return (
+            <div className="ep-pro-teaser-bars">
+                {TEASER_COUNTRIES.map(([name, share]) => (
+                    <div className="ep-pro-teaser-bar-row" key={name}>
+                        <span className="ep-pro-teaser-bar-label">{name}</span>
+                        <span className="ep-pro-teaser-bar"><span style={{ width: `${share}%` }} /></span>
+                        <span className="ep-pro-teaser-bar-value">{share * 37}</span>
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
+    // Tables: 'utm' or 'embeds'.
+    const columns = TEASER_COLUMNS[preview] || TEASER_COLUMNS.embeds;
+    const rows = TEASER_ROWS[preview] || TEASER_ROWS.embeds;
+    return (
+        <table className="ep-pro-teaser-table">
+            <thead>
+                <tr>{columns.map((c) => <th key={c}>{c}</th>)}</tr>
+            </thead>
+            <tbody>
+                {rows.map((row) => (
+                    <tr key={row[0]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                ))}
+            </tbody>
+        </table>
+    );
+}
+
+export default function ProOverlay({ children, showOverlay = true, preview = 'embeds', title = '' }) {
     const [showProModal, setShowProModal] = useState(false);
 
     // Check if pro is active from global data
@@ -12,17 +112,6 @@ export default function ProOverlay({ children, showOverlay = true, onEyeClick = 
     if (isProActive || !showOverlay) {
         return children;
     }
-
-    const handleEyeClick = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        if (onEyeClick) {
-            onEyeClick();
-        } else {
-            setShowProModal(true);
-        }
-    };
 
     const handleCloseModal = () => {
         setShowProModal(false);
@@ -40,28 +129,31 @@ export default function ProOverlay({ children, showOverlay = true, onEyeClick = 
               *
               * This used to render {children} and lay the overlay on top, so
               * the Pro charts, map and tables were fully mounted in the DOM
-              * (populated with placeholder figures) and became visible to
-              * anyone who removed one div in devtools. The overlay is a
-              * visual treatment, not an access control, so the children are
-              * left unmounted and a sized stand-in keeps the section's
-              * footprint in the layout.
+              * and became visible to anyone who removed one div in devtools.
+              * The children stay unmounted; a blurred preview built from
+              * made-up figures (ProTeaserPreview) shows what the section
+              * looks like, like the teaser in the embed details modal.
               */}
-            <div className="ep-pro-content-container ep-pro-content-locked">
-                <div className="ep-pro-locked-placeholder" aria-hidden="true" />
+            <div className="ep-pro-teaser">
+                <div className="ep-pro-teaser-preview" aria-hidden="true">
+                    <ProTeaserPreview preview={preview} />
+                </div>
 
-                {/* Pro overlay */}
-                <div className="ep-pro-overlay">
-                    <div className="ep-pro-overlay-content">
-                        <button
-                            className="ep-pro-eye-icon"
-                            onClick={handleEyeClick}
-                            title="View Pro Features"
-                        >
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="currentColor" />
-                            </svg>
-                        </button>
-                    </div>
+                <div className="ep-pro-teaser-cta">
+                    <span className="ep-pro-teaser-badge">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="10" rx="2" stroke="currentColor" strokeWidth="2.2" />
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                        </svg>
+                        {__('Pro', 'embedpress')}
+                    </span>
+                    {title && <p className="ep-pro-teaser-title">{title}</p>}
+                    <button type="button" className="ep-unlock-btn ep-unlock-btn-primary" onClick={handleUpgradeClick}>
+                        {__('Unlock Premium Features', 'embedpress')}
+                    </button>
+                    <button type="button" className="ep-pro-teaser-more" onClick={() => setShowProModal(true)}>
+                        {__("See what's included", 'embedpress')}
+                    </button>
                 </div>
             </div>
 
@@ -199,7 +291,7 @@ export default function ProOverlay({ children, showOverlay = true, onEyeClick = 
                                     className="ep-unlock-pro-btn"
                                     onClick={handleUpgradeClick}
                                 >
-                                    {__('Unlock Pro Features', 'embedpress')}
+                                    {__('Unlock Premium Features', 'embedpress')}
                                 </button>
                             </div>
                         </div>

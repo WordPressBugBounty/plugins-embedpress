@@ -291,13 +291,17 @@ class Milestone_Manager
         );
         
         // Get progress towards next milestones
+        // Only the view and embed totals are needed here. get_analytics_data()
+        // also builds every Pro report (geo, device, referrers), which made
+        // this endpoint the slowest call on the analytics page.
         $data_collector = new Data_Collector();
-        $current_stats = $data_collector->get_analytics_data();
+        $views_analytics = $data_collector->get_views_analytics();
+        $content_by_type = $data_collector->get_total_content_by_type();
         
         $progress = [];
         
         // Total views progress
-        $total_views = $current_stats['views_analytics']['total_views'];
+        $total_views = $views_analytics['total_views'];
         $next_views_milestone = $this->get_next_milestone('total_views', $total_views);
         if ($next_views_milestone) {
             $progress['total_views'] = [
@@ -308,7 +312,7 @@ class Milestone_Manager
         }
         
         // Total embeds progress
-        $total_embeds = $current_stats['content_by_type']['total'];
+        $total_embeds = $content_by_type['total'];
         $next_embeds_milestone = $this->get_next_milestone('total_embeds', $total_embeds);
         if ($next_embeds_milestone) {
             $progress['total_embeds'] = [

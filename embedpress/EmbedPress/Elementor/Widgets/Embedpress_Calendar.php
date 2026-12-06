@@ -136,7 +136,7 @@ class Embedpress_Calendar extends Widget_Base
 				'separator' => 'before',
 				'default'   => [
 					'unit' => 'px',
-					'size' => Helper::get_options_value('enableEmbedResizeWidth'),
+					'size' => !empty($value = intval(Helper::get_options_value('enableEmbedResizeWidth'))) ? $value : 600,
 				],
 				'range'     => [
 					'px' => [
@@ -158,7 +158,7 @@ class Embedpress_Calendar extends Widget_Base
 				'type'      => Controls_Manager::SLIDER,
 				'default'   => [
 					'unit' => 'px',
-					'size' => Helper::get_options_value('enableEmbedResizeHeight'),
+					'size' => !empty($value = intval(Helper::get_options_value('enableEmbedResizeHeight'))) ? $value : 600,
 				],
 				'range'     => [
 					'px' => [
@@ -257,7 +257,11 @@ class Embedpress_Calendar extends Widget_Base
 			}
 		}
 		$id = 'embedpress-calendar-' .esc_attr( $this->get_id());
-		$dimension = "width: " . esc_attr($settings['embedpress_elementor_calendar_width']['size']) . "px; height: " . esc_attr($settings['embedpress_elementor_calendar_height']['size']) . "px";
+		// Fall back to 600px when no size is saved and the global embed size is
+		// empty; an empty size printed `width: px; height: px` (#444).
+		$cal_width  = isset($settings['embedpress_elementor_calendar_width']['size']) && is_numeric($settings['embedpress_elementor_calendar_width']['size']) && $settings['embedpress_elementor_calendar_width']['size'] > 0 ? $settings['embedpress_elementor_calendar_width']['size'] : 600;
+		$cal_height = isset($settings['embedpress_elementor_calendar_height']['size']) && is_numeric($settings['embedpress_elementor_calendar_height']['size']) && $settings['embedpress_elementor_calendar_height']['size'] > 0 ? $settings['embedpress_elementor_calendar_height']['size'] : 600;
+		$dimension = "width: " . esc_attr($cal_width) . "px; height: " . esc_attr($cal_height) . "px";
 
 		if(!empty($settings['embedpress_public_cal_link']) && !$this->isGoogleCalendar($settings['embedpress_public_cal_link'])) {
 			echo esc_html__('Invalid Calendar URL.');

@@ -8,7 +8,7 @@
  *
  * Themed with the real EmbedPress design tokens (mirrored from the Analytics UI
  * + EmbedDetailsModal): brand purple #5945b0, navy ink #25396F, slate muted
- * #7C8DB5, soft panel #F5F7FD, coral accent #FE504F, 24px modal radius, DMSans.
+ * #7C8DB5, soft panel #F5F7FD, coral accent #FE504F, 24px modal radius, Inter.
  *
  * Source file: static/css/feature-preview-modal.css
  * Build output: assets/css/feature-preview-modal.css (mirror until vite build).
@@ -30,7 +30,7 @@
     /* coral accent */
     --epwn-line: #eef1f8;
     --epwn-dark: #0f1014;
-    --epwn-font: "DMSans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --epwn-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
     position: fixed;
     inset: 0;

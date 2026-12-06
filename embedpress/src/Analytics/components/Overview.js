@@ -21,43 +21,52 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
         setIsModalOpen(true);
     };
 
-    const renderCard = (title, value, icon, changePercent = 0, showEyeIcon = false) => {
-        const isPositive = changePercent >= 0;
-        const iconClass = isPositive ? 'up-icon' : 'down-icon';
-        const textClass = isPositive ? 'up' : 'down';
-        const strokeColor = isPositive ? '#0E9F6E' : '#F05252';
+    const renderTrend = (changePercent) => {
+        const value = Number.isFinite(changePercent) ? changePercent : 0;
+        const state = value > 0 ? 'up' : value < 0 ? 'down' : 'flat';
+        const arrow = {
+            up: 'M2 11.8327L6 7.83268L8.66667 10.4993L14 5.16602M9.33203 5.16602H13.9987V9.83268',
+            down: 'M2 5.16602L6 9.16602L8.66667 6.49935L14 11.8327M13.9987 7.16602V11.8327H9.33203',
+            flat: 'M2.5 8.5H13.5',
+        }[state];
 
         return (
-            <div className="ep-card">
+            <p className="card-sub">
+                <span className={`ep-trend ep-trend--${state}`}>
+                    <svg width="14" height="14" viewBox="0 0 16 17" fill="none" aria-hidden="true">
+                        <path d={arrow} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {`${Math.abs(value)}%`}
+                </span>
+                <span className="ep-trend-label">vs previous period</span>
+            </p>
+        );
+    };
+
+    const renderCard = (key, title, value, icon, changePercent = 0, showEyeIcon = false) => {
+        const exact = Number(value || 0).toLocaleString();
+
+        return (
+            <div className={`ep-card ep-card--${key}`}>
                 <div className='card-top'>
-                    {icon}
+                    <span className="ep-card-icon">{icon}</span>
                     <h5 className="card-title">{title}</h5>
                     {showEyeIcon && (
                         <button
+                            type="button"
                             className="ep-eye-icon-btn"
                             onClick={handleEyeIconClick}
-                            title="View detailed embed data (PRO feature)"
+                            title="View detailed embed data"
+                            aria-label="View detailed embed data"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="#5b4d96"><path d="M480-320q75 0 127.5-52.5T660-500t-52.5-127.5T480-680t-127.5 52.5T300-500t52.5 127.5T480-320m0-72q-45 0-76.5-31.5T372-500t31.5-76.5T480-608t76.5 31.5T588-500t-31.5 76.5T480-392m0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800t266 81.5T920-500q-54 137-174 218.5T480-200m0-80q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720t-207.5 59.5T128-500q50 101 144.5 160.5T480-280" /></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M480-320q75 0 127.5-52.5T660-500t-52.5-127.5T480-680t-127.5 52.5T300-500t52.5 127.5T480-320m0-72q-45 0-76.5-31.5T372-500t31.5-76.5T480-608t76.5 31.5T588-500t-31.5 76.5T480-392m0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800t266 81.5T920-500q-54 137-174 218.5T480-200m0-80q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720t-207.5 59.5T128-500q50 101 144.5 160.5T480-280" /></svg>
                         </button>
                     )}
                 </div>
-                <h2 className={loading ? 'loading-text' : ''}>{loading ? '...' : formatNumber(value)}</h2>
-                <p className="card-sub">
-                    <svg className={iconClass} width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g clipPath="url(#clip0_2054_4270)">
-                            <path d={isPositive ? "M2 11.8327L6 7.83268L8.66667 10.4993L14 5.16602" : "M2 5.16602L6 9.16602L8.66667 6.49935L14 11.8327"} stroke={strokeColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                            <path d={isPositive ? "M9.33203 5.16602H13.9987V9.83268" : "M13.9987 7.16602V11.8327H9.33203"} stroke={strokeColor} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </g>
-                        <defs>
-                            <clipPath id="clip0_2054_4270">
-                                <rect width="16" height="16" fill="white" transform="translate(0 0.5)" />
-                            </clipPath>
-                        </defs>
-                    </svg>
-                    <span className={textClass}>{Math.abs(changePercent)}%</span>
-                    vs last month
-                </p>
+                <h2 className={loading ? 'loading-text' : ''} title={loading ? undefined : exact}>
+                    {loading ? '...' : formatNumber(value)}
+                </h2>
+                {renderTrend(changePercent)}
             </div>
         );
     };
@@ -80,6 +89,7 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
                 </div>
                 <div className="ep-overview-cards">
                     {renderCard(
+                        'embeds',
                         'Total Embeds',
                         data?.overview?.total_embeds || 0,
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -92,6 +102,7 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
                         true // Show eye icon for Total Embeds
                     )}
                     {renderCard(
+                        'views',
                         'Total Views',
                         data?.overview?.total_views || 0,
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -109,6 +120,7 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
                         getPercentageChange(data?.overview?.total_views, data?.overview?.total_views_previous)
                     )}
                     {renderCard(
+                        'unique',
                         'Unique Views',
                         data?.overview?.total_unique_viewers || 0,
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -131,6 +143,7 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
                         getPercentageChange(data?.overview?.total_unique_viewers, data?.overview?.total_unique_viewers_previous)
                     )}
                     {renderCard(
+                        'clicks',
                         'Total Clicks',
                         data?.overview?.total_clicks || 0,
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -150,6 +163,7 @@ const Overview = ({ data, loading, onFilterChange, contentTypeFilter = 'all' }) 
                         getPercentageChange(data?.overview?.total_clicks, data?.overview?.total_clicks_previous)
                     )}
                     {renderCard(
+                        'impressions',
                         'Total Impressions',
                         data?.overview?.total_impressions || 0,
                         <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">

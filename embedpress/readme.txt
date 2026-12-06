@@ -4,9 +4,9 @@ Author: WPDeveloper
 Author URI: https://wpdeveloper.com
 Tags: embed, embed YouTube, embed PDF, Google Docs, Social Feeds
 Requires at least: 6.2
-Tested up to: 7.1
-Requires PHP: 5.6
-Stable tag: 4.7.3
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 4.8.0
 License: GPLv3 or later
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -358,6 +358,7 @@ Third-party libraries shipped pre-minified, with their upstream source:
 - `assets/js/vendor/vimeo-player.js` – Vimeo Player 2.20.1: [github.com/vimeo/player.js](https://github.com/vimeo/player.js/tree/v2.20.1)
 - `assets/js/vendor/hls/hls.min.js` – hls.js 1.7.3 (Apache-2.0): [github.com/video-dev/hls.js](https://github.com/video-dev/hls.js/tree/v1.7.3)
 - `assets/js/vendor/dashjs/dash.all.min.js` – dash.js 4.7.4 (BSD-3-Clause): [github.com/Dash-Industry-Forum/dash.js](https://github.com/Dash-Industry-Forum/dash.js/tree/v4.7.4)
+- `assets/css/fonts/Inter-*.woff2` – Inter variable font, admin screens only (SIL OFL 1.1, see `assets/css/fonts/Inter-OFL.txt`): [github.com/rsms/inter](https://github.com/rsms/inter)
 
 == External services ==
 
@@ -407,6 +408,28 @@ Some admin screens load images from embedpress.com and cloud.zoobbe.com (What's 
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
+
+= [4.8.0] – 2026-12-06 =
+- Added: Embed schedule to show an embed only between a start and an end date.
+- Added: SmugMug galleries as a photo grid with a lightbox.
+- Added: Figma embeds (design, prototype, FigJam and Slides).
+- Improved: Redesigned admin dashboard and settings pages.
+- Improved: The Analytics page loads faster.
+- Improved: Other plugins' notices no longer show on EmbedPress screens.
+- Improved: Compatibility with WordPress 7.2.
+- Improved: Requires PHP 7.4 or newer.
+- Fixed: Analytics PDF export didn't work.
+- Fixed: Blank flip-book PDF preview in the block editor.
+- Fixed: Twitch block turned invalid after a reload.
+- Fixed: Analytics and content protection reset when a post was saved.
+- Fixed: Elementor Dailymotion player blocked on HTTPS sites.
+- Fixed: Dailymotion embeds lost their height.
+- Fixed: Picture-in-picture was blocked in embeds.
+- Fixed: Elementor Vimeo widget broke the player URL.
+- Fixed: Some Wistia links showed as plain text.
+- Fixed: Elementor Calendar widget size issue.
+- Fixed: PDF lightbox error on Elementor pages.
+- Few minor bug fixes and improvements.
 
 = [4.7.3] – 2026-11-16 =
 - Fixed: Passwords of protected embeds can no longer be guessed through site search (security fix).

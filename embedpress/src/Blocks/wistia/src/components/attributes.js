@@ -28,6 +28,10 @@ const attributes = {
 		type: 'boolean',
 		default: typeof embedpressGutenbergData !== 'undefined' && typeof embedpressGutenbergData.lazyLoad !== 'undefined' ? embedpressGutenbergData.lazyLoad : false
 	},
+	clientId: {
+		type: 'string',
+		default: '',
+	},
 };
 
 export default attributes;

@@ -43,6 +43,7 @@ const { applyFilters } = wp.hooks;
  */
 import ControlHeader from '../../GlobalCoponents/control-heading';
 import LockControl from '../../GlobalCoponents/lock-control';
+import ScheduleControl from '../../GlobalCoponents/schedule-control';
 import ContentShare from '../../GlobalCoponents/social-share-control';
 import AdControl from '../../GlobalCoponents/ads-control';
 import Upgrade from '../../GlobalCoponents/upgrade';
@@ -671,6 +672,7 @@ const Inspector = ({ attributes, setAttributes }) => {
             <CustomBranding attributes={attributes} setAttributes={setAttributes} />
             <AdControl attributes={attributes} setAttributes={setAttributes} />
             <LockControl attributes={attributes} setAttributes={setAttributes} />
+            <ScheduleControl attributes={attributes} setAttributes={setAttributes} />
             <ContentShare attributes={attributes} setAttributes={setAttributes} />
 
             <Upgrade />

@@ -1,12 +1,20 @@
-<?php
-
-?>
-<div class="pro__alert__wrap">
-	<div class="pro__alert__card">
-		<img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/alert.svg'); ?>" alt="">
-
-		<h2><?php esc_html_e( "Opps...", "embedpress" ); ?></h2>
-		<p><?php printf( __( 'This feature is coming soon to the <a href="%s" target="_blank">Premium</a> Version', "embedpress" ), 'https://wpdeveloper.com/in/upgrade-embedpress'); ?></p>
-		<a href="#" class="button radius-10"><?php esc_html_e( "Close", "embedpress" ); ?></a>
+<div class="pro__alert__wrap" role="dialog" aria-modal="true">
+	<div class="pro__alert__card ep-pro-alert">
+		<a href="#" class="button pro__alert__x" aria-label="<?php esc_attr_e( 'Close', 'embedpress' ); ?>">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
+		</a>
+		<span class="ep-pro-alert__icon" aria-hidden="true">
+			<img src="<?php echo esc_url( EMBEDPRESS_URL_ASSETS . 'images/icons/crown.png' ); ?>" alt="" width="28" height="28">
+		</span>
+		<span class="ep-pro-alert__badge"><?php esc_html_e( 'Coming soon', 'embedpress' ); ?></span>
+		<h2><?php esc_html_e( 'Coming soon to EmbedPress Pro', 'embedpress' ); ?></h2>
+		<p><?php esc_html_e( 'This feature is coming soon to the Premium Version. Upgrade now and get it as soon as it ships.', 'embedpress' ); ?></p>
+		<div class="ep-pro-alert__actions">
+			<a href="<?php echo esc_url( 'https://wpdeveloper.com/in/upgrade-embedpress' ); ?>" target="_blank" rel="noopener noreferrer" class="ep-pro-alert__upgrade">
+				<img src="<?php echo esc_url( EMBEDPRESS_URL_ASSETS . 'images/icons/crown.png' ); ?>" alt="" width="16" height="16">
+				<?php esc_html_e( 'See Pro plans', 'embedpress' ); ?>
+			</a>
+			<a href="#" class="button ep-pro-alert__later"><?php esc_html_e( 'Got it', 'embedpress' ); ?></a>
+		</div>
 	</div>
 </div>

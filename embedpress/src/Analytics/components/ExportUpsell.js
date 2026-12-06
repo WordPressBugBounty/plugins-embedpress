@@ -150,7 +150,7 @@ const ExportUpsell = () => {
                                     className="ep-unlock-pro-btn"
                                     onClick={handleUpgradeClick}
                                 >
-                                    {__('Unlock Pro Features', 'embedpress')}
+                                    {__('Unlock Premium Features', 'embedpress')}
                                 </button>
                             </div>
                         </div>

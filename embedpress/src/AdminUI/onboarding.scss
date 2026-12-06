@@ -4,7 +4,6 @@
 
 @import "../Shared/styles/variables.scss";
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
 
 $ep-brand: #5b4e96;
 $ep-brand-dark: #474559;
@@ -26,7 +25,7 @@ $ep-coral: #ff7369;
 
 .ep-ob {
     font-family:
-        "DM Sans",
+        "Inter",
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
@@ -910,4 +909,12 @@ $ep-coral: #ff7369;
     .ep-ob-features-checklist__row {
         grid-template-columns: 1fr;
     }
+}
+
+// Unlock to Pro: same button as the Hub upgrade card.
+@import "../Shared/styles/unlock-premium-button";
+
+.ep-ob .ep-ob-btn.ep-ob-btn--upgrade,
+.ep-ob-btn.ep-ob-btn--upgrade {
+    @include ep-unlock-premium-button;
 }

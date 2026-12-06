@@ -376,7 +376,7 @@ class EmbedpressSettings {
 		$nonce_field = wp_nonce_field('ep_settings_nonce', 'ep_settings_nonce', true, false);
 		$ep_page = admin_url('admin.php?page='.$this->page_slug);
 		$gen_menu_template_names = apply_filters('ep_general_menu_tmpl_names', ['settings', 'shortcode',]);
-		$platform_menu_template_names = apply_filters('ep_platform_menu_tmpl_names', [ 'youtube', 'vimeo', 'wistia', 'twitch','dailymotion', 'soundcloud' ,'spotify','google-calendar','opensea']);
+		$platform_menu_template_names = apply_filters('ep_platform_menu_tmpl_names', [ 'youtube', 'vimeo', 'wistia', 'twitch','dailymotion', 'soundcloud' ,'spotify','google-calendar','opensea','smugmug']);
 		$brand_menu_template_names = apply_filters('ep_brand_menu_templates', ['custom-logo', 'branding',]);
 		$pro_active = apply_filters('embedpress/is_allow_rander', false);
 		$coming_soon = "<span class='ep-coming-soon'>". esc_html__( '(Coming soon)', 'embedpress'). "</span>";
@@ -604,6 +604,18 @@ class EmbedpressSettings {
 		do_action( 'ep_opensea_settings_after_save', $settings);
 	}
 
+
+	public function save_smugmug_settings() {
+		$option_name = EMBEDPRESS_PLG_NAME.':smugmug';
+		$settings = (array) get_option( $option_name, []);
+		$settings['api_key'] = isset( $_POST['api_key']) ? sanitize_text_field( wp_unslash( $_POST['api_key'])) : '';
+		$pagesize = isset( $_POST['pagesize']) ? absint( $_POST['pagesize']) : 24;
+		$settings['pagesize'] = max( 1, min( 100, $pagesize ?: 24 ));
+
+		$settings = apply_filters( 'ep_smugmug_settings_before_save', $settings);
+		update_option( $option_name, $settings);
+		do_action( 'ep_smugmug_settings_after_save', $settings);
+	}
 
 	function get_pretty_json_string($array) {
 		return str_replace("    ", "  ", json_encode($array, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
@@ -939,24 +951,24 @@ class EmbedpressSettings {
 			return;
 		}
 
-		// Canonical priority by label (lower = earlier).
+		// Canonical order by menu slug (lower = earlier). Slugs, not labels,
+		// so the order holds in every language and for items Pro registers
+		// with its own text domain.
+		$base     = $this->page_slug;
 		$priority = [
-			// Overview
-			__('Dashboard', 'embedpress')           => 10,
-			__('Analytics', 'embedpress')           => 20,
-			// Feature pages. Google Reviews — our exclusive flagship feature —
-			// caps the feature group (last feature, before the config items) so
-			// it's prominent and easy to find without being buried at the very
-			// bottom by License (QA #4).
-			__('Player & Engagement', 'embedpress') => 30,
-			__('Branding', 'embedpress')            => 40,
-			__('Custom Ads', 'embedpress')          => 50,
-			__('Google Reviews', 'embedpress')      => 55,
-			// Tools / configuration
-			__('Shortcode', 'embedpress')           => 60,
-			__('Settings', 'embedpress')            => 70,
-			__('Setup Wizard', 'embedpress')        => 80,
-			__('License', 'embedpress')             => 90,
+			$base                                => 10, // Dashboard
+			'embedpress-analytics'               => 20,
+			$base . '&page_type=ads'             => 30, // Custom Ads
+			$base . '&page_type=shortcode'       => 40,
+			$base . '&page_type=custom-logo'     => 50, // Branding
+			'embedpress-google-reviews'          => 60,
+			$base . '&page_type=settings'        => 70,
+			$base . '&page_type=license'         => 80,
+			// Player & Engagement has the longest label, so it sits at the end,
+			// just before the Setup Wizard.
+			'embedpress-player-engagement'       => 999999,
+			// Setup Wizard always last
+			'embedpress-onboarding'              => 1000000,
 		];
 
 		$items = $submenu[$this->page_slug];
@@ -965,11 +977,10 @@ class EmbedpressSettings {
 		// labels keep their relative order while known ones snap to priority.
 		$indexed = [];
 		foreach ($items as $i => $item) {
-			$label_raw = isset($item[0]) ? $item[0] : '';
-			// Strip the trailing PRO/badge span and tags so labels with
-			// inline markup still match the priority map.
-			$label = trim(wp_strip_all_tags($label_raw));
-			$rank  = isset($priority[$label]) ? $priority[$label] : 1000 + $i;
+			$slug = isset($item[2]) ? (string) $item[2] : '';
+			// Unknown items (e.g. added by another plugin) keep their relative
+			// order after the known ones but still before the Setup Wizard.
+			$rank      = isset($priority[$slug]) ? $priority[$slug] : 1000 + $i;
 			$indexed[] = [$rank, $i, $item];
 		}
 

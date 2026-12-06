@@ -1134,6 +1134,14 @@ class REST_API
 
             // Get all analytics data
             $analytics_data = $this->data_collector->get_analytics_data($args);
+
+            // get_analytics_data() fills total_clicks / total_impressions with
+            // all-time totals, so the report disagreed with the dashboard for
+            // the same range. Use the date-filtered overview numbers instead.
+            $overview = $this->data_collector->get_overview_data($args);
+            $analytics_data['total_clicks'] = $overview['total_clicks'] ?? 0;
+            $analytics_data['total_impressions'] = $overview['total_impressions'] ?? 0;
+
             $content_analytics = [];
             $views_data = $this->data_collector->get_views_analytics($args);
             $device_data = $this->data_collector->get_device_analytics($args);

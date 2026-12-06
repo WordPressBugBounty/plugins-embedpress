@@ -26,6 +26,7 @@ import Inspector from './inspector';
 
 import "../editor.scss";
 import "../style.scss";
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 function Edit(props) {
     const { attributes, setAttributes, clientId, isSelected } = props;
@@ -107,7 +108,7 @@ function Edit(props) {
         }
 
         if (clientId && url) {
-            saveSourceData(clientId, url);
+            saveSourceData(attributes.clientId || clientId, url);
         }
     };
 
@@ -115,12 +116,8 @@ function Edit(props) {
         setEditingURL(true);
     };
 
-    // Set client ID if not set - using useEffect to ensure stability
-    useEffect(() => {
-        if (clientId == null || clientId == undefined) {
-            setAttributes({ clientId });
-        }
-    }, []);
+    // Stable per-embed id: set once, replaced only on duplication (#439).
+    useStableClientId(clientId, attributes.clientId, setAttributes);
 
     // Extract attributes
     const { iframeSrc, powered_by, unitoption, width, height, sharePosition, contentShare, adManager, adSource, adFileUrl } = attributes;

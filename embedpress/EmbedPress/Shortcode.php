@@ -568,10 +568,10 @@ class Shortcode
                             'width="' . esc_attr($customWidth) . '"',
                             $parsedContent
                         );
-                    } elseif (preg_match('~width="({.+})"~i', $parsedContent)) {
+                    } elseif (preg_match('~width="(\{[^}"]*\})"~i', $parsedContent)) {
                         // this block was needed for twitch that has width="{width}" in iframe
                         $parsedContent = preg_replace(
-                            '~width="({.+})"~i',
+                            '~width="(\{[^}"]*\})"~i',
                             'width="' . esc_attr($customWidth) . '"',
                             $parsedContent
                         );
@@ -585,9 +585,9 @@ class Shortcode
                                 'height="' . esc_attr($customHeight) . '"',
                                 $parsedContent
                             );
-                        } elseif (preg_match('~height="({.+})"~i', $parsedContent)) {
+                        } elseif (preg_match('~height="(\{[^}"]*\})"~i', $parsedContent)) {
                             $parsedContent = preg_replace(
-                                '~height="({.+})"~i',
+                                '~height="(\{[^}"]*\})"~i',
                                 'height="' . esc_attr($customHeight) . '"',
                                 $parsedContent
                             );
@@ -677,20 +677,62 @@ KAMAL;
                 $embed = self::modify_spotify_content($embed);
                 $embed = apply_filters('embedpress:onAfterEmbed', $embed);
 
-                // Attributes to remove
-                $attributesToRemove = 'autoplay;';
-
-                // New attribute to add
-                $newAttribute = 'encrypted-media;' . 'accelerometer;' . 'autoplay;' . 'clipboard-write;' . 'gyroscope;' . 'picture-in-picture';
-
-                // Remove existing attributes
-                $embed->embed = str_replace($attributesToRemove, $newAttribute, $embed->embed);
+                $embed->embed = self::merge_iframe_allow($embed->embed);
 
                 return $embed;
             }
         }
 
         return $subject;
+    }
+
+    /**
+     * Add the player permissions EmbedPress needs to each iframe `allow` list
+     * that already asks for autoplay, keeping the provider's own entries.
+     *
+     * The old string replace swapped `autoplay;` for a list without a trailing
+     * `;`, so the provider's next entry was glued onto `picture-in-picture`
+     * (`picture-in-picture clipboard-write`). Browsers read that as an origin
+     * list and denied picture-in-picture (and web-share for Vimeo/TikTok).
+     *
+     * @param string $html Embed markup.
+     * @return string
+     */
+    protected static function merge_iframe_allow($html)
+    {
+        if (!is_string($html) || stripos($html, '<iframe') === false) {
+            return $html;
+        }
+
+        $required = ['encrypted-media', 'accelerometer', 'autoplay', 'clipboard-write', 'gyroscope', 'picture-in-picture'];
+
+        return preg_replace_callback('/<iframe\b[^>]*>/i', function ($tag) use ($required) {
+            $tag = $tag[0];
+            if (!preg_match('/\sallow\s*=\s*("|\')(.*?)\1/is', $tag, $attr)) {
+                return $tag;
+            }
+
+            $entries = array_values(array_filter(array_map('trim', explode(';', html_entity_decode($attr[2], ENT_QUOTES))), 'strlen'));
+            $names = [];
+            foreach ($entries as $entry) {
+                $parts = preg_split('/\s+/', $entry);
+                $names[] = strtolower($parts[0]);
+            }
+
+            // Same trigger as before: only lists that already ask for autoplay.
+            if (!in_array('autoplay', $names, true)) {
+                return $tag;
+            }
+
+            foreach ($required as $feature) {
+                if (!in_array($feature, $names, true)) {
+                    $entries[] = $feature;
+                    $names[] = $feature;
+                }
+            }
+
+            return str_replace($attr[0], ' allow="' . esc_attr(implode('; ', $entries)) . '"', $tag);
+        }, $html);
     }
 
     protected static function get_oembed()

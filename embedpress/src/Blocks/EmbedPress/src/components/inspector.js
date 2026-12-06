@@ -3,6 +3,7 @@ const { applyFilters } = wp.hooks;
 
 import { isPro, removeAlert, addTipsTrick, removeTipsAlert, tipsTricksAlert, isInstagramFeed, isInstagramHashtag, wrapFiltered } from '../../../GlobalCoponents/helper';
 import LockControl from '../../../GlobalCoponents/lock-control';
+import ScheduleControl from '../../../GlobalCoponents/schedule-control';
 import ContentShare from '../../../GlobalCoponents/social-share-control';
 import Youtube from './InspectorControl/youtube';
 import OpenSea from './InspectorControl/opensea';
@@ -255,6 +256,7 @@ export default function Inspector({ attributes, setAttributes, isYTChannel, isYT
                             <CustomBranding attributes={attributes} setAttributes={setAttributes} />
                             <AdControl attributes={attributes} setAttributes={setAttributes} />
                             <LockControl attributes={attributes} setAttributes={setAttributes} />
+                            <ScheduleControl attributes={attributes} setAttributes={setAttributes} />
                             <PanelBody title={<div className="ep-pannel-icon">{EPIcon} {__('Lazy Loading', 'embedpress')}</div>}>
                                 {wrapFiltered(applyFilters(
                                     'embedpress.toggleLazyLoad',

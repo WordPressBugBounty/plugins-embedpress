@@ -131,7 +131,14 @@ class Elementor_Enhancer {
 		$params = apply_filters('embedpress/elementor_enhancer_vimeo', $params, $setting);
 		
 
-		$url_modified = str_replace("dnt=1&", "", $url_full);
+		// The oEmbed src is HTML-encoded (`?dnt=1&amp;app_id=...`). Stripping the
+		// literal "dnt=1&" left "amp;app_id" behind as a parameter name, so Vimeo
+		// never got app_id. Decode first, then drop dnt=1 as a real parameter.
+		$url_modified = html_entity_decode( $url_full, ENT_QUOTES );
+		parse_str( (string) wp_parse_url( $url_modified, PHP_URL_QUERY ), $vimeo_query );
+		if ( isset( $vimeo_query['dnt'] ) && '1' === (string) $vimeo_query['dnt'] ) {
+			$url_modified = remove_query_arg( 'dnt', $url_modified );
+		}
 
 		foreach ( $params as $param => $value ) {
 			$url_modified = add_query_arg( $param, $value, $url_modified );
@@ -140,7 +147,7 @@ class Elementor_Enhancer {
 
 		$url_modified .= '#t=' . $setting['embedpress_pro_video_start_time'];
 		// Replaces the old url with the new one.
-		$embed->embed = str_replace( $url_full, $url_modified, $embed->embed );
+		$embed->embed = str_replace( $url_full, esc_url( $url_modified ), $embed->embed );
 
 		$embed = apply_filters('embedpress/elementor_enhancer_vimeo_cta', $embed, $setting);
 
@@ -307,7 +314,13 @@ class Elementor_Enhancer {
 		if ( ! isset( $embed->provider_name ) || strtoupper( $embed->provider_name ) !== 'DAILYMOTION' || ! isset( $embed->embed ) || $setting['embedpress_pro_embeded_source'] !== 'dailymotion' ) {
 			return $embed;
 		}
-		
+
+		// The upstream Embera provider hard-codes `http://www.dailymotion.com/embed/...`,
+		// which HTTPS pages block as mixed content. Match the page scheme, as
+		// Feature_Enhancer::enhance_dailymotion() does for the block and shortcode.
+		$scheme       = is_ssl() ? 'https' : 'http';
+		$embed->embed = preg_replace( '#https?://www\.dailymotion\.com#', $scheme . '://www.dailymotion.com', $embed->embed );
+
 		preg_match( '/src=\"(.+?)\"/', $embed->embed, $match );
 
 		if (isset($match[1])) {

@@ -20,40 +20,28 @@ if(!$pro_active){
 
 ?>
 
-<div class="embedpress_calendly_settings  background__white radius-25 p40" >
+<div class="embedpress_calendly_settings ep-ads background__white radius-25 p40" >
 <div class="border">
 <div class="sponsored-settings-top">
         <div <?php if(!$pro_active): echo 'class="sponsored-settings-content"'; endif; ?>>
-            <h3 class="ads-settings-title">
-                <?php
-                echo wp_kses_post(
-                    sprintf(
-                        esc_html__(
-                            'Advertise Across %s with EmbedPress – Your Gateway to Unlimited Exposure!',
-                            'embedpress'
-                        ),
-                        '<a target="_blank" href="' . esc_url('https://embedpress.com/sources/') . '"><span style="color:#FF7369">' . esc_html__('250+ Platforms', 'embedpress') . '</span></a>'
-                    )
-                );
-                ?>
-
-            </h3>
+            <h3 class="ads-settings-title"><?php esc_html_e( 'Custom Ads', 'embedpress' ); ?></h3>
             <p class="ads-settings-description">
                 <?php
                 echo wp_kses_post(
                     sprintf(
-                        esc_html__(
-                            "Now, you can showcase your ads across %s, guaranteeing unlimited exposure for your business through your embedded contents.%s can check the settings below for a demo example. | %s",
-                            'embedpress'
-                        ),
-                        '<strong>' . esc_html__('250+ diverse platforms', 'embedpress') . '</strong>',
-                        $updgrade_pro_text,
-                        '<a href="' . esc_url('https://embedpress.com/docs/how-to-configure-ep-ads-settings/                            ') . '" target="_blank" style="color:#FF7369"><strong>' . esc_html__('Docs', 'embedpress') . '</strong></a>'
+                        /* translators: %s: link to the list of supported sources */
+                        esc_html__( 'Play your own video or image ad on embeds from %s, link it to your page and let viewers skip it. Try it on the demo below, then turn it on in an embed\'s Ads Settings in the block or widget.', 'embedpress' ),
+                        '<a target="_blank" href="' . esc_url( 'https://embedpress.com/sources/' ) . '">' . esc_html__( '250+ sources', 'embedpress' ) . '</a>'
                     )
                 );
-
                 ?>
             </p>
+            <div class="ep-ads__meta">
+                <?php if ( ! $pro_active ) : ?>
+                    <span class="ep-ads__pro-note"><?php esc_html_e( 'Pro feature. You can still try the demo.', 'embedpress' ); ?></span>
+                <?php endif; ?>
+                <a class="ep-ads__docs" href="<?php echo esc_url( 'https://embedpress.com/docs/how-to-configure-ep-ads-settings/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Read the docs', 'embedpress' ); ?> <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
         <?php
         
@@ -66,7 +54,7 @@ if(!$pro_active){
   
 
     <div class="sponsored-toggle_wrapper">
-         <div class="btn-video sponsored-toggle_btn  sponsored-active_btn " >
+         <div class="btn-video sponsored-toggle_btn  sponsored-active_btn " role="button" tabindex="0">
            <span>  
            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">               
              <g clip-path="url(#clip0_952_112)">
@@ -81,9 +69,9 @@ if(!$pro_active){
                </svg>
 
            </span>
-           <span><?php esc_html_e('Video', 'embedpress'); ?></span>
+           <span><?php esc_html_e('Video ad', 'embedpress'); ?></span>
          </div>
-       <div class="btn-img sponsored-toggle_btn ">
+       <div class="btn-img sponsored-toggle_btn " role="button" tabindex="0">
            <span>
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                    <g clip-path="url(#clip0_952_123)">
@@ -99,7 +87,7 @@ if(!$pro_active){
                    </defs>
                  </svg>
            </span>
-           <span><?php esc_html_e('Images', 'embedpress'); ?></span>
+           <span><?php esc_html_e('Image ad', 'embedpress'); ?></span>
        </div>
     </div>
 
@@ -112,31 +100,35 @@ if(!$pro_active){
 
                     <div class="ad__adjust">
                         <form class="ad__adjust__controller" id="ad-preview-0">
+                            <div class="ep-ads__form-head">
+                                <h4><?php esc_html_e( 'Ad settings', 'embedpress' ); ?></h4>
+                                <p><?php esc_html_e( 'Demo only. Nothing on this page is saved.', 'embedpress' ); ?></p>
+                            </div>
                             <div class="form-input-wrapper">
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label negative-margin"><?php echo esc_html__('Upload Ad', 'embedpress'); ?></span>
+                                    <span class="controller__label negative-margin"><?php echo esc_html__('Ad file', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs sponsored-upload-options">
 
                                         <button class="uploadBtn" type="button" data-upload-index="0">
-                                            <span class="dashicons dashicons-upload"></span> <?php echo esc_html__('Upload', 'embedpress'); ?>
+                                            <span class="dashicons dashicons-upload"></span> <?php echo esc_html__('Replace', 'embedpress'); ?>
                                         </button>
                              
                                         <input type="hidden" id="fileInput-0" name="adFileUrl" value="<?php echo esc_url('https://embedpress.com/wp-content/uploads/2023/12/notificationX-demo-ad.mp4'); ?>" />
 
-                                        <p class="uploaded-file-url-0 uploaded"><?php echo esc_html('notificationX-demo-ad.mp4'); ?></p>
+                                        <p class="uploaded-file-url-0 uploaded" title="<?php esc_attr_e( 'Current ad file', 'embedpress' ); ?>"><?php echo esc_html('notificationX-demo-ad.mp4'); ?></p>
                       
                                     </div>
                                 </div>
 
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label"><?php echo esc_html__('Ad Redirection URL', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Ad link', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
-                                        <input type="url" name="adUrl" id="ad_cta_url" class="form__control" data-default="<?php echo esc_url('https://notificationx.com/'); ?>" value="<?php echo esc_url('https://notificationx.com/'); ?>">
+                                        <input type="url" name="adUrl" class="form__control" placeholder="https://" data-default="<?php echo esc_url('https://notificationx.com/'); ?>" value="<?php echo esc_url('https://notificationx.com/'); ?>">
                                     </div>
                                 </div>
 
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label"><?php echo esc_html__('Ad Start After (Sec)', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Start the ad after', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
                                        
                                     <div class="range-control opacity-range_control">
@@ -145,6 +137,7 @@ if(!$pro_active){
                                         </span>
                                          <div class="show-value">
                                             <input  type="number" name="adStart" class="form__control range__value" data-default="10" value="10">
+                                            <span class="ep-ads__unit"><?php esc_html_e( 'sec', 'embedpress' ); ?></span>
                                            
                                          </div>
                                          
@@ -157,7 +150,7 @@ if(!$pro_active){
                                 </div>
 
                                 <div class="ad__adjust__controller__item skip-controller">
-                                    <span class="controller__label"><?php echo esc_html__('Skip Button', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Skip button', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
 
 
@@ -173,7 +166,7 @@ if(!$pro_active){
                                 </div>
 
                                 <div class="ad__adjust__controller__item skip-controller skip-after-controller">
-                                    <span class="controller__label"><?php echo esc_html__('Skip Button After (Sec)', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Show the skip button after', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
                                  <div class="range-control skip-range_control">
                                        <span class="range_negative">
@@ -181,6 +174,7 @@ if(!$pro_active){
                                         </span>
                                             <div class="show-value">
                                             <input  type="number" name="adSkipButtonAfter" class="form__control range__value " data-default="5" value="5">
+                                            <span class="ep-ads__unit"><?php esc_html_e( 'sec', 'embedpress' ); ?></span>
                                          </div>
 
 
@@ -200,8 +194,8 @@ if(!$pro_active){
                 </div>
             </div>
             <div class="embedpress-gutenberg-wrapper aligncenter ep-content-protection-disabled inline" id="1c3da3de-7606-4e9f-9693-d4b570cd2ca30">
-                <h2 class="wp-block-heading has-text-align-center"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-ast-global-color-2-color"><?php echo esc_html__('Live Preview for Video', 'embedpress'); ?></h2>
-                <p class="preview-description"><?php echo esc_html__('Experience EmbedPress Ad feature with YouTube video, but it will work with all embedded contents such as videos, audios, documents, etc..', 'embedpress'); ?></p>
+                <h2 class="wp-block-heading has-text-align-center"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-ast-global-color-2-color"><?php echo esc_html__('Live preview', 'embedpress'); ?></h2>
+                <p class="preview-description"><?php echo esc_html__('Press Start preview to play your ad on this YouTube video. Ads work the same on audio, documents and other embeds.', 'embedpress'); ?></p>
                 <div class="wp-block-embed__wrapper">
                     <div id="ep-gutenberg-content-ep-ad-preview-0" class="ep-gutenberg-content margin-bottom-24px">
                         <div data-sponsored-id="ep-ad-preview-0" id="ep-ad-preview-0" class="sponsored-mask" data-ad-index="0">
@@ -247,7 +241,7 @@ if(!$pro_active){
                         </div>
                     </div>
 
-                    <button type="submit" class="button preview-btn-0"> <?php echo esc_html__('Start Preview', 'embedpress'); ?> </button>
+                    <button type="submit" class="button preview-btn-0"> <?php echo esc_html__('Start preview', 'embedpress'); ?> </button>
                 </div>
             </div>
 
@@ -263,30 +257,34 @@ if(!$pro_active){
                 <div class="ad__adjust__wrap " style="display: block;">
                     <div class="ad__adjust">
                         <form class="ad__adjust__controller" id="ad-preview-1">
+                            <div class="ep-ads__form-head">
+                                <h4><?php esc_html_e( 'Ad settings', 'embedpress' ); ?></h4>
+                                <p><?php esc_html_e( 'Demo only. Nothing on this page is saved.', 'embedpress' ); ?></p>
+                            </div>
                             <div class="form-input-wrapper">
 
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label negative-margin"><?php echo esc_html__('Upload Ad', 'embedpress'); ?></span>
+                                    <span class="controller__label negative-margin"><?php echo esc_html__('Ad file', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs sponsored-upload-options">
                                         <button class="uploadBtn" type="button" data-upload-index="1">
-                                            <span class="dashicons dashicons-upload"></span> <?php echo esc_html__('Upload', 'embedpress'); ?>
+                                            <span class="dashicons dashicons-upload"></span> <?php echo esc_html__('Replace', 'embedpress'); ?>
                                         </button>
 
                                         <input type="hidden" id="fileInput-1" name="adFileUrl" value="<?php echo esc_url($image_demo_adUrl); ?>" />
-                                        <p class="uploaded-file-url-1 uploaded"><?php echo esc_html('demo-ad.gif'); ?></p>
+                                        <p class="uploaded-file-url-1 uploaded" title="<?php esc_attr_e( 'Current ad file', 'embedpress' ); ?>"><?php echo esc_html('demo-ad.gif'); ?></p>
                                     </div>
                                 </div>
 
 
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label"><?php echo esc_html__('Ad Redirection URL', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Ad link', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
-                                        <input type="url" name="adUrl" id="ad_cta_url" class="form__control" data-default="<?php echo esc_url('https://notificationx.com/'); ?>" value="<?php echo esc_url('https://notificationx.com/'); ?>">
+                                        <input type="url" name="adUrl" class="form__control" placeholder="https://" data-default="<?php echo esc_url('https://notificationx.com/'); ?>" value="<?php echo esc_url('https://notificationx.com/'); ?>">
                                     </div>
                                 </div>
 
                                 <div class="ad__adjust__controller__item">
-                                    <span class="controller__label"><?php echo esc_html__('Ad Start After (Sec)', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Start the ad after', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
                                     <div class="range-control image-range_control">
                                        <span class="range_negative">
@@ -296,6 +294,7 @@ if(!$pro_active){
                                             <div class="show-value">
                                             <!-- <span class="input-value_show">6</span> -->
                                             <input  type="number" name="adStart" class="form__control range__value" data-default="10" value="10">
+                                            <span class="ep-ads__unit"><?php esc_html_e( 'sec', 'embedpress' ); ?></span>
                                          </div>
                                           
 
@@ -310,7 +309,7 @@ if(!$pro_active){
                                 </div>
 
                                 <div class="ad__adjust__controller__item skip-controller hidden">
-                                    <span class="controller__label"><?php echo esc_html__('Skip Button', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Skip button', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
                                         <label class="input__switch switch__text ">
                                             <input type="checkbox" name="adSkipButton" data-default="no" data-value="no" value="yes" checked>
@@ -321,7 +320,7 @@ if(!$pro_active){
                                 </div>
 
                                 <div class="ad__adjust__controller__item skip-controller skip-after-controller hidden">
-                                    <span class="controller__label"><?php echo esc_html__('Skip Button After (Sec)', 'embedpress'); ?></span>
+                                    <span class="controller__label"><?php echo esc_html__('Show the skip button after', 'embedpress'); ?></span>
                                     <div class="ad__adjust__controller__inputs">
 
                                         <input readonly="" type="number" name="adSkipButtonAfter" class="form__control range__value" data-default="5" value="5">
@@ -336,9 +335,9 @@ if(!$pro_active){
                 </div>
             </div>
             <div class="embedpress-gutenberg-wrapper aligncenter   ep-content-protection-disabled inline" id="1c3da3de-7606-4e9f-9693-d4b570cd2ca31">
-                <h2 class="wp-block-heading has-text-align-center"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-ast-global-color-2-color"><?php echo esc_html__('Live Preview for Documents', 'embedpress'); ?></h2>
+                <h2 class="wp-block-heading has-text-align-center"><mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-ast-global-color-2-color"><?php echo esc_html__('Live preview', 'embedpress'); ?></h2>
 
-                <p class="preview-description"><?php echo esc_html__('Experience EmbedPress Ad feature with with a PDF, but it will work with all embedded contents such as videos, audios, documents, etc..', 'embedpress'); ?></p>
+                <p class="preview-description"><?php echo esc_html__('Press Start preview to show your image ad on this PDF. Ads work the same on video, audio and other embeds.', 'embedpress'); ?></p>
 
                 <div class="wp-block-embed__wrapper   ">
                     <div id="ep-gutenberg-content-ep-ad-preview-1" class="ep-gutenberg-content margin-bottom-24px">
@@ -393,7 +392,7 @@ if(!$pro_active){
                     </div>
                 </div>
 
-                <button type="submit" class="button preview-btn-1"> <?php echo esc_html__('Start Preview', 'embedpress'); ?> </button>
+                <button type="submit" class="button preview-btn-1"> <?php echo esc_html__('Start preview', 'embedpress'); ?> </button>
 
 
             </div>
@@ -1283,7 +1282,7 @@ if(!$pro_active){
                 }
 
                 $('#fileInput-' + index).val(attachment.url);
-                $('.uploaded-file-url-' + index).text('File Name: ' + attachment.name + '.' + attachment.subtype);
+                $('.uploaded-file-url-' + index).text(attachment.filename || (attachment.name + '.' + attachment.subtype));
                 $('#ad-template-' + index).attr('data-adType', attachment.type);
                 $('.uploaded-file-url-' + index).addClass('uploaded');
             });
@@ -1297,7 +1296,10 @@ if(!$pro_active){
             const $adPreview = $(checkbox).closest('[id^="ad-preview-"]');
             const $skipAfterController = $adPreview.find('.skip-after-controller');
 
-            if ($(checkbox).is(':checked')) {
+            // Image ads hide the Skip button control, so keep its delay hidden too.
+            const skipHidden = $(checkbox).closest('.skip-controller').hasClass('hidden');
+
+            if ($(checkbox).is(':checked') && !skipHidden) {
                 $skipAfterController.removeClass('hidden');
             } else {
                 $skipAfterController.addClass('hidden');

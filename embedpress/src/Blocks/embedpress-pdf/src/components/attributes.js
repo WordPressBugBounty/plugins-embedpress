@@ -1,3 +1,4 @@
+import scheduleAttributes from '../../../GlobalCoponents/schedule-attributes';
 /**
  * EmbedPress PDF Block Attributes
  *
@@ -414,6 +415,9 @@ const attributes = {
         default: '',
     },
 
+
+    // Embed schedule (#381)
+    ...scheduleAttributes,
 };
 
 export default attributes;

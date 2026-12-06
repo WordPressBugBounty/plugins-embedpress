@@ -15,6 +15,7 @@ const {__} = wp.i18n;
 const {useState, useEffect} = wp.element;
 const {useBlockProps} = wp.blockEditor;
 import {twitchIcon} from '../../../GlobalCoponents/icons';
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 /**
  * Build the Twitch embed URL with all settings applied.
@@ -63,7 +64,9 @@ function buildTwitchEmbedUrl(baseSrc, attributes) {
 	return url.toString();
 }
 
-export default function TwitchEdit({ attributes, setAttributes, isSelected }) {
+export default function TwitchEdit({ attributes, setAttributes, isSelected, clientId }) {
+	// Stable per-embed id: set once, replaced only on duplication (#439).
+	useStableClientId(clientId, attributes.clientId, setAttributes);
 	const blockProps = useBlockProps();
 	const {
 		url: attributeUrl,

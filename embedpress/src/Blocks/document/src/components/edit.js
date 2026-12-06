@@ -27,6 +27,7 @@ import DocumentPlaceholder from './DocumentPlaceholder';
 
 import "../editor.scss";
 import "../style.scss";
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 
 
@@ -34,6 +35,9 @@ import "../style.scss";
  * Main Edit Component
  */
 const Edit = ({ attributes, mediaUpload, noticeOperations, isSelected, setAttributes, clientId, noticeUI }) => {
+
+	// Stable per-embed id: set once, replaced only on duplication (#439).
+	useStableClientId(clientId, attributes.clientId, setAttributes);
 
 	const {
 		href, mime, id, unitoption, width, height, docViewer, themeMode, customColor,
@@ -98,7 +102,7 @@ const Edit = ({ attributes, mediaUpload, noticeOperations, isSelected, setAttrib
 			}
 		}
 
-		if (clientId && media.url) saveSourceData(clientId, media.url);
+		if (clientId && media.url) saveSourceData(attributes.clientId || clientId, media.url);
 	};
 
 	const handleUploadError = (message) => {

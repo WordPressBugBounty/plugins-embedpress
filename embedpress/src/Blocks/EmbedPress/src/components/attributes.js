@@ -1,3 +1,4 @@
+import scheduleAttributes from '../../../GlobalCoponents/schedule-attributes';
 /**
  * EmbedPress Block Attributes
  *
@@ -1247,6 +1248,9 @@ const attributes = {
         type: 'number',
         default: typeof embedpressGutenbergData !== 'undefined' && embedpressGutenbergData.twitchSettings ? embedpressGutenbergData.twitchSettings.startTime : 0,
     },
+
+    // Embed schedule (#381)
+    ...scheduleAttributes,
 };
 
 export default attributes;

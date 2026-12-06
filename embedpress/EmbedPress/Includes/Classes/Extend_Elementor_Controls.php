@@ -417,6 +417,8 @@ class Extend_Elementor_Controls
 
 
 
+		$this->add_schedule_controls($that, $infix, $pro_text, $pro_class);
+
 		$that->start_controls_section(
 			'embedpress_content_share_settings',
 			[
@@ -555,6 +557,136 @@ class Extend_Elementor_Controls
 				]
 			]
 		);
+
+		$that->end_controls_section();
+	}
+
+	/**
+	 * Schedule section (#381): show the embed only between a start and an
+	 * end date. Read by Embed_Schedule::filter_elementor(). DATE_TIME saves
+	 * "Y-m-d H:i" in the site timezone, which is how Embed_Schedule reads it.
+	 *
+	 * @param \Elementor\Widget_Base $that
+	 * @param string                 $infix     '_', '_pdf_' or '_doc_'.
+	 * @param string                 $pro_text  Pro badge for the Pro-only controls.
+	 * @param string                 $pro_class Upsell class for the Pro-only controls.
+	 */
+	private function add_schedule_controls($that, $infix, $pro_text = '', $pro_class = '')
+	{
+		$key = 'embedpress' . $infix . 'schedule';
+		$on  = [$key => 'yes'];
+
+		$that->start_controls_section(
+			'embedpress_schedule_settings',
+			[
+				'label' => esc_html__('EP Schedule', 'embedpress'),
+			]
+		);
+
+		$that->add_control(
+			$key,
+			[
+				'label'        => __('Schedule this embed', 'embedpress'),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_block'  => false,
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => __('Show the embed only between the start and the end. The editor always shows it.', 'embedpress'),
+			]
+		);
+
+		$that->add_control(
+			$key . '_start',
+			[
+				'label'          => __('Start', 'embedpress'),
+				'type'           => Controls_Manager::DATE_TIME,
+				'label_block'    => true,
+				'description'    => __('Leave empty to show the embed right away.', 'embedpress'),
+				'picker_options' => ['enableTime' => true],
+				'condition'      => $on,
+				'ai'             => ['active' => false],
+			]
+		);
+
+		$that->add_control(
+			$key . '_end',
+			[
+				'label'          => __('End', 'embedpress'),
+				'type'           => Controls_Manager::DATE_TIME,
+				'label_block'    => true,
+				'description'    => sprintf(
+					/* translators: %s: site timezone, for example UTC+6 or Asia/Dhaka. */
+					__('Leave empty to keep the embed visible. Times use the site timezone (%s).', 'embedpress'),
+					wp_timezone_string()
+				),
+				'picker_options' => ['enableTime' => true],
+				'condition'      => $on,
+				'ai'             => ['active' => false],
+			]
+		);
+
+		$that->add_control(
+			$key . '_before_message',
+			[
+				'label'       => __('Message before the start', 'embedpress'),
+				'type'        => Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'placeholder' => __('Leave empty to show when the embed will be available.', 'embedpress'),
+				'condition'   => $on + [$key . '_start!' => ''],
+				'ai'          => ['active' => false],
+			]
+		);
+
+		$that->add_control(
+			$key . '_after_message',
+			[
+				'label'       => __('Message after the end', 'embedpress'),
+				'type'        => Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'placeholder' => __('This content is no longer available.', 'embedpress'),
+				'condition'   => $on + [$key . '_end!' => ''],
+				'ai'          => ['active' => false],
+			]
+		);
+
+		// Pro (Schedule_Pro renders them): a countdown before the start and
+		// another embed after the end. Free shows them as upsell controls.
+		$that->add_control(
+			$key . '_countdown',
+			[
+				'label'        => sprintf(__('Show a countdown before the start %s', 'embedpress'), $pro_text),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_block'  => false,
+				'return_value' => 'yes',
+				'default'      => '',
+				'classes'      => $pro_class,
+				'condition'    => $on + [$key . '_start!' => ''],
+			]
+		);
+
+		$that->add_control(
+			$key . '_after_url',
+			[
+				'label'       => sprintf(__('Show another embed after the end %s', 'embedpress'), $pro_text),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'input_type'  => 'url',
+				'placeholder' => 'https://',
+				'description' => __('Paste a URL, for example the replay video. It shows instead of the ended embed.', 'embedpress'),
+				'classes'     => $pro_class,
+				'condition'   => $on + [$key . '_end!' => ''],
+				'ai'          => ['active' => false],
+			]
+		);
+
+		/**
+		 * Action `embedpress/elementor/schedule_controls` — add controls to the
+		 * EP Schedule section (Pro adds the countdown and the replacement embed).
+		 *
+		 * @param \Elementor\Widget_Base $that
+		 * @param string                 $infix
+		 */
+		do_action('embedpress/elementor/schedule_controls', $that, $infix);
 
 		$that->end_controls_section();
 	}

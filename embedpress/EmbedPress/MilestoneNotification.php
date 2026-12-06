@@ -210,7 +210,7 @@ class MilestoneNotification
 
                                 <!-- CTA Button -->
                                 <a href="<?php echo esc_url('https://embedpress.com/in/unlock-advanced-analytics'); ?>" target="_blank" class="milestone-cta">
-                                     Unlock Pro Insights
+                                     <?php esc_html_e('Unlock Premium Features', 'embedpress'); ?>
                                 </a>
                             </div>
 

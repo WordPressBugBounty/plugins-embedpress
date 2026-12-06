@@ -27,7 +27,27 @@ const Header = () => (
     </div>
 );
 
-const TabBar = ({ tab, onChange, counts }) => {
+const TAB_ICONS = {
+    leads: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+        </svg>
+    ),
+    heatmap: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 20V10M9 20V5M14 20v-7M19 20v-4" />
+        </svg>
+    ),
+    completions: (
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+        </svg>
+    ),
+};
+
+const TabBar = ({ tab, onChange }) => {
     const items = [
         { key: 'leads', label: __('Leads', 'embedpress'), hint: __('Email captures', 'embedpress') },
         { key: 'heatmap', label: __('Drop-off Heatmap', 'embedpress'), hint: __('Where viewers leave', 'embedpress') },
@@ -35,21 +55,26 @@ const TabBar = ({ tab, onChange, counts }) => {
     ];
     return (
         <div className="ep-cp__tabs" role="tablist">
-            {items.map((it) => (
-                <button
-                    key={it.key}
-                    role="tab"
-                    aria-selected={tab === it.key}
-                    className={`ep-cp__tab ${tab === it.key ? 'ep-cp__tab--active' : ''}`}
-                    onClick={() => onChange(it.key)}
-                >
-                    <span className="ep-cp__tab-label">{it.label}</span>
-                    <span className="ep-cp__tab-hint">{it.hint}</span>
-                    {counts[it.key] !== undefined && counts[it.key] !== null && (
-                        <span className="ep-cp__tab-count">{counts[it.key]}</span>
-                    )}
-                </button>
-            ))}
+            {items.map((it) => {
+                const active = tab === it.key;
+                return (
+                    <button
+                        key={it.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        className={`ep-cp__tab ${active ? 'ep-cp__tab--active' : ''}`}
+                        onClick={() => onChange(it.key)}
+                    >
+                        <span className="ep-cp__tab-icon">{TAB_ICONS[it.key]}</span>
+                        <span className="ep-cp__tab-text">
+                            <span className="ep-cp__tab-label">{it.label}</span>
+                            <span className="ep-cp__tab-hint">{it.hint}</span>
+                        </span>
+                        <span className="ep-cp__tab-pro">{__('Pro', 'embedpress')}</span>
+                    </button>
+                );
+            })}
         </div>
     );
 };
@@ -67,22 +92,122 @@ const UPGRADE_FEATURES = [
     __('LMS Completion', 'embedpress'),
 ];
 
-const UpgradePanel = () => (
-    <div className="ep-cp__upgrade">
-        <span className="ep-cp__upgrade-lock" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-            </svg>
-        </span>
-        <h2 className="ep-cp__upgrade-title">{__('Engagement data lives in Pro', 'embedpress')}</h2>
-        <p className="ep-cp__upgrade-body">{UPGRADE_FEATURES.join(' · ')}</p>
-        <a href={UPGRADE_URL} target="_blank" rel="noopener noreferrer" className="ep-cp__upgrade-cta">
-            {__('Unlock Pro', 'embedpress')}
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-    </div>
-);
+// Made-up figures for the locked previews. They are not the site's data:
+// the Pro dashboards (and the real leads, heatmaps and completions) never
+// load on the free plan.
+const TEASERS = {
+    leads: {
+        title: __('Collect viewer emails right inside your videos', 'embedpress'),
+        stats: [
+            [__('Total leads', 'embedpress'), '1,284'],
+            [__('Last 7 days', 'embedpress'), '146'],
+            [__('Top video', 'embedpress'), 'Product Tour'],
+        ],
+        columns: [__('Email', 'embedpress'), __('Name', 'embedpress'), __('Video', 'embedpress'), __('Captured', 'embedpress')],
+        rows: [
+            ['sarah.miller@example.com', 'Sarah Miller', 'Product Tour', 'Nov 18, 2026'],
+            ['rafi.hossain@example.com', 'Rafi Hossain', 'Getting Started', 'Nov 18, 2026'],
+            ['lucas.silva@example.com', 'Lucas Silva', 'Pricing Explained', 'Nov 17, 2026'],
+            ['nusrat.ahmed@example.com', 'Nusrat Ahmed', 'Customer Story', 'Nov 17, 2026'],
+            ['daniel.rossi@example.com', 'Daniel Rossi', 'Onboarding Webinar', 'Nov 16, 2026'],
+        ],
+    },
+    heatmap: {
+        title: __('See the exact moment viewers stop watching', 'embedpress'),
+        stats: [
+            [__('Videos tracked', 'embedpress'), '12'],
+            [__('Avg. watched', 'embedpress'), '64%'],
+            [__('Biggest drop', 'embedpress'), '0:42'],
+        ],
+    },
+    completions: {
+        title: __('Know who finished your videos and lessons', 'embedpress'),
+        stats: [
+            [__('Completions', 'embedpress'), '892'],
+            [__('Completion rate', 'embedpress'), '58%'],
+            [__('Logged-in viewers', 'embedpress'), '71%'],
+        ],
+        columns: [__('User', 'embedpress'), __('Video', 'embedpress'), __('Watched', 'embedpress'), __('Completed', 'embedpress')],
+        rows: [
+            ['Ayesha Rahman', 'Lesson 3 – Your First Gallery', '13:42 / 13:58', 'Nov 18, 2026'],
+            ['Sophie Dubois', 'Getting Started', '5:01 / 5:12', 'Nov 18, 2026'],
+            ['Guest', 'Product Tour', '9:36 / 9:56', 'Nov 17, 2026'],
+            ['Imran Karim', 'Onboarding Webinar', '43:10 / 45:10', 'Nov 17, 2026'],
+            ['Maria Garcia', 'Pricing Explained', '3:58 / 4:05', 'Nov 16, 2026'],
+        ],
+    },
+};
+
+// Drop-off curve for the heatmap preview: share of viewers still watching.
+const HEATMAP_BARS = Array.from({ length: 48 }, (_, i) => {
+    const base = 100 * Math.exp(-0.022 * i);
+    const bump = 14 * Math.exp(-Math.pow(i - 30, 2) / 10);
+    return Math.max(8, Math.round(base + bump));
+});
+
+const TeaserPreview = ({ tab }) => {
+    const t = TEASERS[tab] || TEASERS.leads;
+    return (
+        <>
+            <div className="ep-cp__teaser-stats">
+                {t.stats.map(([label, value]) => (
+                    <div className="ep-cp__teaser-stat" key={label}>
+                        <span className="ep-cp__teaser-stat-label">{label}</span>
+                        <span className="ep-cp__teaser-stat-value">{value}</span>
+                    </div>
+                ))}
+            </div>
+
+            {tab === 'heatmap' ? (
+                <div className="ep-cp__teaser-heatmap">
+                    {HEATMAP_BARS.map((h, i) => (
+                        <span key={i} style={{ height: `${h}%`, opacity: 0.35 + h / 160 }} />
+                    ))}
+                </div>
+            ) : (
+                <table className="ep-cp__teaser-table">
+                    <thead>
+                        <tr>{t.columns.map((c) => <th key={c}>{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                        {t.rows.map((row) => (
+                            <tr key={row[0] + row[1]}>{row.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                        ))}
+                    </tbody>
+                </table>
+            )}
+        </>
+    );
+};
+
+/**
+ * Locked tab: a blurred preview of the Pro dashboard (made-up figures) with
+ * the upgrade call to action on top, like the analytics page teasers.
+ */
+const UpgradePanel = ({ tab }) => {
+    const t = TEASERS[tab] || TEASERS.leads;
+    return (
+        <div className="ep-cp__teaser">
+            <div className="ep-cp__teaser-preview" aria-hidden="true">
+                <TeaserPreview tab={tab} />
+            </div>
+            <div className="ep-cp__teaser-cta">
+                <span className="ep-cp__teaser-badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="4" y="11" width="16" height="10" rx="2" />
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    </svg>
+                    {__('Pro', 'embedpress')}
+                </span>
+                <h2 className="ep-cp__upgrade-title">{t.title}</h2>
+                <p className="ep-cp__upgrade-body">{UPGRADE_FEATURES.join(' · ')}</p>
+                <a href={UPGRADE_URL} target="_blank" rel="noopener noreferrer" className="ep-cp__upgrade-cta">
+                    {__('Unlock Premium Features', 'embedpress')}
+                </a>
+            </div>
+        </div>
+    );
+};
 
 /* ---------- ROOT ---------- */
 
@@ -101,9 +226,9 @@ const CustomPlayer = () => {
     return (
         <div className="ep-cp">
             <Header />
-            <TabBar tab={tab} onChange={setTab} counts={{}} />
+            <TabBar tab={tab} onChange={setTab} />
             <div className="ep-cp__body">
-                <div className="ep-cp__panel"><UpgradePanel /></div>
+                <div className="ep-cp__panel ep-cp__panel--teaser"><UpgradePanel tab={tab} /></div>
             </div>
         </div>
     );

@@ -622,9 +622,6 @@ const Onboarding = () => {
                                 className="ep-ob-btn ep-ob-btn--upgrade"
                             >
                                 {__('Unlock Premium Features', 'embedpress')}
-                                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                    <path d="M5 2h7v7M12 2L2 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
                             </a>
                         )}
                         <a

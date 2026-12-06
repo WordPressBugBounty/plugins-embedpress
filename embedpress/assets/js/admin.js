@@ -81,6 +81,16 @@ imgBtn?.addEventListener('click', function () {
     }
 });
 
+// Custom Ads tabs are divs: let Enter and Space switch them too.
+document.querySelectorAll('.sponsored-toggle_btn[role="button"]').forEach(function (btn) {
+    btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            btn.click();
+        }
+    });
+});
+
 videoPlayBtn?.addEventListener('click', function () {
     videoPopPup.classList.add('popup-active');
 })
@@ -137,16 +147,28 @@ document.addEventListener('DOMContentLoaded', function() {
     var videoTrigger = document.querySelector('.embedpress-video-trigger');
     var videoOverlay = document.querySelector('.embedpress-video-popup-overlay');
 
-    if (videoTrigger && videoOverlay) {
+    if (videoOverlay) {
         var videoIframe = videoOverlay.querySelector('iframe');
         var videoClose = videoOverlay.querySelector('.embedpress-video-popup-close');
-        var videoUrl = videoTrigger.getAttribute('data-video-url');
 
-        videoTrigger.addEventListener('click', function () {
-            videoIframe.setAttribute('src', videoUrl);
-            videoOverlay.style.display = 'flex';
-        });
+        if (videoTrigger) {
+            var videoUrl = videoTrigger.getAttribute('data-video-url');
 
+            videoTrigger.addEventListener('click', function () {
+                videoIframe.setAttribute('src', videoUrl);
+                videoOverlay.style.display = 'flex';
+            });
+
+            videoTrigger.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    videoTrigger.click();
+                }
+            });
+        }
+
+        // The close button and backdrop work for every trigger, including the
+        // Getting started card's video button.
         videoClose.addEventListener('click', function () {
             videoOverlay.style.display = 'none';
             videoIframe.setAttribute('src', '');
@@ -164,3 +186,227 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
+
+// Dashboard "Getting started" card: editor tabs and the video guide.
+document.addEventListener('DOMContentLoaded', function () {
+    var card = document.querySelector('.ep-start');
+    if (!card) {
+        return;
+    }
+
+    var tabs = Array.prototype.slice.call(card.querySelectorAll('.ep-start__tab'));
+
+    function select(tab) {
+        tabs.forEach(function (t) {
+            var on = t === tab;
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.setAttribute('tabindex', on ? '0' : '-1');
+            if (panel) {
+                panel.hidden = !on;
+            }
+        });
+    }
+
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+            select(tab);
+        });
+        tab.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') {
+                next = tabs[(i + 1) % tabs.length];
+            } else if (e.key === 'ArrowLeft') {
+                next = tabs[(i - 1 + tabs.length) % tabs.length];
+            } else if (e.key === 'Home') {
+                next = tabs[0];
+            } else if (e.key === 'End') {
+                next = tabs[tabs.length - 1];
+            }
+            if (next) {
+                e.preventDefault();
+                select(next);
+                next.focus();
+            }
+        });
+    });
+
+    var video = card.querySelector('.ep-start__video');
+    var overlay = document.querySelector('.embedpress-video-popup-overlay');
+    if (video && overlay) {
+        video.addEventListener('click', function () {
+            var iframe = overlay.querySelector('iframe');
+            if (iframe) {
+                iframe.setAttribute('src', video.getAttribute('data-video-url'));
+            }
+            overlay.style.display = 'flex';
+        });
+    }
+});
+
+// Elements page: Gutenberg / Elementor / Classic Editor tabs.
+// The last tab opened is kept for the browser session.
+document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.querySelector('.ep-elements-tabs');
+    if (!wrap) {
+        return;
+    }
+
+    var tabs = Array.prototype.slice.call(wrap.querySelectorAll('.ep-elements-tabs__tab'));
+    var storeKey = 'embedpress-elements-tab';
+
+    function select(tab, focus) {
+        tabs.forEach(function (t) {
+            var on = t === tab;
+            var panel = document.getElementById(t.getAttribute('aria-controls'));
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.setAttribute('tabindex', on ? '0' : '-1');
+            if (panel) {
+                panel.hidden = !on;
+            }
+        });
+        if (focus) {
+            tab.focus();
+        }
+        try {
+            window.sessionStorage.setItem(storeKey, tab.getAttribute('data-tab'));
+        } catch (e) {}
+    }
+
+    tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () {
+            select(tab, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') {
+                next = tabs[(i + 1) % tabs.length];
+            } else if (e.key === 'ArrowLeft') {
+                next = tabs[(i - 1 + tabs.length) % tabs.length];
+            } else if (e.key === 'Home') {
+                next = tabs[0];
+            } else if (e.key === 'End') {
+                next = tabs[tabs.length - 1];
+            }
+            if (next) {
+                e.preventDefault();
+                select(next, true);
+            }
+        });
+    });
+
+    var saved = null;
+    try {
+        saved = window.sessionStorage.getItem(storeKey);
+    } catch (e) {}
+    var savedTab = saved && wrap.querySelector('.ep-elements-tabs__tab[data-tab="' + saved + '"]');
+    if (savedTab) {
+        select(savedTab, false);
+    }
+});
+
+// Settings > PDF Custom Color: show the picked color as a hex code and in the toolbar preview.
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('embedpress_pdf_global_custom_color');
+    var box = input && input.closest('.ep-pdf-color');
+    if (!box) {
+        return;
+    }
+    var hex = box.querySelector('.ep-pdf-color__hex');
+    var preview = box.querySelector('.ep-pdf-color__preview');
+
+    function sync() {
+        if (hex) {
+            hex.textContent = String(input.value).toUpperCase();
+        }
+        if (preview) {
+            preview.style.setProperty('--ep-pdf-toolbar', input.value);
+        }
+    }
+
+    input.addEventListener('input', sync);
+    input.addEventListener('change', sync);
+});
+
+// Sidebar: Sources dropdown.
+// Clicking "Sources" always lands on "All":
+// - On any other page it opens the Sources page, which shows All with the
+//   category list open.
+// - On the Sources page it opens the list and selects All (category and
+//   status filter). When All is already selected, it closes the list.
+// A category filters the list in place on the Sources page (see
+// templates/sources.php); on any other page it opens the Sources page with
+// that category selected (?source_tab=<category>).
+document.addEventListener('DOMContentLoaded', function () {
+    var item = document.querySelector('.embedpress-sidebar .sidebar__item.sources-item');
+    var link = item && item.querySelector('.sidebar__link.sources');
+    var menu = item && item.querySelector('.tab-button-section');
+    if (!link || !menu) {
+        return;
+    }
+
+    var onSourcesPage = link.classList.contains('active');
+
+    menu.id = menu.id || 'embedpress-sources-menu';
+    link.setAttribute('aria-controls', menu.id);
+    item.setAttribute('data-dropdown', '');
+    setOpen(item.classList.contains('show'));
+
+    function setOpen(open) {
+        item.classList.toggle('is-open', open);
+        link.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (onSourcesPage) {
+        link.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            var allTab = menu.querySelector('.tab-button[data-tab="all"]');
+            var allStatus = document.querySelector('.source-filter-chip[data-status="all"]');
+            var allSelected = (!allTab || allTab.classList.contains('active')) &&
+                (!allStatus || allStatus.classList.contains('is-active'));
+
+            if (item.classList.contains('is-open') && allSelected) {
+                setOpen(false);
+                return;
+            }
+
+            setOpen(true);
+            if (allTab) {
+                allTab.click();
+            }
+            if (allStatus) {
+                allStatus.click();
+            }
+
+            // Drop ?source_tab so a reload keeps showing All.
+            var url = new URL(window.location.href);
+            if (url.searchParams.has('source_tab')) {
+                url.searchParams.delete('source_tab');
+                window.history.replaceState(null, '', url.toString());
+            }
+        });
+        return;
+    }
+
+    menu.querySelectorAll('.tab-button').forEach(function (button) {
+        button.setAttribute('role', 'link');
+        button.setAttribute('tabindex', '0');
+
+        function openCategory() {
+            var url = new URL(link.href, window.location.href);
+            url.searchParams.set('source_tab', button.getAttribute('data-tab'));
+            window.location.href = url.toString();
+        }
+
+        button.addEventListener('click', openCategory);
+        button.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openCategory();
+            }
+        });
+    });
+});

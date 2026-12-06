@@ -40,7 +40,7 @@
             success: function (response) {
                 // Handle the successful response here
                 if (!response.success) {
-                    $this.html(__('Active License', 'embedpress'));
+                    $this.html(__('Activate License', 'embedpress'));
                     $this.removeAttr('disabled');
                     $('.embedpress-toast__message.toast__message--error p').text(response?.data?.message);
                     $('.toast__message--error').addClass('show-toast');

@@ -258,7 +258,10 @@ const EmbedPressApiCard = () => {
     // Google API key rows are gone — folded directly into this card so
     // there's no separate Configuration section just to hold them.
     const [cacheTtl, setCacheTtl] = useState(21600);
+    const [savedTtl, setSavedTtl] = useState(21600);
     const [cacheSaving, setCacheSaving] = useState(false);
+    const [cacheClearing, setCacheClearing] = useState(false);
+    const [siteIdCopied, setSiteIdCopied] = useState(false);
     // "What we send" disclosure (Connect button copy). Off by default so the
     // header stays one-line; we still surface the data the moment the user
     // wants to see it.
@@ -280,7 +283,9 @@ const EmbedPressApiCard = () => {
         // here.
         api('GET', '/settings').then((res) => {
             if (res.ok && res.body && res.body.cache_ttl) {
-                setCacheTtl(parseInt(res.body.cache_ttl, 10));
+                const ttl = parseInt(res.body.cache_ttl, 10);
+                setCacheTtl(ttl);
+                setSavedTtl(ttl);
             }
         });
         return () => window.removeEventListener('ep-gr-connection-changed', onConn);
@@ -323,17 +328,49 @@ const EmbedPressApiCard = () => {
         });
     };
 
+    const copySiteId = () => {
+        const id = state.site_id || '';
+        if (!id) return;
+        const done = () => {
+            setSiteIdCopied(true);
+            setTimeout(() => setSiteIdCopied(false), 2000);
+        };
+        // Fallback for http sites and browsers that block the async API.
+        const legacyCopy = () => {
+            const ta = document.createElement('textarea');
+            ta.value = id;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+            document.body.removeChild(ta);
+            done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(id).then(done).catch(legacyCopy);
+        } else {
+            legacyCopy();
+        }
+    };
+
     const handleSaveCache = () => {
         setCacheSaving(true);
         api('POST', '/settings', null, { cache_ttl: cacheTtl }).then((res) => {
             setCacheSaving(false);
-            if (res.ok) flash('Settings saved.', 'success');
+            if (res.ok) {
+                setSavedTtl(cacheTtl);
+                flash('Settings saved.', 'success');
+            }
             else flash((res.body && res.body.message) || 'Couldn’t save settings.', 'error');
         });
     };
 
     const handleClearCache = () => {
+        setCacheClearing(true);
         api('POST', '/clear-cache', null, {}).then((res) => {
+            setCacheClearing(false);
             if (res.ok) flash(`Cache cleared (${(res.body && res.body.deleted) || 0} reviews).`, 'success');
             else flash('Couldn’t clear the cache.', 'error');
         });
@@ -370,6 +407,10 @@ const EmbedPressApiCard = () => {
     // fingerprint is computed server-side and intentionally NOT shown — it's
     // a one-way digest, the SAH256 isn't useful to the user.
     const wouldSend = state.would_send || {};
+    const cacheDirty = cacheTtl !== savedTtl;
+    const connectedSince = state.connected_at
+        ? new Date(state.connected_at * 1000).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+        : '';
 
     return (
         <section className="ep-gr-card ep-gr-card--api">
@@ -404,18 +445,59 @@ const EmbedPressApiCard = () => {
             <div className="ep-gr-card-body">
                 {isConnected ? (
                     <div className="ep-gr-api-status">
-                        <div className="ep-gr-api-status-meta">
-                            <span className="ep-gr-api-status-label">Site ID</span>
-                            <code className="ep-gr-api-status-val">
-                                {state.site_id ? maskId(state.site_id) : '—'}
-                            </code>
+                        <div className="ep-gr-api-status-main">
+                            <span className="ep-gr-api-status-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                            </span>
+                            <div className="ep-gr-api-status-text">
+                                <strong>Connected to api.embedpress.com</strong>
+                                <span>Place searches and review fetches go through this connection.</span>
+                            </div>
                         </div>
-                        <button type="button" className="button" disabled={busy} onClick={handleDisconnect}>
+                        <dl className="ep-gr-api-facts">
+                            <div>
+                                <dt>Site ID</dt>
+                                <dd>
+                                    <code title={state.site_id || ''}>{state.site_id ? maskId(state.site_id) : '—'}</code>
+                                    {state.site_id && (
+                                        <button
+                                            type="button"
+                                            className={`ep-gr-api-copy${siteIdCopied ? ' is-copied' : ''}`}
+                                            onClick={copySiteId}
+                                            aria-label={siteIdCopied ? 'Site ID copied' : 'Copy Site ID'}
+                                            title={siteIdCopied ? 'Copied' : 'Copy the full Site ID (useful for support)'}
+                                        >
+                                            {siteIdCopied ? (
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                                            ) : (
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                                            )}
+                                        </button>
+                                    )}
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Plan</dt>
+                                <dd><span className={`ep-gr-api-plan${PRO_ACTIVE ? ' is-pro' : ''}`}>{PRO_ACTIVE ? 'Pro' : 'Free'}</span></dd>
+                            </div>
+                            {connectedSince && (
+                                <div>
+                                    <dt>Connected since</dt>
+                                    <dd>{connectedSince}</dd>
+                                </div>
+                            )}
+                        </dl>
+                        <button type="button" className="button ep-gr-disconnect" disabled={busy} onClick={handleDisconnect}>
                             {busy ? 'Disconnecting…' : 'Disconnect'}
                         </button>
                     </div>
                 ) : (
                     <>
+                        <ul className="ep-gr-api-perks">
+                            <li>No Google Cloud project or API key</li>
+                            <li>Reviews are saved on your site and reused everywhere</li>
+                            <li>The connection only works for this site</li>
+                        </ul>
                         <div className="ep-gr-api-cta">
                             <button
                                 type="button"
@@ -436,29 +518,27 @@ const EmbedPressApiCard = () => {
                         </div>
 
                         {sendOpen && (
-                            <ul className="ep-gr-send-list" aria-label="Information sent at connect">
-                                <li>
-                                    <span className="ep-gr-send-key">Site URL</span>
-                                    <code className="ep-gr-send-val">{wouldSend.site_url || ''}</code>
-                                    <span className="ep-gr-send-note">used to verify and connect this site</span>
-                                </li>
-                                <li>
-                                    <span className="ep-gr-send-key">Install fingerprint</span>
-                                    <code className="ep-gr-send-val">one-way hash</code>
-                                    <span className="ep-gr-send-note">locks the connection to this site</span>
-                                </li>
-                                <li>
-                                    <span className="ep-gr-send-key">Versions</span>
-                                    <code className="ep-gr-send-val">{`EmbedPress ${wouldSend.plugin_version || ''} · WordPress ${wouldSend.wp_version || ''}`}</code>
-                                    <span className="ep-gr-send-note">compatibility</span>
-                                </li>
-                                <li>
-                                    <span className="ep-gr-send-note">
-                                        Place searches then send the text you type to api.embedpress.com.{' '}
-                                        <a href={state.privacy_url || 'https://wpdeveloper.com/privacy-policy'} target="_blank" rel="noopener noreferrer">Privacy policy</a>
-                                    </span>
-                                </li>
-                            </ul>
+                            <div className="ep-gr-send">
+                                <p className="ep-gr-send-title">Sent to api.embedpress.com when you connect</p>
+                                <dl className="ep-gr-send-list" aria-label="Information sent at connect">
+                                    <div>
+                                        <dt>Site URL</dt>
+                                        <dd><code>{wouldSend.site_url || ''}</code><span>Verifies and connects this site</span></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Install fingerprint</dt>
+                                        <dd><code>one-way hash</code><span>Locks the connection to this site</span></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Versions</dt>
+                                        <dd><code>{`EmbedPress ${wouldSend.plugin_version || ''} · WordPress ${wouldSend.wp_version || ''}`}</code><span>Compatibility</span></dd>
+                                    </div>
+                                </dl>
+                                <p className="ep-gr-send-foot">
+                                    Place searches also send the text you type.{' '}
+                                    <a href={state.privacy_url || 'https://wpdeveloper.com/privacy-policy'} target="_blank" rel="noopener noreferrer">Privacy policy</a>
+                                </p>
+                            </div>
                         )}
                     </>
                 )}
@@ -468,31 +548,29 @@ const EmbedPressApiCard = () => {
                     re-fetch) and a Clear-cache button. */}
                 <div className="ep-gr-advanced">
                     <div className="ep-gr-advanced-body">
-                        <div className="ep-gr-advanced-row">
-                            <div className="ep-gr-advanced-control">
-                                <label htmlFor="ep-gr-cache-ttl">Cache reviews for</label>
-                                <div className="ep-gr-advanced-inline">
-                                    <select id="ep-gr-cache-ttl" value={cacheTtl} onChange={(e) => setCacheTtl(parseInt(e.target.value, 10))}>
-                                        <option value={3600}>1 hour</option>
-                                        <option value={21600}>6 hours</option>
-                                        <option value={86400}>24 hours</option>
-                                    </select>
-                                    <button type="button" className="button button-primary" disabled={cacheSaving} onClick={handleSaveCache}>
-                                        {cacheSaving ? 'Saving…' : 'Save'}
-                                    </button>
-                                </div>
-                            </div>
-                            <button type="button" className="button ep-gr-clear-cache" onClick={handleClearCache}>
+                        <div className="ep-gr-advanced-text">
+                            <label htmlFor="ep-gr-cache-ttl">Cache reviews for</label>
+                            <p className="ep-gr-advanced-hint">
+                                How long fetched reviews are kept before EmbedPress checks for new ones.
+                            </p>
+                        </div>
+                        <div className="ep-gr-advanced-inline">
+                            <select id="ep-gr-cache-ttl" value={cacheTtl} onChange={(e) => setCacheTtl(parseInt(e.target.value, 10))}>
+                                <option value={3600}>1 hour</option>
+                                <option value={21600}>6 hours</option>
+                                <option value={86400}>24 hours</option>
+                            </select>
+                            <button type="button" className="button button-primary" disabled={cacheSaving || !cacheDirty} onClick={handleSaveCache}>
+                                {cacheSaving ? 'Saving…' : (cacheDirty ? 'Save' : 'Saved')}
+                            </button>
+                            <button type="button" className="button ep-gr-clear-cache" disabled={cacheClearing} onClick={handleClearCache}>
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <polyline points="3 6 5 6 21 6" />
                                     <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
                                 </svg>
-                                Clear reviews cache
+                                {cacheClearing ? 'Clearing…' : 'Clear cache'}
                             </button>
                         </div>
-                        <p className="ep-gr-advanced-hint">
-                            How long fetched reviews are stored before EmbedPress checks for fresh ones.
-                        </p>
                     </div>
                 </div>
 
@@ -733,13 +811,24 @@ const ProLock = ({ locked, children }) =>
 
 /* Layout tile picker — icon grid mirroring the block's LayoutPicker. Pro layouts
  * render disabled + crown until Pro is active. */
-const LAYOUT_TILE_ICON = (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <line x1="8" y1="10" x2="16" y2="10" />
-        <line x1="8" y1="14" x2="13" y2="14" />
+// One small schematic per layout so the tiles can be told apart at a glance.
+const svgIcon = (children) => (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {children}
     </svg>
 );
+const LAYOUT_ICONS = {
+    list: svgIcon(<><rect x="3" y="4" width="18" height="5" rx="1.5" /><rect x="3" y="11" width="18" height="5" rx="1.5" /><path d="M3 20h12" /></>),
+    grid: svgIcon(<><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></>),
+    card: svgIcon(<><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="9" cy="8" r="2" /><path d="M8 13h8M8 16.5h5" /></>),
+    carousel: svgIcon(<><rect x="6" y="5" width="12" height="14" rx="2" /><path d="M3 9v6M21 9v6" /></>),
+    masonry: svgIcon(<><rect x="3" y="3" width="8" height="11" rx="1.5" /><rect x="13" y="3" width="8" height="6" rx="1.5" /><rect x="3" y="16" width="8" height="5" rx="1.5" /><rect x="13" y="11" width="8" height="10" rx="1.5" /></>),
+    badge: svgIcon(<><rect x="3" y="8" width="18" height="8" rx="4" /><path d="M7.5 10.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8" /><path d="M13 12h4.5" /></>),
+    spotlight: svgIcon(<><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9h10M7 13h10M7 17h6" /><path d="M6 4V2.5M18 4V2.5" /></>),
+    knowledge: svgIcon(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M7 13h5M7 16.5h8" /><circle cx="17" cy="14.5" r="1.5" /></>),
+    marquee: svgIcon(<><rect x="2" y="8" width="6" height="8" rx="1.5" /><rect x="9" y="8" width="6" height="8" rx="1.5" /><rect x="16" y="8" width="6" height="8" rx="1.5" /><path d="M5 20h14M16 18l3 2-3 2" /></>),
+    bubble: svgIcon(<><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" /><path d="M7 9h10M7 12h6" /></>),
+};
 
 const LayoutTiles = ({ value, onChange }) => (
     <div className="ep-gr-layout-picker">
@@ -764,7 +853,7 @@ const LayoutTiles = ({ value, onChange }) => (
                             <path fill="#f0b849" d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z" />
                         </svg>
                     )}
-                    <span className="ep-gr-layout-tile-icon">{LAYOUT_TILE_ICON}</span>
+                    <span className="ep-gr-layout-tile-icon">{LAYOUT_ICONS[l.value] || LAYOUT_ICONS.list}</span>
                     <span className="ep-gr-layout-tile-label">{l.label}</span>
                 </button>
             );
@@ -885,7 +974,7 @@ const ShortcodeModal = ({ place, apifyConnected, onClose }) => {
     return (
         <div className="ep-gr-modal-overlay" onMouseDown={onClose} role="presentation">
             <div
-                className="ep-gr-modal"
+                className="ep-gr-modal ep-gr-modal--embed"
                 role="dialog"
                 aria-modal="true"
                 aria-label={`Generate shortcode for ${selected.main_text}`}
@@ -908,13 +997,9 @@ const ShortcodeModal = ({ place, apifyConnected, onClose }) => {
                 </header>
 
                 <div className="ep-gr-modal-body">
-                    <div className="ep-gr-callout">
-                        Use the shortcode in <strong>Classic, Bricks, Divi</strong>, or any builder. In <strong>Gutenberg</strong> &amp; <strong>Elementor</strong>, use the dedicated <strong>Google Reviews</strong> block/widget for richer controls.
-                    </div>
-
                     <div className="ep-gr-split">
                         {/* LEFT: controls — mirror the Gutenberg block's free/Pro split */}
-                        <div className="ep-gr-split-pane">
+                        <div className="ep-gr-split-pane ep-gr-embed-controls">
                             <h3>Layout</h3>
                             <LayoutTiles value={options.layout} onChange={(v) => updateOption('layout', v)} />
 
@@ -1058,7 +1143,7 @@ const ShortcodeModal = ({ place, apifyConnected, onClose }) => {
                                     </div>
                                 )}
 
-                                <div className="ep-gr-row ep-gr-row--two">
+                                <div className="ep-gr-row ep-gr-row--two ep-gr-row--style">
                                     <div className="ep-gr-field">
                                         <label htmlFor="ep-gr-theme">Theme</label>
                                         <select
@@ -1112,51 +1197,17 @@ const ShortcodeModal = ({ place, apifyConnected, onClose }) => {
                                 </div>
                             </>
 
-                            <div className="ep-gr-field ep-gr-shortcode-field">
-                                <div className="ep-gr-shortcode-head">
-                                    <label htmlFor="ep-gr-shortcode">Generated shortcode</label>
-                                    <span className="ep-gr-shortcode-hint">Paste into any post, page, or builder widget.</span>
-                                </div>
-                                <div className={`ep-gr-shortcode-row${copied ? ' is-copied' : ''}`}>
-                                    <span className="ep-gr-shortcode-prompt" aria-hidden="true">&lt;/&gt;</span>
-                                    <textarea
-                                        id="ep-gr-shortcode"
-                                        rows={1}
-                                        readOnly
-                                        value={shortcode}
-                                        onFocus={(e) => e.target.select()}
-                                    />
-                                    <button
-                                        type="button"
-                                        className="ep-gr-shortcode-copy"
-                                        disabled={!shortcode}
-                                        onClick={handleCopy}
-                                        aria-label={copied ? 'Copied' : 'Copy shortcode'}
-                                    >
-                                        {copied ? (
-                                            <>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                                    <polyline points="20 6 9 17 4 12" />
-                                                </svg>
-                                                Copied
-                                            </>
-                                        ) : (
-                                            <>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                                                </svg>
-                                                Copy
-                                            </>
-                                        )}
-                                    </button>
-                                </div>
-                            </div>
+                            <p className="ep-gr-embed-tip">
+                                Using Gutenberg or Elementor? The <strong>Google Reviews</strong> block and widget have these options and more.
+                            </p>
                         </div>
 
                         {/* RIGHT: live preview */}
-                        <div className="ep-gr-split-pane">
-                            <h3>Live preview</h3>
+                        <div className="ep-gr-split-pane ep-gr-embed-preview">
+                            <div className="ep-gr-embed-preview-head">
+                                <h3>Live preview</h3>
+                                <span className="ep-gr-embed-preview-note">Updates as you change the options</span>
+                            </div>
                             <div className="ep-gr-preview-wrap">
                                 {previewLoading && previewHtml && <span className="ep-gr-preview-loading">Updating</span>}
                                 {previewError ? (
@@ -1194,6 +1245,49 @@ const ShortcodeModal = ({ place, apifyConnected, onClose }) => {
                         </div>
                     </div>
                 </div>
+
+                <footer className="ep-gr-modal-footer">
+                    <div className="ep-gr-field ep-gr-shortcode-field">
+                        <div className="ep-gr-shortcode-head">
+                            <label htmlFor="ep-gr-shortcode">Generated shortcode</label>
+                            <span className="ep-gr-shortcode-hint">Paste into any post, page or page builder.</span>
+                        </div>
+                        <div className={`ep-gr-shortcode-row${copied ? ' is-copied' : ''}`}>
+                            <span className="ep-gr-shortcode-prompt" aria-hidden="true">&lt;/&gt;</span>
+                            <textarea
+                                id="ep-gr-shortcode"
+                                rows={1}
+                                readOnly
+                                value={shortcode}
+                                onFocus={(e) => e.target.select()}
+                            />
+                            <button
+                                type="button"
+                                className="ep-gr-shortcode-copy"
+                                disabled={!shortcode}
+                                onClick={handleCopy}
+                                aria-label={copied ? 'Copied' : 'Copy shortcode'}
+                            >
+                                {copied ? (
+                                    <>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                            <polyline points="20 6 9 17 4 12" />
+                                        </svg>
+                                        Copied
+                                    </>
+                                ) : (
+                                    <>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                        </svg>
+                                        Copy
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    </div>
+                </footer>
             </div>
         </div>
     );
@@ -1829,14 +1923,30 @@ const PlacesManager = () => {
                 {/* Search + add */}
                 <div className="ep-gr-field">
                     <label htmlFor="ep-gr-place-search"><strong>Add a place</strong></label>
-                    <input
-                        id="ep-gr-place-search"
-                        type="text"
-                        autoComplete="off"
-                        placeholder="e.g. Sydney Opera House"
-                        value={q}
-                        onChange={(e) => setQ(e.target.value)}
-                    />
+                    <div className="ep-gr-search">
+                        <svg className="ep-gr-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                        <input
+                            id="ep-gr-place-search"
+                            type="text"
+                            autoComplete="off"
+                            placeholder="Search a business by name, e.g. Sydney Opera House"
+                            value={q}
+                            onChange={(e) => setQ(e.target.value)}
+                            onKeyDown={(e) => { if (e.key === 'Escape') setQ(''); }}
+                        />
+                        {searching && !searchError && <span className="ep-gr-spinner ep-gr-search-spinner" aria-hidden="true" />}
+                        {q && (
+                            <button type="button" className="ep-gr-search-clear" onClick={() => setQ('')} aria-label="Clear search">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+                            </button>
+                        )}
+                    </div>
+                    {q.trim().length > 0 && q.trim().length < 3 && apiConnected !== false && (
+                        <p className="ep-gr-search-hint">Keep typing. Search starts at 3 characters.</p>
+                    )}
                     {/* Not connected → searching is disabled; prompt to connect
                       * right in the results area the moment the user types. */}
                     {apiConnected === false && q.trim().length > 0 && (
@@ -1853,7 +1963,7 @@ const PlacesManager = () => {
                             {consentError && <span className="ep-gr-consent-error">{consentError}</span>}
                         </div>
                     )}
-                    {searching && !searchError && <p className="description">Searching…</p>}
+                    {searching && !searchError && <p className="ep-gr-search-hint" aria-live="polite">Searching…</p>}
                     {predictions.length > 0 && (
                         <div
                             ref={suggestRef}
@@ -1919,7 +2029,14 @@ const PlacesManager = () => {
                 </div>
 
                 {/* Saved places table */}
+                {!loading && places.length > 0 && (
+                    <div className="ep-gr-places-head">
+                        <h3>Saved places</h3>
+                        <span className="ep-gr-places-count">{places.length}</span>
+                    </div>
+                )}
                 {loading ? (
+                    <div className="ep-gr-table-scroll">
                     <table className="ep-gr-places-table ep-gr-places-table--skeleton" aria-hidden="true">
                         <thead>
                             <tr>
@@ -1945,12 +2062,15 @@ const PlacesManager = () => {
                             ))}
                         </tbody>
                     </table>
+                    </div>
                 ) : places.length === 0 ? (
                     <div className="ep-gr-places-empty">
+                        <span className="ep-gr-places-empty-icon" aria-hidden="true"><PinIcon /></span>
                         <p>No places saved yet.</p>
-                        <p className="description">Search above to add a Google Business, then Refetch it to load its reviews.</p>
+                        <p className="description">Search above to add a Google Business. Its first reviews load right away, and Refetch pulls more.</p>
                     </div>
                 ) : (
+                    <div className="ep-gr-table-scroll">
                     <table className="ep-gr-places-table">
                         <thead>
                             <tr>
@@ -1993,19 +2113,19 @@ const PlacesManager = () => {
                                                         </button>
                                                     </span>
                                                     {p.address && <span className="ep-gr-place-address">{p.address}</span>}
-                                                    {/* Show the place's ACTUAL total review count (p.total),
-                                                      * not how many we fetched/stored (p.review_count). */}
-                                                    <SuggestionMeta rating={p.rating || null} count={p.total || (p.review_count != null ? p.review_count : null)} />
                                                 </span>
                                             </span>
                                         </td>
-                                        <td className="ep-gr-col-num">
+                                        <td className="ep-gr-col-num" data-label="Reviews">
                                             {running && p.fetched_so_far
                                                 ? <b className="ep-gr-count-live">{p.fetched_so_far}</b>
                                                 : (p.last_fetched_at || p.review_count)
                                                     ? (
                                                         <span className="ep-gr-count-wrap">
                                                             <b>{p.review_count}</b>
+                                                            {p.total > p.review_count && (
+                                                                <span className="ep-gr-count-of">of {Number(p.total).toLocaleString()}</span>
+                                                            )}
                                                             {/* Info icon only when we fetched fewer than
                                                               * Google's total — i.e. there's a gap to
                                                               * explain. Fully-fetched places show just
@@ -2038,7 +2158,7 @@ const PlacesManager = () => {
                                                     )
                                                     : <span className="ep-gr-muted">—</span>}
                                         </td>
-                                        <td className="ep-gr-col-num">{p.rating ? <span className="ep-gr-rating">{p.rating}★</span> : <span className="ep-gr-muted">—</span>}</td>
+                                        <td className="ep-gr-col-num" data-label="Rating">{p.rating ? <span className="ep-gr-rating">{p.rating}★</span> : <span className="ep-gr-muted">—</span>}</td>
                                         <td className="ep-gr-col-status">
                                             {running ? (
                                                 <RunningStatus fetched={p.fetched_so_far || 0} message={p.fetch_message || ''} total={p.total || 0} />
@@ -2115,6 +2235,7 @@ const PlacesManager = () => {
                             })}
                         </tbody>
                     </table>
+                    </div>
                 )}
                 {status.text && (
                     <span className={`ep-gr-status ep-gr-status--${status.tone}`} aria-live="polite">{status.text}</span>

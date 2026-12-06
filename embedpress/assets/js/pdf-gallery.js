@@ -410,8 +410,8 @@
     // =========================================
     // Module 4: Initialization
     // =========================================
-    function initGalleries() {
-        var galleries = document.querySelectorAll('.ep-pdf-gallery');
+    function initGalleries(root) {
+        var galleries = (root || document).querySelectorAll('.ep-pdf-gallery');
         if (!galleries.length) return;
 
         // Init thumbnails
@@ -437,16 +437,27 @@
             Layouts.apply(gallery);
         });
 
-        // Init popup
-        Popup.init();
+        // Init popup (once: its click handler is delegated on document)
+        if (!Popup.popupEl) {
+            Popup.init();
+        }
     }
 
     // Run on DOMContentLoaded
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initGalleries);
+        document.addEventListener('DOMContentLoaded', function () { initGalleries(); });
     } else {
         initGalleries();
     }
+
+    // A gallery revealed after load (content protection unlock, embed
+    // schedule start) sets up here; see front.js 'embedpress:content-unlocked'.
+    document.addEventListener('embedpress:content-unlocked', function (e) {
+        var container = e && e.detail && e.detail.container;
+        if (container && container.querySelectorAll) {
+            initGalleries(container);
+        }
+    });
 
     // Elementor editor: re-initialize when widget is rendered/re-rendered
     if (typeof jQuery !== 'undefined') {

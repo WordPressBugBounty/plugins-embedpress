@@ -514,6 +514,17 @@ class AssetManager
             'providers' => ['meetup'], // Only for Meetup embeds
             'priority' => 6,
         ],
+        // Inter, the admin UI font. Bundled locally; every EmbedPress admin
+        // screen and React app uses it.
+        'inter-font-css' => [
+            'file' => 'css/inter.css',
+            'deps' => [],
+            'contexts' => ['admin'],
+            'type' => 'style',
+            'handle' => 'embedpress-inter-font',
+            'priority' => 1,
+            'page' => 'embedpress'
+        ],
         'settings-icons-css' => [
             'file' => 'css/settings-icons.css',
             'deps' => [],
@@ -550,6 +561,17 @@ class AssetManager
             'priority' => 5,
             'page' => 'embedpress'
         ],
+        // Visual refresh of the dashboard. Loads last so it overrides settings.css,
+        // admin.css and admin.build.css without changing their markup.
+        'settings-refresh-css' => [
+            'file' => 'css/settings-refresh.css',
+            'deps' => ['embedpress-settings-css', 'embedpress-admin-css'],
+            'contexts' => ['admin'],
+            'type' => 'style',
+            'handle' => 'embedpress-settings-refresh-css',
+            'priority' => 7,
+            'page' => 'embedpress'
+        ],
         'admin-build-css' => [
             'file' => 'css/admin.build.css',
             'deps' => [],
@@ -561,7 +583,8 @@ class AssetManager
         ],
         'onboarding-build-css' => [
             'file' => 'css/onboarding.build.css',
-            'deps' => [],
+            // Onboarding skips the 'embedpress' page assets, so pull Inter in as a dependency.
+            'deps' => ['embedpress-inter-font'],
             'contexts' => ['admin'],
             'type' => 'style',
             'handle' => 'embedpress-onboarding-build-css',

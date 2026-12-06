@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { __ } from '@wordpress/i18n';
 import './MilestoneNotification.scss';
 
 const MilestoneNotification = ({ 
@@ -91,7 +92,7 @@ const MilestoneNotification = ({
 
                         {/* CTA Button */}
                         <button className="milestone-cta">
-                            Unlock Premium Analytics
+                            {__('Unlock Premium Features', 'embedpress')}
                         </button>
                     </div>
                 </div>

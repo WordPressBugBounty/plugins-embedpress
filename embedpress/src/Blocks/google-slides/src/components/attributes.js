@@ -1,3 +1,4 @@
+import scheduleAttributes from '../../../GlobalCoponents/schedule-attributes';
 const attributes = {
 	// Must be declared so save() markup (class + id built from these) survives a
 	// reload; otherwise the block shows "unexpected or invalid content" (#318).
@@ -182,6 +183,9 @@ const attributes = {
 		type: 'string',
 		default: 'In case you don\'t have the password, kindly reach out to content owner or administrator to request access.'
 	},
+
+    // Embed schedule (#381)
+    ...scheduleAttributes,
 };
 
 export default attributes;

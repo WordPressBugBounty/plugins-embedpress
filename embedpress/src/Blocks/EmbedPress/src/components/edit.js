@@ -63,6 +63,7 @@ import { useGooglePhotos } from "./InspectorControl/google-photos.js";
 import { useMeetup } from "./InspectorControl/meetup.js";
 import { useCustomPlayer } from "./InspectorControl/custom-player-rest";
 import { shareIconsHtml, getIframeTitle } from "../../../GlobalCoponents/helper.js";
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 export default function Edit(props) {
     const { attributes, setAttributes, clientId } = props;
@@ -106,12 +107,8 @@ export default function Edit(props) {
         playlist,
     } = attributes;
 
-    // Set client ID if not set or if it doesn't match (e.g., after block duplication)
-    useEffect(() => {
-        if (!attributes.clientId || attributes.clientId !== clientId) {
-            setAttributes({ clientId });
-        }
-    }, [clientId, attributes.clientId, setAttributes]);
+    // Stable per-embed id: set once, replaced only on duplication (#439).
+    useStableClientId(clientId, attributes.clientId, setAttributes);
 
     // Set provider name when URL changes (fallback for immediate feedback)
     useEffect(() => {

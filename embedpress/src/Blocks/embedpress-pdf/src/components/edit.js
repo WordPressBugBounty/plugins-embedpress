@@ -55,6 +55,7 @@ const ALLOWED_MEDIA_TYPES = [
 
 import "../editor.scss";
 import "../style.scss";
+import useStableClientId from '../../../GlobalCoponents/use-stable-client-id';
 
 
 
@@ -226,7 +227,7 @@ function Edit(props) {
 		}
 
 		if (clientId && attributes.href) {
-			saveSourceData(clientId, attributes.href);
+			saveSourceData(attributes.clientId || clientId, attributes.href);
 		}
 	};
 
@@ -266,12 +267,8 @@ function Edit(props) {
 		return dom;
 	};
 
-	// Set client ID if not set - using useEffect to ensure stability
-	useEffect(() => {
-		if (clientId == null || clientId == undefined) {
-			setAttributes({ clientId });
-		}
-	}, []);
+	// Stable per-embed id: set once, replaced only on duplication (#439).
+	useStableClientId(clientId, attributes.clientId, setAttributes);
 
 	// Extract attributes
 	const { mime, id, unitoption, width, height, powered_by, themeMode, customColor, presentation, lazyLoad, position, flipbook_toolbar_position, download, add_text, draw, open, toolbar, copy_text, toolbar_position, doc_details, doc_rotation, add_image, selection_tool, scrolling, spreads, sharePosition, contentShare, adManager, adSource, adFileUrl, adWidth, adHeight, adXPosition, adYPosition, viewerStyle, displayMode, lightboxThumbnail, lightboxAlign, triggerText, triggerColor, triggerBgColor, triggerFontSize, triggerBorderRadius, zoomIn, zoomOut, fitView, bookmark, flipbookPageFlipRTL, flipbookHighlightLinks, flipbookHighlightColor, customlogo, pageNumber, watermarkText, watermarkFontSize, watermarkColor, watermarkOpacity, watermarkStyle, showViewCount = false, showDownloadCount = false, viewCountPosition = 'below' } = attributes;

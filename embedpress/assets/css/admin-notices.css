@@ -172,7 +172,7 @@
 .bfcm_2026_notice {
     /* WordPress already pads dismissible notices 8px top/bottom; this lands the bar on Figma's 80px. */
     padding: 2.5px 0;
-    font-family: "Inter", sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .bfcm_2026_notice p.notice-message {

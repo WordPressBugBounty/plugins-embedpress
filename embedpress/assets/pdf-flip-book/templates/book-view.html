@@ -330,13 +330,16 @@
   }
 
   try {
-    // Access the parent iframe from the nested iframe
-    var parentIframe = window.parent.frameElement;
+    // The settings live in the viewer.html URL (`key` and `file`). The template
+    // is injected into the viewer document, so that is normally our own URL.
+    // window.parent.frameElement, used before, is null when the viewer sits in
+    // an isolated document (block editor, Document-Isolation-Policy).
+    var parentSrc = window.location.href;
+    if (!/[?&]key=/.test(parentSrc)) {
+      parentSrc = window.parent.location.href;
+    }
 
-    // Check if the parentIframe exists
-    if (parentIframe) {
-      // Get the src attribute of the parent iframe
-      var parentSrc = parentIframe.getAttribute("src");
+    if (parentSrc) {
 
       // Extract the data attribute from the src (assuming it's in the query string)
       var dataUrlParams = new URLSearchParams(new URL(parentSrc).search);

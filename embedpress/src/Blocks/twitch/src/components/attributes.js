@@ -11,9 +11,11 @@ const attributes = {
 		type: 'string',
 		default: ''
 	},
+	// edit.js stores an object of iframe attributes here; as a string the
+	// parser rejected it on reload and the block failed validation (#436).
 	attrs: {
-		type: 'string',
-		default: ''
+		type: 'object',
+		default: {}
 	},
 	// Dimensions
 	unitoption: {

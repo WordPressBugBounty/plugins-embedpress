@@ -1,3 +1,4 @@
+import scheduleAttributes from '../../../GlobalCoponents/schedule-attributes';
 /**
  * Google Drawings Block Attributes
  *
@@ -179,6 +180,9 @@ const attributes = {
         type: 'string',
         default: 'In case you don\'t have the password, kindly reach out to content owner or administrator to request access.'
     },
+
+    // Embed schedule (#381)
+    ...scheduleAttributes,
 };
 
 export default attributes;

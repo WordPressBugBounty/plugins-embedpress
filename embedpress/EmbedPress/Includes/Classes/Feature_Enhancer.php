@@ -12,6 +12,7 @@ use EmbedPress\Providers\Spreaker;
 use EmbedPress\Providers\Wrapper;
 use EmbedPress\Providers\GooglePhotos;
 use EmbedPress\Providers\Smugmug;
+use EmbedPress\Providers\Figma;
 
 class Feature_Enhancer
 {
@@ -37,6 +38,8 @@ class Feature_Enhancer
 		add_action('elementor/widget/embedpres_elementor/skins_init', [$this, 'elementor_setting_init']);
 		add_action('wp_ajax_youtube_rest_api', [$this, 'youtube_rest_api']);
 		add_action('wp_ajax_nopriv_youtube_rest_api', [$this, 'youtube_rest_api']);
+		add_action('wp_ajax_embedpress_smugmug_page', [Smugmug::class, 'ajaxLoadPage']);
+		add_action('wp_ajax_nopriv_embedpress_smugmug_page', [Smugmug::class, 'ajaxLoadPage']);
 		add_action('embedpress_gutenberg_embed', [$this, 'gutenberg_embed'], 10, 2);
 		add_action('wp_ajax_save_source_data', [$this, 'save_source_data']);
 		add_action('save_post', [$this, 'save_source_data_on_post_update'], 10, 3);
@@ -169,6 +172,17 @@ class Feature_Enhancer
 		if (strpos($url, 'smugmug.com/') !== false && strpos($url, '/i-') === false) {
 			$smugmug = new Smugmug($url, $atts);
 			if ($smugmug->validateUrl($smugmug->getUrl(false))) {
+				return true;
+			}
+		}
+
+		// Figma: WP core's oEmbed discovery reads Figma's <link> href with its
+		// slashes escaped as &#47;, which core does not decode, so the fetch
+		// fails and the URL prints as text. Embera calls Figma's endpoint
+		// directly. See #384.
+		if (strpos($url, 'figma.com/') !== false) {
+			$figma = new Figma($url, $atts);
+			if ($figma->validateUrl($figma->getUrl(false))) {
 				return true;
 			}
 		}

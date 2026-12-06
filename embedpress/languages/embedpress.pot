@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the EmbedPress plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: EmbedPress 4.7.3\n"
+"Project-Id-Version: EmbedPress 4.8.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/embedpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16T05:51:35+00:00\n"
+"POT-Creation-Date: 2026-12-03T09:13:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: embedpress\n"
@@ -72,29 +72,28 @@ msgid "%s downloads"
 msgstr ""
 
 #: Core/LocalizationManager.php:544
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:455
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1029
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1430
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:469
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1043
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1444
 msgid "Watch from the beginning"
 msgstr ""
 
 #: Core/LocalizationManager.php:545
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:456
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1030
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1431
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:470
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1044
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1445
 msgid "Skip to where you left off"
 msgstr ""
 
 #: Core/LocalizationManager.php:546
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:457
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1031
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1432
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:471
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1045
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1446
 msgid "It looks like you've watched<br />part of this video before!"
 msgstr ""
 
 #: EmbedPress/Analytics/Analytics.php:32
 #: EmbedPress/Analytics/Analytics.php:33
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:946
 #: src/AdminUI/Onboarding.js:294
 #: src/AdminUI/Onboarding.js:529
 msgid "Analytics"
@@ -109,12 +108,12 @@ msgstr ""
 #: EmbedPress/Core.php:1003
 #: EmbedPress/CoreLegacy.php:337
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:249
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:957
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:170
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:211
 #: EmbedPress/Ends/Back/Settings/templates/general.php:80
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:524
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:527
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:37
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:82
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:25
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:103
 #: EmbedPress/Plugins/Plugin.php:159
 msgid "Settings"
 msgstr ""
@@ -183,20 +182,20 @@ msgid "Select"
 msgstr ""
 
 #: EmbedPress/Elementor/Embedpress_Elementor_Integration.php:208
-#: src/AdminUI/GoogleReviews.jsx:1895
+#: src/AdminUI/GoogleReviews.jsx:2005
 #: src/Blocks/google-reviews/src/edit.js:609
 msgid "already added"
 msgstr ""
 
 #: EmbedPress/Elementor/Embedpress_Elementor_Integration.php:209
-#: src/AdminUI/GoogleReviews.jsx:710
+#: src/AdminUI/GoogleReviews.jsx:788
 #: src/Blocks/google-reviews/src/edit.js:164
 msgid "review"
 msgstr ""
 
 #: EmbedPress/Elementor/Embedpress_Elementor_Integration.php:210
 #: EmbedPress/Includes/Classes/FeatureNotices.php:308
-#: src/AdminUI/GoogleReviews.jsx:710
+#: src/AdminUI/GoogleReviews.jsx:788
 #: src/Blocks/google-reviews/src/edit.js:164
 #: src/Blocks/google-reviews/src/index.js:47
 msgid "reviews"
@@ -210,10 +209,14 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:188
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:213
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:101
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:158
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:163
-#: src/AdminUI/GoogleReviews.jsx:727
-#: src/AdminUI/GoogleReviews.jsx:759
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:185
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:214
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:38
+#: src/AdminUI/CustomPlayer.js:74
+#: src/AdminUI/CustomPlayer.js:200
+#: src/AdminUI/GoogleReviews.jsx:805
+#: src/AdminUI/GoogleReviews.jsx:848
+#: src/Analytics/components/ProOverlay.js:148
 #: src/Blocks/google-reviews/src/edit.js:756
 msgid "Pro"
 msgstr ""
@@ -246,6 +249,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:268
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4840
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:511
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:42
 #: src/Blocks/embedpress-calendar/src/components/edit.js:121
 msgid "Width"
 msgstr ""
@@ -254,15 +258,16 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:303
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4882
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:548
-#: src/Blocks/document/src/inspector.js:94
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:56
+#: src/Blocks/document/src/inspector.js:95
 #: src/Blocks/embedpress-calendar/src/components/edit.js:129
-#: src/Blocks/embedpress-pdf/src/inspector.js:156
-#: src/Blocks/google-docs/src/components/inspector.js:81
-#: src/Blocks/google-drawings/src/components/inspector.js:70
-#: src/Blocks/google-forms/src/components/inspector.js:81
-#: src/Blocks/google-maps/src/components/inspector.js:81
-#: src/Blocks/google-sheets/src/components/inspector.js:81
-#: src/Blocks/google-slides/src/components/inspector.js:81
+#: src/Blocks/embedpress-pdf/src/inspector.js:157
+#: src/Blocks/google-docs/src/components/inspector.js:82
+#: src/Blocks/google-drawings/src/components/inspector.js:71
+#: src/Blocks/google-forms/src/components/inspector.js:82
+#: src/Blocks/google-maps/src/components/inspector.js:82
+#: src/Blocks/google-sheets/src/components/inspector.js:82
+#: src/Blocks/google-slides/src/components/inspector.js:82
 #: src/Blocks/twitch/src/components/inspector.js:82
 #: src/Blocks/wistia/src/components/inspector.js:63
 #: src/Blocks/youtube/src/components/inspector.js:50
@@ -283,7 +288,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:231
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:365
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:588
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:447
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:449
 #: src/Blocks/EmbedPress/src/components/InspectorControl/spreaker.js:221
 #: src/Blocks/google-reviews/src/edit.js:1292
 msgid "Left"
@@ -306,7 +311,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:233
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:367
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:596
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:445
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:447
 #: src/Blocks/EmbedPress/src/components/InspectorControl/spreaker.js:220
 #: src/Blocks/google-reviews/src/edit.js:1294
 msgid "Right"
@@ -316,13 +321,13 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:366
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:612
 #: src/Blocks/embedpress-calendar/src/components/edit.js:141
-#: src/Blocks/embedpress-pdf/src/inspector.js:512
-#: src/Blocks/google-docs/src/components/inspector.js:92
-#: src/Blocks/google-drawings/src/components/inspector.js:79
-#: src/Blocks/google-forms/src/components/inspector.js:90
-#: src/Blocks/google-maps/src/components/inspector.js:92
-#: src/Blocks/google-sheets/src/components/inspector.js:88
-#: src/Blocks/google-slides/src/components/inspector.js:91
+#: src/Blocks/embedpress-pdf/src/inspector.js:513
+#: src/Blocks/google-docs/src/components/inspector.js:93
+#: src/Blocks/google-drawings/src/components/inspector.js:80
+#: src/Blocks/google-forms/src/components/inspector.js:91
+#: src/Blocks/google-maps/src/components/inspector.js:93
+#: src/Blocks/google-sheets/src/components/inspector.js:89
+#: src/Blocks/google-slides/src/components/inspector.js:92
 msgid "Powered By"
 msgstr ""
 
@@ -600,26 +605,26 @@ msgstr ""
 msgid "Load iframe only when it enters the viewport for better performance"
 msgstr ""
 
-#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:288
+#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:292
 msgid "Please paste your public google calendar link."
 msgstr ""
 
-#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:301
+#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:305
 msgid "You need EmbedPress Pro to display Private Calendar Data."
 msgstr ""
 
-#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:309
+#: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:313
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:758
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:881
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1517
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1525
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:354
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:353
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:475
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:958
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2034
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2063
-#: EmbedPress/Shortcode.php:1655
-#: EmbedPress/Shortcode.php:1693
+#: EmbedPress/Shortcode.php:1697
+#: EmbedPress/Shortcode.php:1735
 #: src/AdminUI/Onboarding.js:293
 #: src/AdminUI/Onboarding.js:523
 msgid "Powered By EmbedPress"
@@ -637,36 +642,36 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:129
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:129
-#: src/Blocks/document/src/inspector.js:104
-#: src/Blocks/embedpress-pdf/src/inspector.js:626
+#: src/Blocks/document/src/inspector.js:105
+#: src/Blocks/embedpress-pdf/src/inspector.js:627
 msgid "Engagement Stats"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:136
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:136
-#: src/Blocks/document/src/inspector.js:107
-#: src/Blocks/embedpress-pdf/src/inspector.js:629
+#: src/Blocks/document/src/inspector.js:108
+#: src/Blocks/embedpress-pdf/src/inspector.js:630
 msgid "Show View Count"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:142
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:142
-#: src/Blocks/document/src/inspector.js:108
-#: src/Blocks/embedpress-pdf/src/inspector.js:630
+#: src/Blocks/document/src/inspector.js:109
+#: src/Blocks/embedpress-pdf/src/inspector.js:631
 msgid "Display the visitor view counter on this embed."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:149
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:149
-#: src/Blocks/document/src/inspector.js:113
-#: src/Blocks/embedpress-pdf/src/inspector.js:635
+#: src/Blocks/document/src/inspector.js:114
+#: src/Blocks/embedpress-pdf/src/inspector.js:636
 msgid "Show Download Count"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:155
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:155
-#: src/Blocks/document/src/inspector.js:114
-#: src/Blocks/embedpress-pdf/src/inspector.js:636
+#: src/Blocks/document/src/inspector.js:115
+#: src/Blocks/embedpress-pdf/src/inspector.js:637
 msgid "Display the download counter on this embed."
 msgstr ""
 
@@ -678,50 +683,50 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:168
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:170
-#: src/Blocks/document/src/inspector.js:128
-#: src/Blocks/embedpress-pdf/src/inspector.js:651
+#: src/Blocks/document/src/inspector.js:129
+#: src/Blocks/embedpress-pdf/src/inspector.js:652
 msgid "Below — Left (default)"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:169
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:171
-#: src/Blocks/document/src/inspector.js:129
-#: src/Blocks/embedpress-pdf/src/inspector.js:652
+#: src/Blocks/document/src/inspector.js:130
+#: src/Blocks/embedpress-pdf/src/inspector.js:653
 msgid "Below — Center"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:170
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:172
-#: src/Blocks/document/src/inspector.js:130
-#: src/Blocks/embedpress-pdf/src/inspector.js:653
+#: src/Blocks/document/src/inspector.js:131
+#: src/Blocks/embedpress-pdf/src/inspector.js:654
 msgid "Below — Right"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:171
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:173
-#: src/Blocks/document/src/inspector.js:131
-#: src/Blocks/embedpress-pdf/src/inspector.js:654
+#: src/Blocks/document/src/inspector.js:132
+#: src/Blocks/embedpress-pdf/src/inspector.js:655
 msgid "Above — Left"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:172
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:174
-#: src/Blocks/document/src/inspector.js:132
-#: src/Blocks/embedpress-pdf/src/inspector.js:655
+#: src/Blocks/document/src/inspector.js:133
+#: src/Blocks/embedpress-pdf/src/inspector.js:656
 msgid "Above — Center"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:173
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:175
-#: src/Blocks/document/src/inspector.js:133
-#: src/Blocks/embedpress-pdf/src/inspector.js:656
+#: src/Blocks/document/src/inspector.js:134
+#: src/Blocks/embedpress-pdf/src/inspector.js:657
 msgid "Above — Right"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:175
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:177
-#: src/Blocks/document/src/inspector.js:125
-#: src/Blocks/embedpress-pdf/src/inspector.js:648
+#: src/Blocks/document/src/inspector.js:126
+#: src/Blocks/embedpress-pdf/src/inspector.js:649
 msgid "Where the count badge sits relative to the embed."
 msgstr ""
 
@@ -729,12 +734,12 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:153
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4829
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:223
-#: src/Blocks/EmbedPress/src/components/inspector.js:121
-#: src/Blocks/google-docs/src/components/inspector.js:90
-#: src/Blocks/google-drawings/src/components/inspector.js:77
-#: src/Blocks/google-forms/src/components/inspector.js:88
-#: src/Blocks/google-maps/src/components/inspector.js:90
-#: src/Blocks/google-slides/src/components/inspector.js:89
+#: src/Blocks/EmbedPress/src/components/inspector.js:122
+#: src/Blocks/google-docs/src/components/inspector.js:91
+#: src/Blocks/google-drawings/src/components/inspector.js:78
+#: src/Blocks/google-forms/src/components/inspector.js:89
+#: src/Blocks/google-maps/src/components/inspector.js:91
+#: src/Blocks/google-slides/src/components/inspector.js:90
 msgid "General"
 msgstr ""
 
@@ -871,8 +876,8 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:753
 #: EmbedPress/Ends/Back/Settings/templates/vimeo.php:102
 #: EmbedPress/Ends/Back/Settings/templates/wistia.php:152
-#: src/Blocks/embedpress-pdf/src/inspector.js:558
-#: src/Blocks/embedpress-pdf/src/inspector.js:602
+#: src/Blocks/embedpress-pdf/src/inspector.js:559
+#: src/Blocks/embedpress-pdf/src/inspector.js:603
 #: src/Blocks/pdf-gallery/src/inspector.js:499
 #: src/Blocks/pdf-gallery/src/inspector.js:543
 msgid "Color"
@@ -899,7 +904,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:517
 #: src/Blocks/document/src/components/doc-controls.js:119
-#: src/Blocks/embedpress-pdf/src/inspector.js:97
+#: src/Blocks/embedpress-pdf/src/inspector.js:98
 #: src/Blocks/pdf-gallery/src/inspector.js:96
 msgid "Draw"
 msgstr ""
@@ -921,6 +926,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1067
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1640
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1658
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:137
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:244
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:260
 msgid "Default"
@@ -983,14 +989,14 @@ msgid "Self-hosted Audio"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:209
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:193
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:181
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:217
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:219
 msgid "Feed Type"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:211
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:195
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:183
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:222
 msgid "User Account"
 msgstr ""
@@ -1016,20 +1022,20 @@ msgid "Account Type"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:245
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:55
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:64
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:243
 msgid "Personal"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:246
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:56
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:65
 #: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1175
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:244
 msgid "Business"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:271
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:83
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:91
 #: src/Analytics/components/BrokenEmbedsTable.js:183
 msgid "Type"
 msgstr ""
@@ -1113,9 +1119,9 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:496
 #: EmbedPress/Ends/Back/Settings/templates/general.php:141
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:33
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:166
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:31
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:22
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:217
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:163
 #: src/AdminUI/Onboarding.js:295
 #: src/AdminUI/Onboarding.js:338
 #: src/AdminUI/Onboarding.js:535
@@ -1221,14 +1227,14 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2803
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3138
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4682
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:457
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:459
 #: src/Blocks/EmbedPress/src/components/InspectorControl/meetup.js:115
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:453
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:454
 msgid "Title"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:700
-#: src/AdminUI/CustomPlayer.js:66
+#: src/AdminUI/CustomPlayer.js:91
 msgid "Chapters"
 msgstr ""
 
@@ -1641,7 +1647,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1482
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:341
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:214
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:219
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:207
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:369
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:430
 #: src/Blocks/google-reviews/src/edit.js:872
@@ -1826,7 +1832,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4532
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:517
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:426
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:247
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:235
 #: src/Blocks/EmbedPress/src/components/InspectorControl/customplayer.js:56
 #: src/Blocks/EmbedPress/src/components/InspectorControl/google-photos.js:150
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:404
@@ -1951,7 +1957,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2569
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:156
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:363
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:364
 msgid "Limit"
 msgstr ""
 
@@ -1959,7 +1965,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4678
 #: EmbedPress/Ends/Back/Settings/templates/opensea.php:41
 #: src/Blocks/EmbedPress/src/components/InspectorControl/meetup.js:111
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:371
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:372
 msgid "Order By"
 msgstr ""
 
@@ -1993,12 +1999,12 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3550
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:308
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:175
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:207
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:210
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:195
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:198
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:239
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:169
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:387
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:390
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:388
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:391
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:363
 #: src/Blocks/google-reviews/src/edit.js:959
 #: src/Blocks/pdf-gallery/src/inspector.js:104
@@ -2010,7 +2016,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4489
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:315
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:186
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:212
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:200
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:172
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:394
 #: src/Blocks/pdf-gallery/src/inspector.js:109
@@ -2018,7 +2024,7 @@ msgid "Grid"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2698
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:401
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:402
 #: src/Blocks/GlobalCoponents/custom-player-controls.js:90
 msgid "Preset"
 msgstr ""
@@ -2039,25 +2045,25 @@ msgid "5"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2752
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:424
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:425
 msgid "Gap Between Item"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2775
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3101
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:441
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:442
 msgid "Collection Name"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2790
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:480
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:448
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:482
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:449
 msgid "Thumbnail"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2817
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3166
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:459
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:460
 msgid "Creator"
 msgstr ""
 
@@ -2083,7 +2089,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2875
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2892
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2893
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:481
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:482
 msgid "Last Sale"
 msgstr ""
 
@@ -2120,7 +2126,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2994
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2995
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3356
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:509
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:510
 msgid "Rank"
 msgstr ""
 
@@ -2133,7 +2139,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3025
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3026
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3436
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:521
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:522
 msgid "Details"
 msgstr ""
 
@@ -2143,7 +2149,7 @@ msgid "Details Label %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3047
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:546
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:547
 msgid "Color and Typography"
 msgstr ""
 
@@ -2159,7 +2165,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4612
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:407
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:349
-#: src/Blocks/embedpress-pdf/src/inspector.js:240
+#: src/Blocks/embedpress-pdf/src/inspector.js:241
 #: src/Blocks/EmbedPress/src/components/InspectorControl/google-photos.js:201
 #: src/Blocks/pdf-gallery/src/inspector.js:237
 msgid "Background Color"
@@ -2185,10 +2191,10 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3302
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3834
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:461
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:278
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:266
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:487
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:352
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:540
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:353
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:541
 #: src/Blocks/google-reviews/src/edit.js:1067
 msgid "Load More"
 msgstr ""
@@ -2197,7 +2203,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4105
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4191
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:393
-#: src/Blocks/embedpress-pdf/src/inspector.js:230
+#: src/Blocks/embedpress-pdf/src/inspector.js:231
 msgid "Text Color"
 msgstr ""
 
@@ -2282,7 +2288,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3684
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:448
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:248
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:236
 #: EmbedPress/Ends/Back/Settings/templates/vimeo.php:51
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:233
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:302
@@ -2554,7 +2560,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:317
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:188
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:407
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:214
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:202
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:173
 #: src/Blocks/EmbedPress/src/components/InspectorControl/google-photos.js:132
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:395
@@ -2571,14 +2577,14 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4490
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:318
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:187
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:213
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:201
 #: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1340
 #: src/Blocks/pdf-gallery/src/inspector.js:110
 msgid "Masonry"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4491
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:215
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:203
 msgid "Justify"
 msgstr ""
 
@@ -2822,7 +2828,7 @@ msgid "You need EmbedPress Pro to Embed Apple Podcast. Note. This message is onl
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:32
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:254
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:56
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:34
 #: src/Blocks/google-reviews/src/edit.js:1397
 msgid "EmbedPress Google Reviews"
@@ -3078,7 +3084,7 @@ msgid "Motion"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:494
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:246
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:234
 #: src/Blocks/google-reviews/src/edit.js:1180
 msgid "Show arrows"
 msgstr ""
@@ -3237,14 +3243,15 @@ msgid "Thumbnail Alignment"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:379
-#: src/Blocks/embedpress-pdf/src/inspector.js:221
+#: src/Blocks/embedpress-pdf/src/inspector.js:222
 msgid "Display Text"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:383
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:58
 #: EmbedPress/Includes/Classes/Helper.php:462
-#: src/Blocks/embedpress-pdf/src/components/edit.js:615
-#: src/Blocks/embedpress-pdf/src/inspector.js:223
+#: src/Blocks/embedpress-pdf/src/components/edit.js:612
+#: src/Blocks/embedpress-pdf/src/inspector.js:224
 msgid "View PDF"
 msgstr ""
 
@@ -3254,7 +3261,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:448
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:267
-#: src/Blocks/embedpress-pdf/src/inspector.js:248
+#: src/Blocks/embedpress-pdf/src/inspector.js:249
 #: src/Blocks/pdf-gallery/src/inspector.js:172
 msgid "Border Radius"
 msgstr ""
@@ -3316,12 +3323,12 @@ msgid "Custom Zoom"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:500
-#: src/Blocks/embedpress-pdf/src/inspector.js:192
+#: src/Blocks/embedpress-pdf/src/inspector.js:193
 msgid "Open at Page"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:501
-#: src/Blocks/embedpress-pdf/src/inspector.js:193
+#: src/Blocks/embedpress-pdf/src/inspector.js:194
 msgid "Set the page number to open the PDF at. Visitors can also use ?eppage=N in the URL."
 msgstr ""
 
@@ -3336,7 +3343,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:699
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:722
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:537
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:444
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:446
 #: src/Blocks/pdf-gallery/src/inspector.js:367
 #: src/Blocks/pdf-gallery/src/inspector.js:379
 msgid "Top"
@@ -3345,7 +3352,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:703
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:726
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:538
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:446
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:448
 #: src/Blocks/pdf-gallery/src/inspector.js:368
 #: src/Blocks/pdf-gallery/src/inspector.js:380
 msgid "Bottom"
@@ -3353,28 +3360,28 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:761
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:628
-#: src/Blocks/embedpress-pdf/src/inspector.js:458
+#: src/Blocks/embedpress-pdf/src/inspector.js:459
 #: src/Blocks/pdf-gallery/src/inspector.js:425
 msgid "Zoom In"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:776
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:638
-#: src/Blocks/embedpress-pdf/src/inspector.js:465
+#: src/Blocks/embedpress-pdf/src/inspector.js:466
 #: src/Blocks/pdf-gallery/src/inspector.js:430
 msgid "Zoom Out"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:791
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:648
-#: src/Blocks/embedpress-pdf/src/inspector.js:472
+#: src/Blocks/embedpress-pdf/src/inspector.js:473
 #: src/Blocks/pdf-gallery/src/inspector.js:435
 msgid "Fit View"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:806
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:658
-#: src/Blocks/embedpress-pdf/src/inspector.js:479
+#: src/Blocks/embedpress-pdf/src/inspector.js:480
 #: src/Blocks/pdf-gallery/src/inspector.js:440
 msgid "Bookmark"
 msgstr ""
@@ -3396,21 +3403,21 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:854
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:680
-#: src/Blocks/embedpress-pdf/src/inspector.js:488
+#: src/Blocks/embedpress-pdf/src/inspector.js:489
 #: src/Blocks/pdf-gallery/src/inspector.js:447
 msgid "Highlight Links"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:855
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:681
-#: src/Blocks/embedpress-pdf/src/inspector.js:489
+#: src/Blocks/embedpress-pdf/src/inspector.js:490
 #: src/Blocks/pdf-gallery/src/inspector.js:448
 msgid "Show a colored background behind hyperlinks in the flipbook."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:870
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:691
-#: src/Blocks/embedpress-pdf/src/inspector.js:497
+#: src/Blocks/embedpress-pdf/src/inspector.js:498
 #: src/Blocks/pdf-gallery/src/inspector.js:454
 msgid "Highlight Color"
 msgstr ""
@@ -3421,10 +3428,10 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:898
 #: EmbedPress/Ends/Back/Settings/templates/general.php:55
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:57
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:73
 #: src/AdminUI/Onboarding.js:296
 #: src/AdminUI/Onboarding.js:541
-#: src/Blocks/embedpress-pdf/src/inspector.js:384
+#: src/Blocks/embedpress-pdf/src/inspector.js:385
 msgid "Lazy Load"
 msgstr ""
 
@@ -3436,7 +3443,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:930
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:588
-#: src/Blocks/embedpress-pdf/src/inspector.js:398
+#: src/Blocks/embedpress-pdf/src/inspector.js:399
 #: src/Blocks/pdf-gallery/src/inspector.js:400
 msgid "Add Text"
 msgstr ""
@@ -3449,21 +3456,21 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:962
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:598
-#: src/Blocks/embedpress-pdf/src/inspector.js:410
+#: src/Blocks/embedpress-pdf/src/inspector.js:411
 #: src/Blocks/pdf-gallery/src/inspector.js:405
 msgid "Add Image"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:977
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:608
-#: src/Blocks/embedpress-pdf/src/inspector.js:417
+#: src/Blocks/embedpress-pdf/src/inspector.js:418
 #: src/Blocks/pdf-gallery/src/inspector.js:410
 msgid "Rotation"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:993
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:618
-#: src/Blocks/embedpress-pdf/src/inspector.js:425
+#: src/Blocks/embedpress-pdf/src/inspector.js:426
 #: src/Blocks/pdf-gallery/src/inspector.js:415
 msgid "Properties"
 msgstr ""
@@ -3520,7 +3527,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1060
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:707
-#: src/Blocks/embedpress-pdf/src/inspector.js:526
+#: src/Blocks/embedpress-pdf/src/inspector.js:527
 #: src/Blocks/pdf-gallery/src/inspector.js:468
 msgid "Watermark"
 msgstr ""
@@ -3533,8 +3540,8 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1070
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:717
-#: src/Blocks/embedpress-pdf/src/inspector.js:532
-#: src/Blocks/embedpress-pdf/src/inspector.js:580
+#: src/Blocks/embedpress-pdf/src/inspector.js:533
+#: src/Blocks/embedpress-pdf/src/inspector.js:581
 #: src/Blocks/pdf-gallery/src/inspector.js:474
 #: src/Blocks/pdf-gallery/src/inspector.js:521
 msgid "e.g. CONFIDENTIAL"
@@ -3542,8 +3549,8 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1078
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:725
-#: src/Blocks/embedpress-pdf/src/inspector.js:539
-#: src/Blocks/embedpress-pdf/src/inspector.js:585
+#: src/Blocks/embedpress-pdf/src/inspector.js:540
+#: src/Blocks/embedpress-pdf/src/inspector.js:586
 #: src/Blocks/pdf-gallery/src/inspector.js:481
 #: src/Blocks/pdf-gallery/src/inspector.js:526
 msgid "Watermark Style"
@@ -3551,8 +3558,8 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1081
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:728
-#: src/Blocks/embedpress-pdf/src/inspector.js:542
-#: src/Blocks/embedpress-pdf/src/inspector.js:587
+#: src/Blocks/embedpress-pdf/src/inspector.js:543
+#: src/Blocks/embedpress-pdf/src/inspector.js:588
 #: src/Blocks/pdf-gallery/src/inspector.js:484
 #: src/Blocks/pdf-gallery/src/inspector.js:528
 msgid "Center Diagonal"
@@ -3560,8 +3567,8 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1082
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:729
-#: src/Blocks/embedpress-pdf/src/inspector.js:543
-#: src/Blocks/embedpress-pdf/src/inspector.js:588
+#: src/Blocks/embedpress-pdf/src/inspector.js:544
+#: src/Blocks/embedpress-pdf/src/inspector.js:589
 #: src/Blocks/pdf-gallery/src/inspector.js:485
 #: src/Blocks/pdf-gallery/src/inspector.js:529
 msgid "Tiled / Repeated"
@@ -3569,15 +3576,15 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1093
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:740
-#: src/Blocks/embedpress-pdf/src/inspector.js:550
-#: src/Blocks/embedpress-pdf/src/inspector.js:594
+#: src/Blocks/embedpress-pdf/src/inspector.js:551
+#: src/Blocks/embedpress-pdf/src/inspector.js:595
 msgid "Font Size (px)"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1120
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:767
-#: src/Blocks/embedpress-pdf/src/inspector.js:567
-#: src/Blocks/embedpress-pdf/src/inspector.js:612
+#: src/Blocks/embedpress-pdf/src/inspector.js:568
+#: src/Blocks/embedpress-pdf/src/inspector.js:613
 #: src/Blocks/pdf-gallery/src/inspector.js:508
 #: src/Blocks/pdf-gallery/src/inspector.js:553
 msgid "Opacity (%)"
@@ -3662,6 +3669,7 @@ msgid "View / Eye"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:304
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:31
 #: src/Blocks/document/src/components/DocumentPlaceholder.js:32
 msgid "Document"
 msgstr ""
@@ -3741,7 +3749,7 @@ msgid "Custom Color"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:547
-#: src/Blocks/embedpress-pdf/src/inspector.js:376
+#: src/Blocks/embedpress-pdf/src/inspector.js:377
 #: src/Blocks/pdf-gallery/src/inspector.js:387
 msgid "Presentation Mode"
 msgstr ""
@@ -3760,7 +3768,7 @@ msgid "EmbedPress Dashboard"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:232
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:945
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:156
 msgid "Dashboard"
 msgstr ""
 
@@ -3769,7 +3777,6 @@ msgid "EmbedPress Branding"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:236
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:952
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:95
 msgid "Branding"
 msgstr ""
@@ -3779,7 +3786,7 @@ msgid "EmbedPress Custom Ads"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:240
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:953
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:27
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:107
 #: src/AdminUI/Onboarding.js:298
 #: src/AdminUI/Onboarding.js:338
@@ -3792,10 +3799,9 @@ msgid "EmbedPress Shortcode"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:245
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:956
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:67
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:33
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:47
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:8
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:9
 #: src/Analytics/components/EmbedDetailsModal.js:367
 #: src/Analytics/components/EmbedDetailsModal.js:404
 msgid "Shortcode"
@@ -3806,8 +3812,7 @@ msgid "EmbedPress License"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:255
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:959
-#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:119
+#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:131
 msgid "License"
 msgstr ""
 
@@ -3816,7 +3821,6 @@ msgid "EmbedPress Player & Engagement"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:267
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:951
 #: src/AdminUI/CustomPlayer.js:22
 msgid "Player & Engagement"
 msgstr ""
@@ -3826,7 +3830,6 @@ msgid "EmbedPress Setup Wizard"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:275
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:958
 msgid "Setup Wizard"
 msgstr ""
 
@@ -3844,115 +3847,124 @@ msgstr ""
 msgid "Ops! Something went wrong."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:802
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:814
 msgid "Insufficient permissions."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:806
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:818
 msgid "Security check failed."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:954
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:184
-#: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:35
-msgid "Google Reviews"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:31
+#. translators: %s: link to the list of supported sources
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:33
 #, php-format
-msgid "Advertise Across %s with EmbedPress – Your Gateway to Unlimited Exposure!"
+msgid "Play your own video or image ad on embeds from %s, link it to your page and let viewers skip it. Try it on the demo below, then turn it on in an embed's Ads Settings in the block or widget."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:35
-msgid "250+ Platforms"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:34
+msgid "250+ sources"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:45
-#, php-format
-msgid "Now, you can showcase your ads across %s, guaranteeing unlimited exposure for your business through your embedded contents.%s can check the settings below for a demo example. | %s"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:41
+msgid "Pro feature. You can still try the demo."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:49
-msgid "250+ diverse platforms"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:43
+msgid "Read the docs"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:51
-msgid "Docs"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:62
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:53
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:50
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:48
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:84
-#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:64
-msgid "Video"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:72
+msgid "Video ad"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:102
-msgid "Images"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:90
+msgid "Image ad"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:117
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:269
-msgid "Upload Ad"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:104
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:261
+msgid "Ad settings"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:121
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:272
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:221
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:105
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:262
+msgid "Demo only. Nothing on this page is saved."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:109
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:267
+msgid "Ad file"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:113
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:270
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:224
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:299
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:375
-msgid "Upload"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:372
+msgid "Replace"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:132
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:282
-msgid "Ad Redirection URL"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:118
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:274
+msgid "Current ad file"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:139
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:289
-msgid "Ad Start After (Sec)"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:124
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:280
+msgid "Ad link"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:160
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:313
-msgid "Skip Button"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:131
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:287
+msgid "Start the ad after"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:176
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:324
-msgid "Skip Button After (Sec)"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:140
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:177
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:297
+msgid "sec"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:203
-msgid "Live Preview for Video"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:153
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:312
+msgid "Skip button"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:204
-msgid "Experience EmbedPress Ad feature with YouTube video, but it will work with all embedded contents such as videos, audios, documents, etc.."
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:169
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:323
+msgid "Show the skip button after"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:233
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:242
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:378
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:387
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:197
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:338
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:268
+#: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:193
+msgid "Live preview"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:198
+msgid "Press Start preview to play your ad on this YouTube video. Ads work the same on audio, documents and other embeds."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:227
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:236
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:377
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:386
 msgid "Skip Ad"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:250
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:396
-msgid "Start Preview"
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:244
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:395
+msgid "Start preview"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:339
-msgid "Live Preview for Documents"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/ads.php:341
-msgid "Experience EmbedPress Ad feature with with a PDF, but it will work with all embedded contents such as videos, audios, documents, etc.."
+#: EmbedPress/Ends/Back/Settings/templates/ads.php:340
+msgid "Press Start preview to show your image ad on this PDF. Ads work the same on video, audio and other embeds."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/calendly.php:149
@@ -4013,23 +4025,40 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:38
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:39
 msgid "Global Branding Settings"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:45
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:40
+msgid "Put your own logo on embedded videos and documents, and choose whether embeds show the EmbedPress credit."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:49
 msgid "Powered by EmbedPress"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:53
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:50
+msgid "Show a \"Powered by EmbedPress\" credit under PDF, document and calendar embeds by default."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:60
 msgid "Custom Logo"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:63
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:61
+msgid "Turn on a source, then open Settings to upload a logo, place it on the player and add a link."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:73
+msgid "Changes apply to every embed of each source."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:74
 #: EmbedPress/Ends/Back/Settings/templates/dailymotion.php:158
 #: EmbedPress/Ends/Back/Settings/templates/general.php:130
 #: EmbedPress/Ends/Back/Settings/templates/opensea.php:55
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:151
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:201
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:36
 #: EmbedPress/Ends/Back/Settings/templates/soundcloud.php:188
 #: EmbedPress/Ends/Back/Settings/templates/spotify.php:34
 #: EmbedPress/Ends/Back/Settings/templates/twitch.php:112
@@ -4039,37 +4068,66 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:157
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:184
 #, php-format
 msgid "%s Custom Branding"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:177
-msgid "Click To Upload"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:191
+msgid "Logo added"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:189
-msgid "Logo Opacity (%)"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:194
+msgid "On, no logo yet"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:196
-msgid "Logo X Position (%)"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:212
+msgid "Upgrade to Pro to turn on custom branding"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:203
-msgid "Logo Y Position (%)"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:213
+#, php-format
+msgid "Turn on %s custom branding"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:210
-msgid "Call to Action Link"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:217
+msgid "Logo"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:214
-msgid "You may link the logo to any CTA link."
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:222
+msgid "Upload logo"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:219
-msgid "Live Preview"
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:223
+msgid "PNG or SVG with a transparent background works best."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:227
+msgid "Remove logo"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:235
+msgid "Opacity"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:243
+msgid "Distance from right"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:251
+msgid "Distance from bottom"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:259
+msgid "Logo link"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:263
+msgid "Optional. Viewers who click the logo go to this page."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:269
+msgid "Updates as you change the settings."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/dailymotion.php:24
@@ -4142,63 +4200,80 @@ msgstr ""
 msgid "Specify the color of the video controls."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:22
-msgid "It supports 250+ providers. Click to read the docs"
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:27
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:15
+#: src/Analytics/components/EmbedDetailsModal.js:361
+#: src/Analytics/components/EmbedDetailsModal.js:402
+msgid "Gutenberg"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:33
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:28
+msgid "Blocks in the block editor."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:30
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:52
+msgid "Embed from 250+ sources"
+msgstr ""
+
 #: EmbedPress/Ends/Back/Settings/templates/elements.php:44
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:55
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:66
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:77
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:88
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:99
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:110
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:121
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:132
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:143
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:154
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:165
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:176
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:187
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:206
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:218
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:231
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:244
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:257
-#: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:30
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:540
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:151
-#: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:44
-#: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:47
-msgid "Documentation"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:173
-#: src/Blocks/pdf-gallery/src/components/edit.js:372
+#: src/Blocks/pdf-gallery/src/components/edit.js:369
 msgid "PDF Gallery"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:274
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:45
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:94
+#: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:35
+msgid "Google Reviews"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:49
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:24
+#: src/Analytics/components/EmbedDetailsModal.js:355
+#: src/Analytics/components/EmbedDetailsModal.js:403
+msgid "Elementor"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:50
+msgid "Widgets in the Elementor editor."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:60
+msgid "Classic Editor"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:61
+msgid "Show embed previews when you paste a link in the classic editor."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:63
 msgid "Preview In Frontend"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/elements.php:282
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:64
 msgid "Preview In Editor"
 msgstr ""
 
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:79
+msgid "Editor"
+msgstr ""
+
+#. translators: %s: element name
+#: EmbedPress/Ends/Back/Settings/templates/elements.php:122
+#, php-format
+msgid "%s docs"
+msgstr ""
+
 #: EmbedPress/Ends/Back/Settings/templates/general.php:33
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:35
 msgid "Embed iFrame Width"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:44
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:46
 msgid "Embed iFrame Height"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:71
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:73
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:92
 msgid "PDF Custom Color"
 msgstr ""
 
@@ -4208,22 +4283,22 @@ msgstr ""
 
 #. translators: % means coming soon text markup
 #: EmbedPress/Ends/Back/Settings/templates/general.php:114
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:135
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:140
 #, php-format
 msgid "Loading Animation %s"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:142
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:35
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:167
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:32
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:23
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:218
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:164
 #: src/AdminUI/Onboarding.js:340
-#: src/Blocks/EmbedPress/src/components/inspector.js:258
-#: src/Blocks/google-docs/src/components/inspector.js:107
-#: src/Blocks/google-forms/src/components/inspector.js:105
-#: src/Blocks/google-maps/src/components/inspector.js:107
-#: src/Blocks/google-sheets/src/components/inspector.js:106
-#: src/Blocks/google-slides/src/components/inspector.js:106
+#: src/Blocks/EmbedPress/src/components/inspector.js:260
+#: src/Blocks/google-docs/src/components/inspector.js:109
+#: src/Blocks/google-forms/src/components/inspector.js:107
+#: src/Blocks/google-maps/src/components/inspector.js:109
+#: src/Blocks/google-sheets/src/components/inspector.js:108
+#: src/Blocks/google-slides/src/components/inspector.js:108
 #: src/Blocks/twitch/src/components/inspector.js:138
 #: src/Blocks/wistia/src/components/inspector.js:71
 #: src/Blocks/youtube/src/components/inspector.js:58
@@ -4231,16 +4306,16 @@ msgid "Lazy Loading"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:143
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:37
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:168
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:33
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:24
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:219
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:165
 msgid "SEO Optimized"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:144
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:39
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:169
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:34
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:25
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:220
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:166
 #: EmbedPress/Includes/Traits/Branding.php:37
 #: src/AdminUI/Onboarding.js:297
 #: src/AdminUI/Onboarding.js:337
@@ -4251,9 +4326,9 @@ msgid "Custom Branding"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:145
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:42
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:170
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:35
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:26
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:221
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:167
 #: src/AdminUI/Onboarding.js:299
 #: src/AdminUI/Onboarding.js:337
 #: src/AdminUI/Onboarding.js:565
@@ -4262,64 +4337,79 @@ msgid "Content Protection"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:146
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:44
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:171
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:36
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:27
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:222
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:168
 msgid "Custom Audio & Video Player"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:147
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:46
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:172
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:37
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:28
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:223
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:169
 msgid "PDF & Documents Embedding"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:148
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:48
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:173
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:38
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:29
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:224
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:170
 msgid "Embed From 250+ Sources"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:149
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:49
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:174
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:39
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:30
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:225
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:171
 msgid "Wrapper Support"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:150
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:175
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:40
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:226
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:172
 msgid "& Many more..."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/general.php:154
 #: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:81
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:179
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:43
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:135
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:15
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:230
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:175
 #: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1362
 #: src/Blocks/GlobalCoponents/dynamic-source.js:55
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:23
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:41
 #: EmbedPress/Ends/Back/Settings/templates/premium.php:6
 msgid "Why upgrade to Premium Version?"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:27
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:44
 #: EmbedPress/Ends/Back/Settings/templates/premium.php:7
 msgid "The premium version helps us to continue development of the product incorporating even more features and enhancements. You will also get world class support from our dedicated team, 24/7."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:31
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:52
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:111
+msgid "Compare Free vs Premium"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/go-premium.php:58
 msgid "Exclusive PRO Features"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:28
 msgid "Google Calendar Settings"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:30
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:543
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:43
+#: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:44
+#: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:47
+msgid "Documentation"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:34
@@ -4366,233 +4456,254 @@ msgstr ""
 msgid "No calendar was found"
 msgstr ""
 
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:107
+msgid "Geo & device analytics"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:108
+msgid "Drop-off heatmaps"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:109
+msgid "Video tracking"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:110
+msgid "Email & PDF reports"
+msgstr ""
+
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:111
-msgid "Lock Icon"
+msgid "Content protection"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:114
-msgid "Free Plan"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:112
+msgid "Priority support"
 msgstr ""
 
-#. translators: %s: "View upgrades" link
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:120
-#, php-format
-msgid "You’re using the free version with access to 250+ sources, basic updates, and forum support. %s."
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:122
+msgid "Get more from every embed"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:121
-msgid "View upgrades"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:123
+msgid "EmbedPress Pro adds insights, protection and support."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:128
-msgid "All Products Image"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:136
+msgid "Compare plans"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:138
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:198
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:278
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:355
-msgid "Brand Icon"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:141
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:202
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:146
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:205
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:281
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:358
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:355
 msgid "Brand Your Work"
 msgstr ""
 
-#. translators: %s: link to upgrade page
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:147
-#, php-format
-msgid "Stand out with every embed. Add your logo and drive traffic back to your site. %s"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:148
+msgid "Stand out with every embed and bring visitors back."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:148
-msgid "Upgrade now to unlock branding!"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:150
+msgid "Your logo on videos and documents"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:151
+msgid "Logo links to your website"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:152
+msgid "Set position and opacity"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:155
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:394
-#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:110
-msgid "Premium"
+msgid "Upgrade now to unlock branding!"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:156
-msgid "Premium Feature Preview"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:173
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:242
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:176
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:245
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:319
 msgid "License Inactive Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:176
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:179
 msgid "License Expired"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:176
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:179
 msgid "License Required"
 msgstr ""
 
 #. translators: %s: WordPress username
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:181
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:184
 #, php-format
 msgid "%s, you’ve installed EmbedPress Pro!"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:184
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:187
 msgid "Activate your license key to enable EmbedPress Pro’s features and to start receiving automatic updates and premium support."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:187
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:267
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:344
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:190
 msgid "License Key Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:189
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:192
 #: EmbedPress/Includes/Classes/Helper.php:1519
 #: EmbedPress/Includes/Classes/Helper.php:1522
 #: EmbedPress/Includes/Classes/Helper.php:1566
+#: assets/js/license.js:43
+#: static/js/license.js:43
 msgid "Activate License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:204
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:201
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:278
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:352
+msgid "Brand Icon"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:207
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:283
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:360
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:357
 msgid "Upload your custom logo to apply branding to your embeds. You can override the logo per content type from the individual source settings."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:206
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:209
 msgid "Branding Options (Disabled)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:206
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:209
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:284
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:361
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:358
 msgid "Branding Options"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:221
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:224
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:299
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:375
-msgid "Replace"
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:372
+msgid "Upload"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:224
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:227
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:302
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:378
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:375
 #: src/Blocks/google-reviews/src/edit.js:1377
-#: src/Blocks/pdf-gallery/src/components/edit.js:504
+#: src/Blocks/pdf-gallery/src/components/edit.js:501
 msgid "Remove"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:244
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:247
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:321
 msgid "License Key"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:256
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:259
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:333
 msgid "Active"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:269
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:346
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:343
 msgid "Manage License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:395
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:391
+#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:110
+#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:121
+msgid "Premium"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:392
 msgid "Unlock More Power in Every Embed"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:397
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:394
 msgid "Take full control of your embeds, Customize every detail, protect your<br> content, and unlock monetization features to grow your business."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:400
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:113
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:397
 msgid "Add your own logo"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:401
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:114
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:398
 msgid "Lock content for members"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:402
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:115
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:399
 msgid "Apply lazy loading"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:403
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:116
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:400
 msgid "Control PDF usage"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:404
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:117
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:401
 msgid "Control video playback"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:405
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:118
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:402
 msgid "Show custom ads in embeds"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:406
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:403
 msgid "Advanced analytics"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:410
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:407
 msgid "Premium Crown Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:412
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:409
+#: EmbedPress/MilestoneNotification.php:213
+#: src/AdminUI/CustomPlayer.js:205
+#: src/AdminUI/MilestoneNotification.js:95
 #: src/AdminUI/Onboarding.js:624
+#: src/Analytics/components/EmbedDetailsModal.js:549
+#: src/Analytics/components/ExportUpsell.js:153
+#: src/Analytics/components/ProOverlay.js:152
+#: src/Analytics/components/ProOverlay.js:294
+#: src/Analytics/components/ProRequiredModal.js:134
 msgid "Unlock Premium Features"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:420
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:417
 msgid "No risk 14-day money-back guarantee included."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:424
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:421
 #: EmbedPress/Includes/Classes/Helper.php:1365
 msgid "Dismiss"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:426
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:423
 msgid "Premium Features Image"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:429
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:426
 msgid "Premium users get full branding, control, and monetization"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:442
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:439
 msgid "Source Control Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:444
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:441
 msgid "Most Popular Content Types"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:446
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:443
 msgid "Discover all sources"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:457
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:454
 msgid "PDFs & Docs"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:468
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:467
 msgid "Audio & Video"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:480
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:479
 msgid "Social Media"
 msgstr ""
 
@@ -4600,297 +4711,291 @@ msgstr ""
 msgid "Others"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:31
+#. translators: %s: source name
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:527
+#, php-format
+msgid "%s settings"
+msgstr ""
+
+#. translators: %s: source name
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:543
+#, php-format
+msgid "%s documentation"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:40
 msgid "Instagram Settings"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:43
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:156
-msgid "Connect with Instagram"
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:41
+msgid "Connect your Instagram accounts to embed their feeds anywhere on your site."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:44
+msgid "How to get a token"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:46
+msgid "Add Instagram account"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:47
+msgid "Add account"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:58
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:3
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:3
+#: EmbedPress/Includes/Classes/FeaturePreviewModal.php:521
+msgid "Close"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:59
+msgid "Connect an Instagram account"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:60
+msgid "Choose the account type and paste its access token."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/instagram.php:61
+msgid "Account type"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:69
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:118
+msgid "Access token"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:70
 msgid "Enter valid access token."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:64
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:73
 msgid "Connect"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:67
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:68
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:76
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:77
 msgid "Get access token"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:79
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:183
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:89
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:171
 msgid "Account"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:80
-#: EmbedPress/Ends/Back/Settings/templates/soundcloud.php:172
-msgid "Username"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:81
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:90
 msgid "Access Token"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:82
-msgid "Expire Date"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:84
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:92
 msgid "Profile Link"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:85
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:93
 msgid "Sync"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:86
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:94
 #: src/Analytics/components/BrokenEmbedsTable.js:186
 msgid "Action"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:131
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:121
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:189
 msgid "Copy"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:137
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:122
+msgid "Sync feed"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:126
 msgid "Generate Shortcode"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:170
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:127
+msgid "Remove account"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:137
+msgid "No Instagram account connected yet"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:138
+msgid "Connect a personal or business account with its access token. EmbedPress uses it to load your posts into feeds."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:139
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:141
+msgid "Connect with Instagram"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:144
+msgid "Get an access token"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:145
+msgid "Paste it and connect"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:146
+msgid "Add the feed with a block or shortcode"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:158
 msgid "Instagram Shortcode Generator"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:172
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:160
 msgid "Configure your Instagram feed and copy the shortcode into any post, page, or widget."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:180
-#: src/Analytics/components/AnalyticsDashboard.js:461
-#: src/Analytics/components/AnalyticsDashboard.js:497
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:168
+#: src/Analytics/components/AnalyticsDashboard.js:500
+#: src/Analytics/components/AnalyticsDashboard.js:536
 #: src/Analytics/components/EmbedDetailsModal.js:435
 #: src/Analytics/components/EmbedDetailsModal.js:489
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:337
 msgid "Source"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:196
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:184
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:223
 msgid "Hashtag"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:200
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:188
 msgid "Hashtag (no #)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:223
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:211
 msgid "Column Gap (px)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:227
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:215
 msgid "Posts per page"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:231
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:219
 msgid "Width (px, optional)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:237
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:225
 msgid "Slides to show"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:241
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:229
 msgid "Slide spacing (px)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:253
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:241
 msgid "Profile Header"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:255
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:243
 msgid "Profile image"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:256
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:244
 msgid "Account name"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:257
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:245
 msgid "Follow button"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:258
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:246
 msgid "Followers count"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:259
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:247
 msgid "Posts count"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:263
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:251
 msgid "Follow button label"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:267
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:255
 msgid "Followers text (use {count})"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:271
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:259
 msgid "Posts text (use {count})"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:280
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:268
 msgid "Show load-more button"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:284
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:272
 msgid "Load-more label"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:291
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:279
 msgid "Engagement"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:293
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:281
 msgid "Likes count"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:294
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:282
 msgid "Comments count"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:295
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:283
 msgid "Open in popup"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:296
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:284
 msgid "Follow btn in popup"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:300
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:288
 msgid "Popup follow-btn label"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:309
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:297
 msgid "Generated Shortcode"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:312
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:300
 msgid "Copy Shortcode"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/instagram.php:313
+#: EmbedPress/Ends/Back/Settings/templates/instagram.php:301
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:360
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:363
 msgid "Copied!"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:25
-msgid "Banner Image 1"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:55
-msgid "Ready to publish your first embed?"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:65
-#: src/Analytics/components/EmbedDetailsModal.js:361
-#: src/Analytics/components/EmbedDetailsModal.js:402
-msgid "Gutenberg"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:66
-#: src/Analytics/components/EmbedDetailsModal.js:355
-#: src/Analytics/components/EmbedDetailsModal.js:403
-msgid "Elementor"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:74
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:84
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:94
-msgid "Follow these 3 steps to get started:"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:76
-msgid "Type \"/\" in the Gutenberg editor to find the respective EmbedPress block."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:77
-msgid "Paste your link or upload your file in the block."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:78
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:88
-msgid "Hit publish on the page - that's it! "
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:78
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:88
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:98
-msgid "See Documentation"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:86
-msgid "Search and drag-n-drop EmbedPress widget into the page/post."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:87
-msgid "Paste your link or upload your file in the left bar field."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:96
-msgid "Go to \"Shortcode\" tab from the EmbedPress dashboard."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:97
-msgid "Paste your link and generate the shortcode."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:98
-msgid "Use the shortcode on Classic Editor, Divi, Beaver Builder, etc. page builders to display content - that's it! "
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:107
-msgid "Unlock ads, branding, and control!"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:120
-msgid "Compare Free vs Premium"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:124
-msgid "Right Content Image"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:148
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:40
 msgid "Get Started with EmbedPress"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:149
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:41
 msgid ""
 "All-in-one WordPress embedding solution that makes storytelling easy with one-click embeds from videos, social feeds, maps, PDFs, 3D flipbooks, and more from any sources. It also offers a custom player, options to display custom ads, content protection, and much more.\n"
 ""
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:183
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:75
 msgid "Unlock pro Features"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:193
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:85
 #: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:72
 msgid "Get Support"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:203
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:95
 msgid "Suggest a Feature"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/main-template.php:224
+#: EmbedPress/Ends/Back/Settings/templates/main-template.php:116
 #: EmbedPress/Ends/Back/Settings/templates/partials/logo.php:13
 msgid "Join Our Community"
 msgstr ""
@@ -4904,6 +5009,7 @@ msgid "OpenSea API Key"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/opensea.php:26
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:22
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:41
 msgid "Enter API key"
 msgstr ""
@@ -4925,25 +5031,41 @@ msgstr ""
 msgid "Note: This option takes effect only when a OpenSea collection is embedded."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:8
-#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:5
-msgid "Opps..."
-msgstr ""
-
 #: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:9
-#, php-format
-msgid "This feature is coming soon to the <a href=\"%s\" target=\"_blank\">Premium</a> Version"
+msgid "Coming soon"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:10
-#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:7
-#: EmbedPress/Includes/Classes/FeaturePreviewModal.php:521
-msgid "Close"
+msgid "Coming soon to EmbedPress Pro"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:6
-#, php-format
-msgid "You need to upgrade to the <a href=\"%s\" target=\"_blank\">Premium</a> Version to use this feature"
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:11
+msgid "This feature is coming soon to the Premium Version. Upgrade now and get it as soon as it ships."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:15
+msgid "See Pro plans"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-coming-soon.php:17
+msgid "Got it"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:9
+#: src/Blocks/GlobalCoponents/dynamic-source.js:36
+msgid "Pro feature"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:10
+msgid "Unlock this with EmbedPress Pro"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:11
+msgid "You need to upgrade to the Premium Version to use this feature. Pro also adds custom branding, content protection, ads and analytics for every embed."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:17
+msgid "Maybe later"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/feature-notice.php:48
@@ -4992,6 +5114,119 @@ msgstr ""
 msgid "WPDeveloper website."
 msgstr ""
 
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:18
+msgid "Add the block"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:18
+msgid "Type \"/\" and pick EmbedPress."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:19
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:28
+msgid "Paste your link"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:19
+msgid "Or upload a file in the block."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:20
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:29
+msgid "Publish"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:20
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:29
+msgid "Your embed is live."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:27
+msgid "Add the widget"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:27
+msgid "Find EmbedPress, drag it in."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:28
+msgid "Or upload a file in the panel."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:36
+msgid "Open Shortcode"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:36
+msgid "Go to the Shortcode page."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:37
+msgid "Generate it"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:37
+msgid "Paste a link, copy the code."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:38
+msgid "Place it"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:38
+msgid "Use it in any page builder."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:44
+msgid "Custom logo"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:45
+msgid "Custom ads"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:46
+msgid "Content lock"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:47
+msgid "Lazy loading"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:48
+msgid "PDF controls"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:49
+msgid "Playback controls"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:60
+msgid "Watch the walkthrough"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:61
+msgid "See all 3 steps in action"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:66
+msgid "Ready to publish your first embed?"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:67
+msgid "Choose your editor"
+msgstr ""
+
+#. translators: %s: editor name, e.g. Gutenberg
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:95
+#, php-format
+msgid "Read the %s guide"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:104
+msgid "Unlock more with Pro"
+msgstr ""
+
 #: EmbedPress/Ends/Back/Settings/templates/partials/logo.php:10
 msgid "Embed content instantly. No code needed. Trusted by 100,000+ sites."
 msgstr ""
@@ -5001,7 +5236,8 @@ msgid "Upgrade Now"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:24
-msgid "Hub"
+#: src/Analytics/components/AnalyticsDashboard.js:316
+msgid "Overview"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:59
@@ -5009,12 +5245,19 @@ msgid "Sources"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:62
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:162
 #: src/Analytics/components/BrokenEmbedsTable.js:154
 msgid "All"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:63
 msgid "Audio"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:64
+#: src/AdminUI/CustomPlayer.js:106
+#: src/AdminUI/CustomPlayer.js:130
+msgid "Video"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:65
@@ -5045,7 +5288,7 @@ msgstr ""
 msgid "Elements"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:147
+#: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:159
 msgid "Go Premium"
 msgstr ""
 
@@ -5057,39 +5300,337 @@ msgstr ""
 msgid "Get Premium Version"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:24
-msgid "Global Embed iFrame"
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:26
+msgid "Defaults for every embed on this site. A block, widget or shortcode can still set its own values."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:101
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:38
+msgid "Embed size"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:43
+msgid "Used when an embed does not set its own width."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:57
+msgid "Used when an embed does not set its own height."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:69
+msgid "Loading and display"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:75
+msgid "Load embeds only when they scroll into view, so pages open faster."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:93
+msgid "Give every PDF viewer the same toolbar color. Turn it on, then open Settings to pick the color."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:111
+msgid "Toolbar color"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:112
+msgid "Used for the toolbar of every PDF viewer."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:143
+msgid "Show an animation while an embed loads."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:160
 msgid "Help"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:119
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:161
+msgid "Show the \"Need help?\" box and upgrade links in the block editor sidebar."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:181
 msgid "Milestone"
 msgstr ""
 
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:182
+msgid "Show a notice in the dashboard when your embeds reach a new view milestone."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:199
+msgid "Changes apply to embeds that use the defaults."
+msgstr ""
+
 #. translators: %s: highlighted "Pro" label
-#: EmbedPress/Ends/Back/Settings/templates/settings.php:162
+#: EmbedPress/Ends/Back/Settings/templates/settings.php:213
 #, php-format
 msgid "Upgrade To %s"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:11
+#. translators: 1: opening docs link tag, 2: closing link tag
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:13
 #, php-format
-msgid "EmbedPress has direct integration with Classic, Gutenberg and Elementor Editor. But for other page editor you can use EmbedPress shortcode feature. To generate shortcode simply insert your link, click %s'Generate'%s button and then copy your shortcode. For details, check out this %sdocumentation%s."
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:14
-msgid "Place your link here to generate shortcode"
-msgstr ""
-
-#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:16
-msgid "Generate"
+msgid "Embed in any page builder or theme that has no EmbedPress block or widget. Paste a link, generate the shortcode and paste it where the embed should show. %1$sRead the docs%2$s"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:22
-msgid "Copy Link"
+msgid "Paste a link and generate the shortcode"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:25
+msgid "https://www.youtube.com/watch?v=…"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:28
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:31
+msgid "Generate"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:29
+msgid "Click to copy"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:30
+msgid "Copied"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:31
+msgid "Shortcode ready. Copy it and paste it where the embed should show."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:42
+msgid "Any link"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:45
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:46
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:55
+msgid "Settings value"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:45
+msgid "Embed width in pixels."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:46
+msgid "Embed height in pixels."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:47
+msgid "Extra CSS classes for the embed wrapper."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:52
+msgid "PDF"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:55
+msgid "Viewer size, e.g. 100% or 600px."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:56
+msgid "modern or flip-book."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:57
+msgid "inline, lightbox, button, link or text."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:58
+msgid "Label of the button or link that opens the PDF."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:59
+msgid "default, dark, light or custom."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:60
+msgid "Toolbar color when theme_mode is custom."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:61
+msgid "Page to open first."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:62
+msgid "Show or hide toolbar buttons."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:63
+msgid "Hide the toolbar or stop downloads and copying."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:64
+msgid "Text shown over every page."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:69
+msgid "Documents"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:72
+msgid "Viewer width."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:73
+msgid "Viewer height."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:74
+msgid "custom or google."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:75
+msgid "yes shows the \"Powered by EmbedPress\" line."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:80
+msgid "PDF gallery"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:83
+msgid "Comma-separated PDF links. Required."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:84
+msgid "grid or masonry. carousel and bookshelf need Pro."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:85
+msgid "Columns on desktop. Also columns_tablet (2) and columns_mobile (1)."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:86
+msgid "Space between items in pixels."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:87
+msgid "Thumbnail shape."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:88
+msgid "modern or flip-book for the opened PDF."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:89
+msgid "Auto-slide the carousel layout."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:97
+msgid "Google Place ID of the business. Required."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:98
+msgid "list, grid, card or carousel. masonry, badge and more need Pro."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:99
+msgid "Number of reviews."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:100
+msgid "Hide reviews below this star rating."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:101
+msgid "Columns for grid and carousel layouts."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:102
+msgid "Show or hide parts of each review."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:103
+msgid "Order of reviews."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:104
+msgid "light or dark."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:110
+msgid "Schedule (works with every shortcode above)"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:113
+msgid "yes shows the embed only between the start and the end."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:114
+msgid "Show the embed from this date and time, e.g. 2026-12-01 10:00, in the site timezone. Leave out to show it right away."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:115
+msgid "Hide the embed from this date and time. Leave out to keep it visible."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:116
+msgid "Available date"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:116
+msgid "Text shown before the start."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:117
+msgid "No longer available"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:117
+msgid "Text shown after the end."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:118
+msgid "yes shows a countdown before the start."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:119
+msgid "Another link to show after the end, e.g. the replay."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:125
+msgid "Attributes"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:126
+msgid "Add attributes inside the opening tag to change one embed without touching the global settings."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:136
+msgid "Attribute"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:138
+msgid "What it does"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/shortcode.php:154
+msgid "See all attributes in the docs"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:13
+msgid "SmugMug Settings"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:20
+msgid "SmugMug API Key"
+msgstr ""
+
+#. translators: %s: SmugMug API key application URL.
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:23
+#, php-format
+msgid "Insert your SmugMug API key to show gallery links as a photo grid. Sign in to SmugMug and apply for a key on the <a class='ep-link' href='%s' target='_blank'>SmugMug API page</a>. Only public galleries can be shown."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:27
+msgid "Photos Per Page"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:30
+msgid "Number of photos shown at first, and added each time a visitor clicks Load more."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/smugmug.php:31
+msgid "Note: Without an API key, SmugMug galleries show as a link card."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/soundcloud.php:21
@@ -5110,6 +5651,45 @@ msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/soundcloud.php:165
 msgid "Play count option works when Visual option is disabled"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/soundcloud.php:172
+msgid "Username"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:163
+#: EmbedPress/Includes/Classes/FeaturePreviewModal.php:176
+msgid "New"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:164
+msgid "Popular"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:165
+msgid "Updated"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:171
+msgid "Filter sources by status"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:180
+msgid "Search sources"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:182
+msgid "Search sources, e.g. YouTube"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:239
+msgid "No sources match your search or filter."
+msgstr ""
+
+#. translators: 1: number of sources shown, 2: total number of sources in the category.
+#: EmbedPress/Ends/Back/Settings/templates/sources.php:251
+#, php-format
+msgid "Showing %1$s of %2$s sources"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/twitch.php:19
@@ -5441,27 +6021,27 @@ msgstr ""
 msgid "Go to Analytics Cleanup"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:362
+#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:366
 #, php-format
 msgid "🎉 Congratulations! Your embedded content has reached %s total views! Consider upgrading to EmbedPress Pro for advanced analytics and features."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:366
+#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:370
 #, php-format
 msgid "🚀 Amazing! You've created %s embedded content pieces! Unlock more embedding options with EmbedPress Pro."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:370
+#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:374
 #, php-format
 msgid "📈 Fantastic! You've reached %s views today! Upgrade to Pro for detailed daily analytics and insights."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:374
+#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:378
 #, php-format
 msgid "🏆 Incredible! %s views this month! Get advanced monthly reports with EmbedPress Pro."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:379
+#: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:383
 msgid "Milestone achieved!"
 msgstr ""
 
@@ -5472,47 +6052,47 @@ msgid "This feature is only available in the Pro version."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Analytics/REST_API.php:1117
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1175
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1183
 msgid "Export feature requires EmbedPress Pro license."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1191
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1199
 msgid "Export HTML prepared successfully."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1199
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1207
 msgid "Export completed successfully."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1205
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1213
 msgid "Export failed."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1211
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1219
 msgid "Export failed: "
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1255
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1263
 msgid "Visitor geolocation enabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1256
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1264
 msgid "Visitor geolocation disabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1266
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1274
 msgid "Missing enabled parameter"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1277
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1285
 msgid "Analytics tracking enabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1278
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1286
 msgid "Analytics tracking disabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1284
+#: EmbedPress/Includes/Classes/Analytics/REST_API.php:1292
 msgid "Method not allowed"
 msgstr ""
 
@@ -5575,6 +6155,21 @@ msgstr ""
 
 #: EmbedPress/Includes/Classes/EmbedPress_Plugin_Usage_Tracker.php:926
 msgid "Just Deactivate"
+msgstr ""
+
+#. translators: %s: date and time the embed becomes available.
+#: EmbedPress/Includes/Classes/Embed_Schedule.php:347
+#, php-format
+msgid "This content will be available on %s."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Embed_Schedule.php:348
+msgid "This content is not available yet."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Embed_Schedule.php:353
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:646
+msgid "This content is no longer available."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_CustomPlayer_Controls.php:26
@@ -5738,7 +6333,7 @@ msgid "Content Locked"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:376
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:468
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:470
 msgid "Description"
 msgstr ""
 
@@ -5758,45 +6353,110 @@ msgstr ""
 msgid "In case you don't have the password, kindly reach out to content owner or administrator to request access."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:423
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:425
 msgid "EP Social Share"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:430
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:432
 msgid "Enable Social Share"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:440
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:442
 msgid "Position"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:459
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:461
 msgid "Enter share title"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:470
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:472
 msgid "Enter share description"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:494
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:496
 #: src/Blocks/GlobalCoponents/social-share-control.js:71
 msgid "Share Platforms"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:506
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:508
 msgid "Facebook"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:520
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:522
 msgid "Twitter"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:534
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:536
 msgid "Pinterest"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:548
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:550
 msgid "LinkedIn"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:582
+msgid "EP Schedule"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:589
+#: src/Blocks/GlobalCoponents/schedule-control.js:90
+msgid "Schedule this embed"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:594
+#: src/Blocks/GlobalCoponents/schedule-control.js:91
+msgid "Show the embed only between the start and the end. The editor always shows it."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:601
+#: src/Blocks/GlobalCoponents/schedule-control.js:99
+msgid "Start"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:604
+#: src/Blocks/GlobalCoponents/schedule-control.js:100
+msgid "Leave empty to show the embed right away."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:614
+#: src/Blocks/GlobalCoponents/schedule-control.js:105
+msgid "End"
+msgstr ""
+
+#. translators: %s: site timezone, for example UTC+6 or Asia/Dhaka.
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:619
+#, php-format
+msgid "Leave empty to keep the embed visible. Times use the site timezone (%s)."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:631
+#: src/Blocks/GlobalCoponents/schedule-control.js:119
+msgid "Message before the start"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:634
+#: src/Blocks/GlobalCoponents/schedule-control.js:120
+msgid "Leave empty to show when the embed will be available."
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:643
+#: src/Blocks/GlobalCoponents/schedule-control.js:127
+msgid "Message after the end"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:657
+#, php-format
+msgid "Show a countdown before the start %s"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:670
+#, php-format
+msgid "Show another embed after the end %s"
+msgstr ""
+
+#: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:675
+#: src/Blocks/GlobalCoponents/schedule-control.js:146
+msgid "Paste a URL, for example the replay video. It shows instead of the ended embed."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/FeatureNotices.php:156
@@ -5882,10 +6542,6 @@ msgstr ""
 msgid "Incredible acoustics and a stunning harbour view — booked tickets for the evening show."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/FeaturePreviewModal.php:176
-msgid "New"
-msgstr ""
-
 #: EmbedPress/Includes/Classes/FeaturePreviewModal.php:522
 msgid "← Back"
 msgstr ""
@@ -5927,7 +6583,8 @@ msgstr ""
 msgid "Missing version."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:226
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:240
+#: EmbedPress/Providers/Smugmug.php:491
 msgid "Invalid request."
 msgstr ""
 
@@ -6004,10 +6661,6 @@ msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:187
 msgid "Generated shortcode"
-msgstr ""
-
-#: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:193
-msgid "Live preview"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:195
@@ -6650,17 +7303,66 @@ msgstr ""
 msgid "Something went wrong."
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:149
+#. translators: %s: settings page URL.
+#: EmbedPress/Providers/Smugmug.php:162
+#, php-format
+msgid "EmbedPress: Add a SmugMug API key at <a class=\"ep-link\" href=\"%s\" target=\"_blank\">EmbedPress &gt; Platforms &gt; SmugMug</a> to show this gallery as a photo grid."
+msgstr ""
+
+#. translators: %s: error message returned by the SmugMug API.
+#: EmbedPress/Providers/Smugmug.php:172
+#, php-format
+msgid "EmbedPress: SmugMug API error: %s"
+msgstr ""
+
+#: EmbedPress/Providers/Smugmug.php:179
+#: EmbedPress/Providers/Smugmug.php:531
 msgid "SmugMug gallery"
 msgstr ""
 
+#. translators: %s: number of photos in the gallery.
+#: EmbedPress/Providers/Smugmug.php:186
+#, php-format
+msgid "%s photo"
+msgid_plural "%s photos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: SmugMug account name, 2: "N photos".
+#: EmbedPress/Providers/Smugmug.php:191
+#, php-format
+msgid "by %1$s · %2$s"
+msgstr ""
+
+#: EmbedPress/Providers/Smugmug.php:201
+msgid "View on SmugMug"
+msgstr ""
+
+#. translators: 1: photos shown so far, 2: photos in the gallery.
+#: EmbedPress/Providers/Smugmug.php:225
+#, php-format
+msgid "Showing %1$s of %2$s photos"
+msgstr ""
+
+#: EmbedPress/Providers/Smugmug.php:279
+msgid "No SmugMug API key is set."
+msgstr ""
+
+#: EmbedPress/Providers/Smugmug.php:433
+msgid "Load more"
+msgstr ""
+
+#: EmbedPress/Providers/Smugmug.php:496
+msgid "Could not load more photos."
+msgstr ""
+
 #. translators: %s: SmugMug account name.
-#: EmbedPress/Providers/Smugmug.php:161
+#: EmbedPress/Providers/Smugmug.php:543
 #, php-format
 msgid "by %s on SmugMug"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:163
+#: EmbedPress/Providers/Smugmug.php:545
 msgid "View gallery"
 msgstr ""
 
@@ -6729,11 +7431,6 @@ msgstr ""
 msgid "Sending Request....."
 msgstr ""
 
-#: assets/js/license.js:43
-#: static/js/license.js:43
-msgid "Active License"
-msgstr ""
-
 #: assets/js/license.js:57
 #: static/js/license.js:57
 msgid "Verification Required"
@@ -6778,95 +7475,156 @@ msgstr ""
 msgid "Marketing & learning data captured from your videos"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:32
+#: src/AdminUI/CustomPlayer.js:52
 msgid "Leads"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:32
+#: src/AdminUI/CustomPlayer.js:52
 msgid "Email captures"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:33
+#: src/AdminUI/CustomPlayer.js:53
 msgid "Drop-off Heatmap"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:33
+#: src/AdminUI/CustomPlayer.js:53
 msgid "Where viewers leave"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:34
+#: src/AdminUI/CustomPlayer.js:54
+#: src/AdminUI/CustomPlayer.js:126
 msgid "Completions"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:34
+#: src/AdminUI/CustomPlayer.js:54
 msgid "Watch-through events"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:62
+#: src/AdminUI/CustomPlayer.js:87
 msgid "Email Capture"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:63
+#: src/AdminUI/CustomPlayer.js:88
 msgid "Drop-Off Heatmap"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:64
+#: src/AdminUI/CustomPlayer.js:89
 msgid "Action Lock"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:65
+#: src/AdminUI/CustomPlayer.js:90
 msgid "Timed CTAs"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:67
+#: src/AdminUI/CustomPlayer.js:92
 msgid "LMS Completion"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:78
-msgid "Engagement data lives in Pro"
+#: src/AdminUI/CustomPlayer.js:100
+msgid "Collect viewer emails right inside your videos"
 msgstr ""
 
-#: src/AdminUI/CustomPlayer.js:81
-msgid "Unlock Pro"
+#: src/AdminUI/CustomPlayer.js:102
+msgid "Total leads"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:691
+#: src/AdminUI/CustomPlayer.js:103
+msgid "Last 7 days"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:104
+msgid "Top video"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:106
+msgid "Email"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:106
+msgid "Name"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:106
+msgid "Captured"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:116
+msgid "See the exact moment viewers stop watching"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:118
+msgid "Videos tracked"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:119
+msgid "Avg. watched"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:120
+msgid "Biggest drop"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:124
+msgid "Know who finished your videos and lessons"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:127
+msgid "Completion rate"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:128
+msgid "Logged-in viewers"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:130
+msgid "User"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:130
+msgid "Watched"
+msgstr ""
+
+#: src/AdminUI/CustomPlayer.js:130
+msgid "Completed"
+msgstr ""
+
+#: src/AdminUI/GoogleReviews.jsx:769
 #: src/Blocks/google-reviews/src/edit.js:143
 msgid "Reviews unavailable"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:709
+#: src/AdminUI/GoogleReviews.jsx:787
 #: src/Blocks/google-reviews/src/edit.js:163
 msgid "No reviews yet"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:723
+#: src/AdminUI/GoogleReviews.jsx:801
 msgid "This is a Pro feature — click to upgrade."
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1509
+#: src/AdminUI/GoogleReviews.jsx:1603
 #, js-format
 msgid "Fetching reviews… %d"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1892
+#: src/AdminUI/GoogleReviews.jsx:2002
 msgid "Adding…"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1897
+#: src/AdminUI/GoogleReviews.jsx:2007
 msgid "Add"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1980
+#: src/AdminUI/GoogleReviews.jsx:2100
 msgid "Place ID copied"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1980
-#: src/AdminUI/GoogleReviews.jsx:1981
+#: src/AdminUI/GoogleReviews.jsx:2100
+#: src/AdminUI/GoogleReviews.jsx:2101
 msgid "Copy Place ID"
 msgstr ""
 
-#: src/AdminUI/GoogleReviews.jsx:1981
+#: src/AdminUI/GoogleReviews.jsx:2101
 msgid "Place ID copied!"
 msgstr ""
 
@@ -7052,160 +7810,179 @@ msgstr ""
 msgid "Unlock premium features, deeper customization, and expert support to elevate your workflows, designed for growing websites."
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:636
+#: src/AdminUI/Onboarding.js:633
 msgid "Read the Docs"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:653
+#: src/AdminUI/Onboarding.js:650
 msgid "EmbedPress Premium Features"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:714
+#: src/AdminUI/Onboarding.js:711
 msgid "Back"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:723
-#: src/AdminUI/Onboarding.js:732
+#: src/AdminUI/Onboarding.js:720
+#: src/AdminUI/Onboarding.js:729
 msgid "Saving…"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:723
+#: src/AdminUI/Onboarding.js:720
 msgid "Finish"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:723
+#: src/AdminUI/Onboarding.js:720
 msgid "Continue with Free Features"
 msgstr ""
 
-#: src/AdminUI/Onboarding.js:732
+#: src/AdminUI/Onboarding.js:729
 msgid "Save & Continue"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:261
+#: src/Analytics/components/AnalyticsDashboard.js:300
 msgid "Viewer Locations"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:268
+#: src/Analytics/components/AnalyticsDashboard.js:307
 msgid "Views Over Time"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:277
-msgid "Overview"
-msgstr ""
-
-#: src/Analytics/components/AnalyticsDashboard.js:278
-#: src/Analytics/components/AnalyticsDashboard.js:401
-#: src/Analytics/components/AnalyticsDashboard.js:462
-#: src/Analytics/components/AnalyticsDashboard.js:498
+#: src/Analytics/components/AnalyticsDashboard.js:317
+#: src/Analytics/components/AnalyticsDashboard.js:440
+#: src/Analytics/components/AnalyticsDashboard.js:501
+#: src/Analytics/components/AnalyticsDashboard.js:537
 msgid "Views"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:279
-#: src/Analytics/components/AnalyticsDashboard.js:402
-#: src/Analytics/components/AnalyticsDashboard.js:463
-#: src/Analytics/components/AnalyticsDashboard.js:499
+#: src/Analytics/components/AnalyticsDashboard.js:318
+#: src/Analytics/components/AnalyticsDashboard.js:441
+#: src/Analytics/components/AnalyticsDashboard.js:502
+#: src/Analytics/components/AnalyticsDashboard.js:538
 msgid "Clicks"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:280
-#: src/Analytics/components/AnalyticsDashboard.js:464
+#: src/Analytics/components/AnalyticsDashboard.js:319
+#: src/Analytics/components/AnalyticsDashboard.js:503
 msgid "Impressions"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:313
-#: src/Analytics/components/ProOverlay.js:148
+#: src/Analytics/components/AnalyticsDashboard.js:323
+msgid "See how views, clicks and impressions change over time"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:323
+msgid "See which countries your viewers come from"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:352
+#: src/Analytics/components/ProOverlay.js:240
 #: src/Analytics/components/ProRequiredModal.js:81
 msgid "Device Analytics"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:319
+#: src/Analytics/components/AnalyticsDashboard.js:358
 msgid "Browser Analytics"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:333
+#: src/Analytics/components/AnalyticsDashboard.js:363
+msgid "See the devices and browsers your viewers use"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:372
 msgid "Device"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:339
+#: src/Analytics/components/AnalyticsDashboard.js:378
 msgid "Resolutions"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:359
+#: src/Analytics/components/AnalyticsDashboard.js:398
 msgid "Browsers"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:365
+#: src/Analytics/components/AnalyticsDashboard.js:404
 msgid "Operating Systems"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:371
+#: src/Analytics/components/AnalyticsDashboard.js:410
 msgid "Devices"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:391
+#: src/Analytics/components/AnalyticsDashboard.js:430
 msgid "UTM Traffic Source"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:400
-msgid "Trafic Source"
+#: src/Analytics/components/AnalyticsDashboard.js:432
+msgid "See which sites and campaigns send you traffic"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:403
-#: src/Analytics/components/AnalyticsDashboard.js:500
-msgid "CTR (%)"
+#: src/Analytics/components/AnalyticsDashboard.js:439
+msgid "Traffic Source"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:418
+#: src/Analytics/components/AnalyticsDashboard.js:442
+msgid "CTR"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:457
 msgid "Loading referrer analytics..."
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:418
+#: src/Analytics/components/AnalyticsDashboard.js:457
 msgid "No referrer analytics data available"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:436
-#: src/Analytics/components/ProOverlay.js:120
+#: src/Analytics/components/AnalyticsDashboard.js:475
+#: src/Analytics/components/ProOverlay.js:212
 #: src/Analytics/components/ProRequiredModal.js:53
 msgid "Per Embed Analytics"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:442
+#: src/Analytics/components/AnalyticsDashboard.js:481
 msgid "Top Performing Content"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:448
+#: src/Analytics/components/AnalyticsDashboard.js:487
 msgid "Broken Embeds"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:460
-#: src/Analytics/components/AnalyticsDashboard.js:496
+#: src/Analytics/components/AnalyticsDashboard.js:492
+msgid "See views, clicks and impressions for every embed"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:499
+#: src/Analytics/components/AnalyticsDashboard.js:535
 #: src/Analytics/components/BrokenEmbedsTable.js:181
 #: src/Analytics/components/EmbedDetailsModal.js:294
 #: src/Analytics/components/EmbedDetailsModal.js:415
 msgid "Page Title"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:482
+#: src/Analytics/components/AnalyticsDashboard.js:521
 msgid "Loading content analytics..."
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:482
+#: src/Analytics/components/AnalyticsDashboard.js:521
 msgid "No content analytics data available"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:520
+#: src/Analytics/components/AnalyticsDashboard.js:539
+msgid "CTR (%)"
+msgstr ""
+
+#: src/Analytics/components/AnalyticsDashboard.js:559
 msgid "Loading top performing data..."
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:520
+#: src/Analytics/components/AnalyticsDashboard.js:559
 msgid "No top performing data available"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:542
+#: src/Analytics/components/AnalyticsDashboard.js:581
 msgid "Error loading analytics:"
 msgstr ""
 
-#: src/Analytics/components/AnalyticsDashboard.js:543
+#: src/Analytics/components/AnalyticsDashboard.js:582
 msgid "Retry"
 msgstr ""
 
@@ -7386,7 +8163,7 @@ msgstr ""
 
 #: src/Analytics/components/EmbedDetailsModal.js:427
 #: src/Analytics/components/EmbedDetailsModal.js:481
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:436
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:437
 msgid "Content"
 msgstr ""
 
@@ -7434,19 +8211,12 @@ msgstr ""
 msgid "Loading more..."
 msgstr ""
 
-#: src/Analytics/components/EmbedDetailsModal.js:549
-#: src/Analytics/components/ExportUpsell.js:153
-#: src/Analytics/components/ProOverlay.js:202
-#: src/Analytics/components/ProRequiredModal.js:134
-msgid "Unlock Pro Features"
-msgstr ""
-
 #: src/Analytics/components/ExportUpsell.js:56
 msgid "Export Analytics"
 msgstr ""
 
 #: src/Analytics/components/ExportUpsell.js:67
-#: src/Analytics/components/ProOverlay.js:75
+#: src/Analytics/components/ProOverlay.js:167
 #: src/Analytics/components/ProRequiredModal.js:10
 msgid "Close modal"
 msgstr ""
@@ -7519,85 +8289,89 @@ msgstr ""
 msgid "This setting covers analytics only. Country restrictions configured on individual embeds always look up the visitor's country: from your CDN header first, otherwise by sending the visitor's IP address over HTTPS to ipapi.co (fallback: ipinfo.io)."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:106
+#: src/Analytics/components/ProOverlay.js:155
+msgid "See what's included"
+msgstr ""
+
+#: src/Analytics/components/ProOverlay.js:198
 #: src/Analytics/components/ProRequiredModal.js:39
 msgid "Access Advanced Analytics"
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:107
+#: src/Analytics/components/ProOverlay.js:199
 #: src/Analytics/components/ProRequiredModal.js:40
 msgid "Want deeper insights? Go Pro with EmbedPress."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:121
+#: src/Analytics/components/ProOverlay.js:213
 #: src/Analytics/components/ProRequiredModal.js:54
 msgid "View analytics for each embedded content, including views and clicks."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:134
+#: src/Analytics/components/ProOverlay.js:226
 #: src/Analytics/components/ProRequiredModal.js:67
 msgid "Geo Tracking"
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:135
+#: src/Analytics/components/ProOverlay.js:227
 #: src/Analytics/components/ProRequiredModal.js:68
 msgid "See where your viewers are located with country and city analytics."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:149
+#: src/Analytics/components/ProOverlay.js:241
 #: src/Analytics/components/ProRequiredModal.js:82
 msgid "Understand what devices your visitors are using - mobile, desktop, or tablet."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:161
+#: src/Analytics/components/ProOverlay.js:253
 #: src/Analytics/components/ProRequiredModal.js:94
 msgid "Referral Tracking"
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:162
+#: src/Analytics/components/ProOverlay.js:254
 #: src/Analytics/components/ProRequiredModal.js:95
 msgid "See which pages or sites are sending traffic to your embedded content."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:174
+#: src/Analytics/components/ProOverlay.js:266
 #: src/Analytics/components/ProRequiredModal.js:107
 msgid "Email Reports"
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:175
+#: src/Analytics/components/ProOverlay.js:267
 #: src/Analytics/components/ProRequiredModal.js:108
 msgid "Automatically receive weekly or monthly analytics reports in your inbox."
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:190
+#: src/Analytics/components/ProOverlay.js:282
 #: src/Analytics/components/ProRequiredModal.js:123
 msgid "Advanced Export"
 msgstr ""
 
-#: src/Analytics/components/ProOverlay.js:191
+#: src/Analytics/components/ProOverlay.js:283
 #: src/Analytics/components/ProRequiredModal.js:124
 msgid "Export your analytics data in PDF, Excel, or CSV format for reports, analysis, and integrations."
 msgstr ""
 
 #: src/Blocks/document/src/components/doc-controls.js:35
-#: src/Blocks/embedpress-pdf/src/inspector.js:95
+#: src/Blocks/embedpress-pdf/src/inspector.js:96
 #: src/Blocks/pdf-gallery/src/inspector.js:94
 msgid "Toolbar"
 msgstr ""
 
 #: src/Blocks/document/src/components/doc-controls.js:36
-#: src/Blocks/embedpress-pdf/src/inspector.js:96
+#: src/Blocks/embedpress-pdf/src/inspector.js:97
 #: src/Blocks/pdf-gallery/src/inspector.js:95
 msgid "Print/Download"
 msgstr ""
 
 #: src/Blocks/document/src/components/doc-controls.js:41
-#: src/Blocks/embedpress-pdf/src/inspector.js:169
+#: src/Blocks/embedpress-pdf/src/inspector.js:170
 msgid "Document Controls"
 msgstr ""
 
 #: src/Blocks/document/src/components/doc-controls.js:44
-#: src/Blocks/embedpress-pdf/src/inspector.js:172
+#: src/Blocks/embedpress-pdf/src/inspector.js:173
 msgid "Document URL"
 msgstr ""
 
@@ -7605,8 +8379,8 @@ msgstr ""
 msgid "Upload a file or pick one from your media library for embed."
 msgstr ""
 
-#: src/Blocks/document/src/components/edit.js:133
-#: src/Blocks/embedpress-pdf/src/components/edit.js:669
+#: src/Blocks/document/src/components/edit.js:137
+#: src/Blocks/embedpress-pdf/src/components/edit.js:666
 msgid "Re Upload"
 msgstr ""
 
@@ -7653,34 +8427,34 @@ msgstr ""
 msgid "xls"
 msgstr ""
 
-#: src/Blocks/document/src/inspector.js:63
-#: src/Blocks/embedpress-pdf/src/inspector.js:109
-#: src/Blocks/google-docs/src/components/inspector.js:33
-#: src/Blocks/google-drawings/src/components/inspector.js:22
-#: src/Blocks/google-forms/src/components/inspector.js:33
-#: src/Blocks/google-maps/src/components/inspector.js:33
-#: src/Blocks/google-sheets/src/components/inspector.js:33
-#: src/Blocks/google-slides/src/components/inspector.js:33
+#: src/Blocks/document/src/inspector.js:64
+#: src/Blocks/embedpress-pdf/src/inspector.js:110
+#: src/Blocks/google-docs/src/components/inspector.js:34
+#: src/Blocks/google-drawings/src/components/inspector.js:23
+#: src/Blocks/google-forms/src/components/inspector.js:34
+#: src/Blocks/google-maps/src/components/inspector.js:34
+#: src/Blocks/google-sheets/src/components/inspector.js:34
+#: src/Blocks/google-slides/src/components/inspector.js:34
 #: src/Blocks/twitch/src/components/inspector.js:55
 #: src/Blocks/wistia/src/components/inspector.js:36
 #: src/Blocks/youtube/src/components/inspector.js:34
 msgid "Embed Size"
 msgstr ""
 
-#: src/Blocks/document/src/inspector.js:80
-#: src/Blocks/embedpress-pdf/src/inspector.js:134
-#: src/Blocks/EmbedPress/src/components/inspector.js:176
-#: src/Blocks/google-docs/src/components/inspector.js:58
-#: src/Blocks/google-drawings/src/components/inspector.js:47
-#: src/Blocks/google-forms/src/components/inspector.js:58
-#: src/Blocks/google-maps/src/components/inspector.js:58
-#: src/Blocks/google-sheets/src/components/inspector.js:58
-#: src/Blocks/google-slides/src/components/inspector.js:58
+#: src/Blocks/document/src/inspector.js:81
+#: src/Blocks/embedpress-pdf/src/inspector.js:135
+#: src/Blocks/EmbedPress/src/components/inspector.js:177
+#: src/Blocks/google-docs/src/components/inspector.js:59
+#: src/Blocks/google-drawings/src/components/inspector.js:48
+#: src/Blocks/google-forms/src/components/inspector.js:59
+#: src/Blocks/google-maps/src/components/inspector.js:59
+#: src/Blocks/google-sheets/src/components/inspector.js:59
+#: src/Blocks/google-slides/src/components/inspector.js:59
 msgid "Works as max container width"
 msgstr ""
 
-#: src/Blocks/document/src/inspector.js:124
-#: src/Blocks/embedpress-pdf/src/inspector.js:647
+#: src/Blocks/document/src/inspector.js:125
+#: src/Blocks/embedpress-pdf/src/inspector.js:648
 msgid "Count Position"
 msgstr ""
 
@@ -7705,122 +8479,122 @@ msgid "Embedding Public Calendar"
 msgstr ""
 
 #: src/Blocks/embedpress-calendar/src/components/edit.js:162
-#: src/Blocks/EmbedPress/src/components/edit.js:624
-#: src/Blocks/google-docs/src/components/edit.js:185
-#: src/Blocks/google-drawings/src/components/edit.js:171
-#: src/Blocks/google-forms/src/components/edit.js:175
-#: src/Blocks/google-maps/src/components/edit.js:178
-#: src/Blocks/google-sheets/src/components/edit.js:199
+#: src/Blocks/EmbedPress/src/components/edit.js:621
+#: src/Blocks/google-docs/src/components/edit.js:182
+#: src/Blocks/google-drawings/src/components/edit.js:168
+#: src/Blocks/google-forms/src/components/edit.js:172
+#: src/Blocks/google-maps/src/components/edit.js:175
+#: src/Blocks/google-sheets/src/components/edit.js:196
 msgid "Edit URL"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/components/edit.js:464
-#: src/Blocks/embedpress-pdf/src/components/edit.js:640
+#: src/Blocks/embedpress-pdf/src/components/edit.js:461
+#: src/Blocks/embedpress-pdf/src/components/edit.js:637
 msgid "Re Upload PDF"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/components/edit.js:480
-#: src/Blocks/embedpress-pdf/src/inspector.js:272
-#: src/Blocks/embedpress-pdf/src/inspector.js:311
-#: src/Blocks/pdf-gallery/src/components/edit.js:482
+#: src/Blocks/embedpress-pdf/src/components/edit.js:477
+#: src/Blocks/embedpress-pdf/src/inspector.js:273
+#: src/Blocks/embedpress-pdf/src/inspector.js:312
+#: src/Blocks/pdf-gallery/src/components/edit.js:479
 msgid "Custom Thumbnail"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/components/edit.js:488
-#: src/Blocks/pdf-gallery/src/components/edit.js:490
+#: src/Blocks/embedpress-pdf/src/components/edit.js:485
+#: src/Blocks/pdf-gallery/src/components/edit.js:487
 msgid "Remove Custom Thumbnail"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/components/edit.js:496
-#: src/Blocks/pdf-gallery/src/components/edit.js:498
+#: src/Blocks/embedpress-pdf/src/components/edit.js:493
+#: src/Blocks/pdf-gallery/src/components/edit.js:495
 msgid "Custom Thumbnail (Pro)"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/components/edit.js:536
+#: src/Blocks/embedpress-pdf/src/components/edit.js:533
 msgid "Loading..."
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:98
+#: src/Blocks/embedpress-pdf/src/inspector.js:99
 #: src/Blocks/pdf-gallery/src/inspector.js:97
 msgid "Copy Text"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:100
+#: src/Blocks/embedpress-pdf/src/inspector.js:101
 msgid "Default Scrolling"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:102
+#: src/Blocks/embedpress-pdf/src/inspector.js:103
 msgid "Default Selection Tool"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:104
+#: src/Blocks/embedpress-pdf/src/inspector.js:105
 #: src/Blocks/pdf-gallery/src/inspector.js:98
 msgid "RTL Page Flip"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:224
+#: src/Blocks/embedpress-pdf/src/inspector.js:225
 msgid "Leave empty to use the default label, translated into the page language."
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:259
+#: src/Blocks/embedpress-pdf/src/inspector.js:260
 #: src/Blocks/pdf-gallery/src/inspector.js:491
 #: src/Blocks/pdf-gallery/src/inspector.js:535
 msgid "Font Size"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:281
+#: src/Blocks/embedpress-pdf/src/inspector.js:282
 msgid "Remove Thumbnail"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:298
-#: src/Blocks/embedpress-pdf/src/inspector.js:313
+#: src/Blocks/embedpress-pdf/src/inspector.js:299
+#: src/Blocks/embedpress-pdf/src/inspector.js:314
 msgid "Upload Thumbnail"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:305
-#: src/Blocks/embedpress-pdf/src/inspector.js:316
+#: src/Blocks/embedpress-pdf/src/inspector.js:306
+#: src/Blocks/embedpress-pdf/src/inspector.js:317
 msgid "Leave empty to auto-generate from PDF first page."
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:319
-#: src/Blocks/embedpress-pdf/src/inspector.js:619
+#: src/Blocks/embedpress-pdf/src/inspector.js:320
+#: src/Blocks/embedpress-pdf/src/inspector.js:620
 #: src/Blocks/google-reviews/src/edit.js:733
 #: src/Blocks/pdf-gallery/src/inspector.js:560
 msgid "pro"
 msgstr ""
 
-#: src/Blocks/embedpress-pdf/src/inspector.js:530
-#: src/Blocks/embedpress-pdf/src/inspector.js:579
+#: src/Blocks/embedpress-pdf/src/inspector.js:531
+#: src/Blocks/embedpress-pdf/src/inspector.js:580
 #: src/Blocks/pdf-gallery/src/inspector.js:472
 #: src/Blocks/pdf-gallery/src/inspector.js:520
 msgid "Watermark Text"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/edit.js:587
+#: src/Blocks/EmbedPress/src/components/edit.js:584
 msgid "EmbedPress - Embed anything from 250+ sites"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/edit.js:593
+#: src/Blocks/EmbedPress/src/components/edit.js:590
 msgid "Learn more about EmbedPress"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/inspector.js:71
-#: src/Blocks/google-docs/src/components/inspector.js:25
-#: src/Blocks/google-forms/src/components/inspector.js:25
-#: src/Blocks/google-maps/src/components/inspector.js:25
-#: src/Blocks/google-sheets/src/components/inspector.js:25
-#: src/Blocks/google-slides/src/components/inspector.js:25
+#: src/Blocks/EmbedPress/src/components/inspector.js:72
+#: src/Blocks/google-docs/src/components/inspector.js:26
+#: src/Blocks/google-forms/src/components/inspector.js:26
+#: src/Blocks/google-maps/src/components/inspector.js:26
+#: src/Blocks/google-sheets/src/components/inspector.js:26
+#: src/Blocks/google-slides/src/components/inspector.js:26
 #: src/Blocks/twitch/src/components/inspector.js:35
 #: src/Blocks/wistia/src/components/inspector.js:23
 #: src/Blocks/youtube/src/components/inspector.js:22
 msgid "Enable Lazy Loading"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/inspector.js:166
+#: src/Blocks/EmbedPress/src/components/inspector.js:167
 msgid "You can adjust the width of embedded content."
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/inspector.js:225
+#: src/Blocks/EmbedPress/src/components/inspector.js:226
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:463
 msgid "Tips & Tricks"
 msgstr ""
@@ -7922,7 +8696,7 @@ msgid "Profile Settings"
 msgstr ""
 
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:288
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:349
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:350
 msgid "Button Label"
 msgstr ""
 
@@ -7950,45 +8724,45 @@ msgstr ""
 msgid "Show a \"Load More\" button to load additional events"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:343
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:344
 #: src/Blocks/GlobalCoponents/custom-player-controls.js:87
 #: src/Blocks/GlobalCoponents/custom-player-controls.js:88
 msgid "Sticky Video"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:346
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:347
 msgid "Creator Prefix"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:347
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:348
 msgid "Price Prefix"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:348
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:349
 msgid "Last Sale Prefix"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:350
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:351
 msgid "Rank Label"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:351
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:352
 msgid "Details Label"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:360
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:361
 msgid "Query"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:414
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:415
 msgid "Item Per Row"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:470
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:471
 msgid "Show Price"
 msgstr ""
 
-#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:494
+#: src/Blocks/EmbedPress/src/components/InspectorControl/opensea.js:495
 msgid "Show Button"
 msgstr ""
 
@@ -8144,16 +8918,46 @@ msgstr ""
 msgid "Pull the PDF URL from a custom field on each post (great for archive/loop pages)."
 msgstr ""
 
-#: src/Blocks/GlobalCoponents/dynamic-source.js:36
-msgid "Pro feature"
-msgstr ""
-
 #: src/Blocks/GlobalCoponents/dynamic-source.js:39
 msgid "Upgrade EmbedPress to enable MetaBox / ACF / Pods / Toolset / JetEngine / raw meta lookups."
 msgstr ""
 
 #: src/Blocks/GlobalCoponents/dynamic-source.js:63
 msgid "Dynamic Source"
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:29
+msgid "Not set"
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:59
+msgid "Clear"
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:86
+msgid "Schedule"
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:106
+msgid "Leave empty to keep the embed visible."
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:113
+msgid "The end is before the start, so the end is ignored."
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:128
+msgid "Leave empty to show \"This content is no longer available.\""
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:138
+#: src/Blocks/GlobalCoponents/schedule-control.js:155
+msgid "Show a countdown before the start"
+msgstr ""
+
+#: src/Blocks/GlobalCoponents/schedule-control.js:145
+#: src/Blocks/GlobalCoponents/schedule-control.js:156
+msgid "Show another embed after the end"
 msgstr ""
 
 #: src/Blocks/google-docs/src/index.js:29
@@ -8361,27 +9165,27 @@ msgstr ""
 msgid "presentation"
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:373
+#: src/Blocks/pdf-gallery/src/components/edit.js:370
 msgid "Select multiple PDF files to create a gallery."
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:463
+#: src/Blocks/pdf-gallery/src/components/edit.js:460
 msgid "Move Left"
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:470
+#: src/Blocks/pdf-gallery/src/components/edit.js:467
 msgid "Move Right"
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:523
+#: src/Blocks/pdf-gallery/src/components/edit.js:520
 msgid "Add PDF"
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:561
+#: src/Blocks/pdf-gallery/src/components/edit.js:558
 msgid "Add PDFs"
 msgstr ""
 
-#: src/Blocks/pdf-gallery/src/components/edit.js:568
+#: src/Blocks/pdf-gallery/src/components/edit.js:565
 msgid "Replace All"
 msgstr ""
 

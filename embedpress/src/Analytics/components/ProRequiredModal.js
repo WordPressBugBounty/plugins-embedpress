@@ -131,7 +131,7 @@ const ProRequiredModal = ({ onClose }) => {
                             className="ep-unlock-pro-btn"
                             onClick={() => window.open('https://wpdeveloper.com/in/upgrade-embedpress', '_blank')}
                         >
-                            {__('Unlock Pro Features', 'embedpress')}
+                            {__('Unlock Premium Features', 'embedpress')}
                         </button>
                     </div>
                 </div>

@@ -6,7 +6,7 @@
  * Description: EmbedPress lets you embed videos, images, posts, audio, maps and upload PDF, DOC, PPT & all other types of content into your WordPress site with one-click and showcase it beautifully for the visitors. 250+ sources supported.
  * Author: WPDeveloper
  * Author URI: https://wpdeveloper.com
- * Version: 4.7.3
+ * Version: 4.8.0
  * Requires at least: 6.2
  * Text Domain: embedpress
  * Domain Path: /languages
@@ -164,6 +164,9 @@ Analytics_Manager::get_instance();
 
 // Keep content-protection passwords stored in post_content out of site search (#307).
 \EmbedPress\Includes\Classes\Content_Protection_Search_Guard::register();
+
+// Show an embed only between a start and an end date (#381).
+\EmbedPress\Includes\Classes\Embed_Schedule::register();
 
 // Pro-only Custom Player feature backends (Email Capture, Heatmap,
 // LMS Completion, CDN Offloading) live in embedpress-pro and are

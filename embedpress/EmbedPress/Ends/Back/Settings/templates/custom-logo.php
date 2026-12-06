@@ -34,15 +34,21 @@ $vm_cta_url = isset( $vm_settings['cta_url']) ? esc_url( $vm_settings['cta_url']
 
 ?>
 
-<div class="embedpress__settings background__white radius-16 p-24">
-    <h3><?php esc_html_e( "Global Branding Settings", "embedpress" ); ?></h3>
+<div class="embedpress__settings embedpress__branding background__white radius-16 p-24">
+    <div class="ep-branding__head">
+        <h3><?php esc_html_e( "Global Branding Settings", "embedpress" ); ?></h3>
+        <p class="ep-branding__intro"><?php esc_html_e( "Put your own logo on embedded videos and documents, and choose whether embeds show the EmbedPress credit.", "embedpress" ); ?></p>
+    </div>
     <div class="embedpress__settings__form">
         <form action="" method="post" enctype="multipart/form-data"  class="embedpress-settings-form">
 	        <?php
 	        do_action( 'embedpress_before_custom_branding_settings_fields');
 	        echo  $nonce_field ; ?>
             <div class="form__group">
-                <p class="form__label"><?php esc_html_e('Powered by EmbedPress', 'embedpress'); ?></p>
+                <div class="form__label">
+                    <span class="ep-branding__name"><?php esc_html_e('Powered by EmbedPress', 'embedpress'); ?></span>
+                    <span class="ep-branding__hint"><?php esc_html_e('Show a "Powered by EmbedPress" credit under PDF, document and calendar embeds by default.', 'embedpress'); ?></span>
+                </div>
                 <div class="form__control__wrap">
                     <label class="input__switch switch__text">
                         <input type="checkbox" data-default="<?php echo esc_attr(  $embedpress_document_powered_by ); ?>" data-value="<?php echo esc_attr(  $embedpress_document_powered_by ); ?>" value="yes" name="embedpress_document_powered_by" <?php checked( 'yes', $embedpress_document_powered_by );?>>
@@ -50,7 +56,10 @@ $vm_cta_url = isset( $vm_settings['cta_url']) ? esc_url( $vm_settings['cta_url']
                     </label>
                 </div>
             </div>
-            <h3><?php esc_html_e( "Custom Logo", "embedpress" ); ?></h3>
+            <div class="ep-branding__section">
+                <h4><?php esc_html_e( "Custom Logo", "embedpress" ); ?></h4>
+                <p><?php esc_html_e( "Turn on a source, then open Settings to upload a logo, place it on the player and add a link.", "embedpress" ); ?></p>
+            </div>
 	        <?php
             embedpress_print_branding_controls('youtube', 'yt');
             embedpress_print_branding_controls('vimeo', 'vm');
@@ -60,7 +69,10 @@ $vm_cta_url = isset( $vm_settings['cta_url']) ? esc_url( $vm_settings['cta_url']
             embedpress_print_branding_controls('document', 'doc');
             do_action( 'embedpress_after_custom_branding_settings_fields');
             ?>
-            <button class="button button__themeColor radius-10 embedpress-submit-btn" name="submit" value="custom_logo"><?php esc_html_e( 'Save Changes', 'embedpress'); ?></button>
+            <div class="ep-branding__footer">
+                <span class="ep-branding__footer-note"><?php esc_html_e( 'Changes apply to every embed of each source.', 'embedpress'); ?></span>
+                <button class="button button__themeColor radius-10 embedpress-submit-btn" name="submit" value="custom_logo"><?php esc_html_e( 'Save Changes', 'embedpress'); ?></button>
+            </div>
         </form>
     </div>
 </div>
@@ -152,33 +164,67 @@ KAMAL;
     }
     ?>
     <div class="form__group">
-        <p class="form__label"><?php
+        <div class="form__label"><?php
             $provider_name = $provider === 'youtube' ? 'YouTube' : ucfirst( $provider);
+            $provider_icons = [
+                'youtube'     => 'youtube.svg',
+                'vimeo'       => 'vimeo.svg',
+                'wistia'      => 'wistia.svg',
+                'twitch'      => 'twitch.png',
+                'dailymotion' => 'dailymotion.png',
+                'document'    => 'pdf.svg',
+            ];
+            if ( isset( $provider_icons[ $provider ] ) ) {
+                printf(
+                    '<span class="ep-branding__icon"><img src="%s" alt="" width="20" height="20"></span>',
+                    esc_url( EMBEDPRESS_URL_ASSETS . 'images/sources/icons/' . $provider_icons[ $provider ] )
+                );
+            }
+            echo '<span class="ep-branding__text"><span class="ep-branding__name">';
 			printf( esc_html__( '%s Custom Branding', 'embedpress'), $provider_name);
 			echo $pro_active ? '' : ' <span class="isPro">' . esc_html__('Pro', 'embedpress') . '</span>';
+			echo '</span>';
+			if ( $pro_active && 'yes' === $branding && ! empty( $logo_url ) ) {
+				printf(
+					'<span class="ep-branding__status is-on"><img src="%s" alt="">%s</span>',
+					esc_url( $logo_url ),
+					esc_html__( 'Logo added', 'embedpress' )
+				);
+			} elseif ( $pro_active && 'yes' === $branding ) {
+				echo '<span class="ep-branding__status">' . esc_html__( 'On, no logo yet', 'embedpress' ) . '</span>';
+			}
+			echo '</span>';
 
 			// // Show indicator if using global brand
 			// if ($should_use_global) {
 			//     echo ' <span class="embedpress-global-brand-indicator" title="Using global brand image from Brand Your Work">🌐 Global</span>';
 			// }
 			?>
-        </p>
+        </div>
         <div class="form__control__wrap">
-            <label class="input__switch switch__text <?php echo $pro_active ? '': 'isPro'; ?>">
-                <input type="checkbox" name="<?php echo esc_attr( $px_branding ); ?>"  data-default="<?php echo esc_attr(  $branding ); ?>" data-value="<?php echo esc_attr(  $branding ); ?>"  value="yes" <?php checked( 'yes', $branding);?> <?php echo $pro_active ? '': ' disabled'; ?>>
+            <?php
+            // Settings opens the logo panel for everyone, so free users can
+            // try the logo, position and link. Only the switch that turns
+            // branding on is Pro: on free it stays off and opens the Pro alert.
+            ?>
+            <?php $ep_panel_open = $pro_active && 'yes' === $branding; ?>
+            <a href="#" class="logo__adjust__toggler<?php echo $ep_panel_open ? ' show' : ''; ?>" aria-expanded="<?php echo $ep_panel_open ? 'true' : 'false'; ?>"><?php esc_html_e( "Settings", "embedpress" ); ?><i class="ep-icon ep-caret-down"></i></a>
+            <label class="input__switch switch__text <?php echo $pro_active ? '': 'isPro'; ?>" title="<?php echo $pro_active ? '' : esc_attr__( 'Upgrade to Pro to turn on custom branding', 'embedpress' ); ?>">
+                <input type="checkbox" name="<?php echo esc_attr( $px_branding ); ?>"  data-default="<?php echo esc_attr(  $branding ); ?>" data-value="<?php echo esc_attr(  $branding ); ?>"  value="yes" aria-label="<?php echo esc_attr( sprintf( __( 'Turn on %s custom branding', 'embedpress' ), $provider_name ) ); ?>" <?php checked( 'yes', $branding);?> <?php echo $pro_active ? '': ' disabled'; ?>>
                 <span></span>
-                <a href="#" class="logo__adjust__toggler"><?php esc_html_e( "Settings", "embedpress" ); ?><i class="ep-icon ep-caret-down"></i></a>
             </label>
-            <div class="logo__adjust__wrap <?php echo $pro_active ? '': 'proOverlay'; ?>" style="<?php if ( ('yes' !== $branding) || !$pro_active ) { echo 'display:none;'; } ?>">
+            <div class="logo__adjust__wrap" style="<?php if ( ('yes' !== $branding) || !$pro_active ) { echo 'display:none;'; } ?>">
+                <span class="ep-logo__heading"><?php esc_html_e( "Logo", "embedpress" ); ?></span>
                 <label class="logo__upload" id="yt_logo_upload_wrap" style="<?php if (!empty( $logo_url)) { echo 'display:none;'; } ?>">
                     <input type="hidden" class="preview__logo__input" name="<?php echo esc_attr( $px_logo_url ); ?>" id="<?php echo esc_attr( $px_logo_url ); ?>" data-default="<?php echo esc_url( $logo_url ); ?>" value="<?php echo $logo_url; ?>">
                     <input type="hidden" class="preview__logo__input_id" name="<?php echo esc_attr( $px_logo_id ); ?>" id="<?php echo esc_attr( $px_logo_id ); ?>" data-default="<?php echo esc_attr( $logo_id ); ?>" value="<?php echo $logo_id; ?>">
                     <span class="icon"><i class="ep-icon ep-upload"></i></span>
-                    <span class="text"><?php esc_html_e( "Click To Upload", "embedpress" ); ?></span>
+                    <span class="text"><?php esc_html_e( "Upload logo", "embedpress" ); ?></span>
+                    <span class="hint"><?php esc_html_e( "PNG or SVG with a transparent background works best.", "embedpress" ); ?></span>
                 </label>
                 <div class="logo__upload__preview" id="yt_logo__upload__preview" style="<?php if ( empty( $logo_url) ) { echo 'display:none'; } ?> ">
                     <div class="instant__preview">
-                        <a href="#" id="yt_preview__remove" class="preview__remove"><i class="ep-icon ep-cross"></i></a>
+                        <a href="#" id="yt_preview__remove" class="preview__remove" aria-label="<?php esc_attr_e( 'Remove logo', 'embedpress' ); ?>" title="<?php esc_attr_e( 'Remove logo', 'embedpress' ); ?>"><i class="ep-icon ep-cross"></i></a>
                         <img class="instant__preview__img" id="yt_logo_preview" src="<?php echo esc_url($logo_url); ?>" alt="">
                     </div>
                 </div>
@@ -186,37 +232,41 @@ KAMAL;
                 <div class="logo__adjust">
                     <div class="logo__adjust__controller">
                         <div class="logo__adjust__controller__item">
-                            <span class="controller__label"><?php esc_html_e( "Logo Opacity (%)", "embedpress" ); ?></span>
+                            <span class="controller__label"><?php esc_html_e( "Opacity", "embedpress" ); ?></span>
                             <div class="logo__adjust__controller__inputs">
                                 <input type="range" max="100" data-default="<?php echo esc_attr( $logo_opacity ); ?>" value="<?php echo esc_attr( $logo_opacity ); ?>" class="opacity__range" name="<?php echo esc_attr( $px_logo_opacity )?>">
                                 <input readonly type="number" class="form__control range__value" data-default="<?php echo esc_attr( $logo_opacity ); ?>" value="<?php echo esc_attr( $logo_opacity ); ?>">
+                                <span class="ep-logo__unit" aria-hidden="true">%</span>
                             </div>
                         </div>
                         <div class="logo__adjust__controller__item">
-                            <span class="controller__label"><?php esc_html_e( "Logo X Position (%)", "embedpress" ); ?></span>
+                            <span class="controller__label"><?php esc_html_e( "Distance from right", "embedpress" ); ?></span>
                             <div class="logo__adjust__controller__inputs">
                                 <input type="range" max="100" data-default="<?php echo esc_attr( $logo_xpos ); ?>" value="<?php echo $logo_xpos; ?>" class="x__range" name="<?php echo esc_attr( $px_logo_xpos );?>">
                                 <input readonly type="number" class="form__control range__value" data-default="<?php echo esc_attr( $logo_xpos ); ?>" value="<?php echo $logo_xpos; ?>">
+                                <span class="ep-logo__unit" aria-hidden="true">%</span>
                             </div>
                         </div>
                         <div class="logo__adjust__controller__item">
-                            <span class="controller__label"><?php esc_html_e( "Logo Y Position (%)", "embedpress" ); ?></span>
+                            <span class="controller__label"><?php esc_html_e( "Distance from bottom", "embedpress" ); ?></span>
                             <div class="logo__adjust__controller__inputs">
                                 <input type="range" max="100" data-default="<?php echo esc_attr( $logo_ypos ); ?>" value="<?php echo esc_attr( $logo_ypos ); ?>" class="y__range" name="<?php echo esc_attr( $px_logo_ypos ); ?>" >
                                 <input readonly type="number" class="form__control range__value" data-default="<?php echo esc_attr( $logo_ypos ); ?>"  value="<?php echo esc_attr( $logo_ypos ); ?>">
+                                <span class="ep-logo__unit" aria-hidden="true">%</span>
                             </div>
                         </div>
                         <div class="logo__adjust__controller__item">
-                            <label class="controller__label" for="yt_cta_url" ><?php esc_html_e( "Call to Action Link", "embedpress" );?> </label>
+                            <label class="controller__label" for="<?php echo esc_attr( $px_cta_url ); ?>" ><?php esc_html_e( "Logo link", "embedpress" );?> </label>
                             <div>
-                                <input type="url"  name="<?php echo esc_attr( $px_cta_url ); ?>" id="<?php echo esc_attr( $px_cta_url ); ?>" class="form__control" data-default="<?php echo esc_url( $cta_url ); ?>" value="<?php echo esc_url( $cta_url); ?>">
+                                <input type="url"  name="<?php echo esc_attr( $px_cta_url ); ?>" id="<?php echo esc_attr( $px_cta_url ); ?>" class="form__control" placeholder="https://" data-default="<?php echo esc_url( $cta_url ); ?>" value="<?php echo esc_url( $cta_url); ?>">
 
-                                <p><?php esc_html_e( "You may link the logo to any CTA link.", "embedpress" ); ?></p>
+                                <p><?php esc_html_e( "Optional. Viewers who click the logo go to this page.", "embedpress" ); ?></p>
                             </div>
                         </div>
                     </div>
                     <div class="logo__adjust__preview">
-                        <span class="title"><?php esc_html_e( "Live Preview", "embedpress" ); ?></span>
+                        <span class="title"><?php esc_html_e( "Live preview", "embedpress" ); ?></span>
+                        <span class="ep-logo__preview-hint"><?php esc_html_e( "Updates as you change the settings.", "embedpress" ); ?></span>
                         <div class="preview__box">
 	                        <?php echo  $preview_video ;?>
                             <img src="<?php echo esc_url($logo_url); ?>" class="preview__logo" style="bottom:<?php echo esc_attr( $logo_ypos); ?>%; right:<?php echo esc_attr( $logo_xpos); ?>%; opacity:<?php echo ($logo_opacity/100); ?>;" alt="">

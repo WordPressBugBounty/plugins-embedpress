@@ -12,6 +12,7 @@ import { EPIcon, InfoIcon } from '../../../GlobalCoponents/icons';
 import ContentShare from '../../../GlobalCoponents/social-share-control';
 import AdControl from '../../../GlobalCoponents/ads-control';
 import LockControl from '../../../GlobalCoponents/lock-control';
+import ScheduleControl from '../../../GlobalCoponents/schedule-control';
 import Upgrade from '../../../GlobalCoponents/upgrade';
 
 const Inspector = ({ attributes, setAttributes }) => {
@@ -90,6 +91,7 @@ const Inspector = ({ attributes, setAttributes }) => {
 
             {/* Content Protection Controls */}
             <LockControl attributes={attributes} setAttributes={setAttributes} />
+            <ScheduleControl attributes={attributes} setAttributes={setAttributes} />
 
             {/* Upgrade Component */}
             <Upgrade />
