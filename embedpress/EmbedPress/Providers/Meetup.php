@@ -616,7 +616,11 @@ class Meetup extends ProviderAdapter implements ProviderInterface
 	}
 
 	/**
-	 * Generate HTML from cached event data
+	 * Generate HTML from cached event data.
+	 *
+	 * Every field is scraped from meetup.com, so the event organiser controls
+	 * it. Helper::no_shortcodes() runs after wp_kses*() (which would undo it)
+	 * so a `[shortcode]` in the event text is printed, not run (#487).
 	 */
 	private function generateEventHtml($event_data, $allowed_protocols)
 	{
@@ -633,29 +637,29 @@ class Meetup extends ProviderAdapter implements ProviderInterface
 								<line x1="8" y1="2" x2="8" y2="6"></line>
 								<line x1="3" y1="10" x2="21" y2="10"></line>
 							</svg>
-							<?php echo wp_kses_post($event_data['date']); ?>
+							<?php echo Helper::no_shortcodes(wp_kses_post($event_data['date'])); ?>
 						</span>
 						<?php if (!empty($event_data['event_location_info'])): ?>
 							<div class="ep-event--location">
-								<?php echo wp_kses($event_data['event_location_info'], 'post', $allowed_protocols); ?>
+								<?php echo Helper::no_shortcodes(wp_kses($event_data['event_location_info'], 'post', $allowed_protocols)); ?>
 							</div>
 						<?php endif; ?>
 					</div>
 
 					<a class="ep-event-link" href="<?php echo esc_url($event_data['url']); ?>" target="_blank" rel="noopener noreferrer">
-						<h2 class="ep-event--title"><?php echo esc_html($event_data['title']); ?></h2>
+						<h2 class="ep-event--title"><?php echo Helper::esc_html_no_shortcodes($event_data['title']); ?></h2>
 					</a>
 
 					<?php if (!empty($event_data['host_info'])): ?>
 						<div class="ep-event--host">
-							<?php echo wp_kses_post($event_data['host_info']); ?>
+							<?php echo Helper::no_shortcodes(wp_kses_post($event_data['host_info'])); ?>
 						</div>
 					<?php endif; ?>
 				</header>
 
 				<section class="ep-event-content">
 					<div class="ep-event--description">
-						<?php echo wp_kses_post($event_data['content']); ?>
+						<?php echo Helper::no_shortcodes(wp_kses_post($event_data['content'])); ?>
 					</div>
 				</section>
 

@@ -141,6 +141,15 @@
     color: var(--ep-primary);
 }
 
+/* settings.css paints the link purple whenever its <li> is hovered. The
+   Elements item has padding and a divider under its link, so the pointer in
+   that gap (just above Branding) lit Elements up like the active item. Only
+   the link's own hover should change it. */
+.template__wrapper .embedpress-sidebar .sidebar__menu .sidebar__item:hover .sidebar__link:not(:hover):not(.active) {
+    background: transparent;
+    color: var(--ep-text-2);
+}
+
 /* settings.css turns sidebar icons white on hover, because its hover
    background was solid purple. The hover background is now light, so tint
    the icon with the primary colour instead. Each icon keeps its own model:
@@ -2254,7 +2263,7 @@
     transition: background .15s ease, border-color .15s ease, color .15s ease;
 }
 
-.template__wrapper .source-filter-chip:hover:not(:disabled) {
+.template__wrapper .source-filter-chip:hover:not(:disabled):not(.is-active) {
     border-color: var(--ep-primary);
     color: var(--ep-primary);
 }
@@ -7225,4 +7234,11 @@
     line-height: 14px !important;
     letter-spacing: 0.02em !important;
     border-radius: 3px !important;
+}
+
+/* The Updated ribbon carries the class "updated", which WordPress core also
+   uses for admin notices: core's `div.updated` adds margin: 5px 15px 2px and
+   pushed it out of line with the New and Popular ribbons. */
+.template__wrapper .ribbon-container.updated {
+    margin: 0 !important;
 }

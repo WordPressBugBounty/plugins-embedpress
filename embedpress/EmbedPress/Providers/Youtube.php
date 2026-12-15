@@ -35,6 +35,9 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
     /** inline {@inheritdoc} */
     protected $endpoint = 'https://www.youtube.com/oembed?format=json&scheme=https';
     protected static $channel_endpoint = 'https://www.googleapis.com/youtube/v3/';
+
+    /** Transient value that marks an @handle whose lookup failed recently. */
+    const HANDLE_NOT_FOUND = 'none';
     /** @var array Array with allowed params for the current Provider */
     protected $allowedParams = [ 'maxwidth', 'maxheight', 'pagesize', 'thumbnail', 'gallery', 'hideprivate', 'columns', 'ispagination', 'gapbetweenvideos', 'ytChannelLayout', 'ytPlaylistLayout', 'ytPlaylistMode' ];
 
@@ -251,7 +254,9 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
     }
 
     public function getChannel($url = null) {
-        $channelId = 'unknown_id'; // temporarily assigned a placeholder value for demonstration purposes
+        // Stays empty when an @handle cannot be resolved, so isChannel() is
+        // false and no channels?id= request is made for a made-up ID.
+        $channelId = '';
 
         if (empty($url)) {
             $url = $this->url;
@@ -272,7 +277,7 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
         if(empty($matches[1])){
             preg_match('~\/(@)(\w+)~i', (string) $url, $matches);
             if(!empty($matches[1])){
-                $handle = $this->get_youtube_handler($this->url);
+                $handle = $this->get_youtube_handler((string) $url);
                 if(!empty($handle)){
                     $resolved = $this->get_channel_id_by_handler($handle);
                     if(!empty($resolved)){
@@ -465,10 +470,18 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             }
             $playlist = $this->getPlaylistGallery();
             $results  = array_merge($results, $playlist);
+            $results  = $this->with_player_fallback($results, $this->getPlaylistID(), $params);
         }
         else if($this->isChannel()){
             $channel = $this->getChannelGallery();
             $results = array_merge($results, $channel);
+
+            // A channel's uploads playlist is its ID with UC swapped for UU.
+            $channel_info = $this->getChannel();
+            $channel_id   = isset($channel_info['id']) ? (string) $channel_info['id'] : '';
+            if (preg_match('/^UC([\w-]{22})$/', $channel_id, $m)) {
+                $results = $this->with_player_fallback($results, 'UU' . $m[1], $params);
+            }
         }
         else {
             // Regular video or playlist URL — build the embed iframe
@@ -491,26 +504,56 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             }
 
             if (!empty($embedPath)) {
-                $query = ['feature' => 'oembed'];
-                if (!empty($playlistId)) {
-                    $query['list'] = $playlistId;
-                }
-                $embedUrl = 'https://www.youtube.com/embed/' . $embedPath . '?' . http_build_query($query);
-                $maxw = isset($params['maxwidth']) ? $params['maxwidth'] : 600;
-                $maxh = isset($params['maxheight']) ? $params['maxheight'] : 340;
-                $attr = [];
-                $attr[] = 'width="' . esc_attr($maxw) . '"';
-                $attr[] = 'height="' . esc_attr($maxh) . '"';
-                $attr[] = 'src="' . esc_url($embedUrl) . '"';
-                $attr[] = 'frameborder="0"';
-                $attr[] = 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"';
-                $attr[] = 'allowfullscreen';
-                $attr[] = 'referrerpolicy="origin"';
-                $results['html'] = '<iframe ' . implode(' ', $attr) . '></iframe>';
+                $results['html'] = $this->build_embed_iframe($embedPath, $playlistId, $params);
                 $results['title'] = '';
             }
         }
 
+        return $results;
+    }
+
+    /**
+     * The standard YouTube player iframe for /embed/<path>, optionally with a
+     * list= playlist. Needs no API key.
+     */
+    protected function build_embed_iframe($embedPath, $playlistId, $params) {
+        $query = ['feature' => 'oembed'];
+        if (!empty($playlistId)) {
+            $query['list'] = $playlistId;
+        }
+        $embedUrl = 'https://www.youtube.com/embed/' . $embedPath . '?' . http_build_query($query);
+        $maxw = isset($params['maxwidth']) ? $params['maxwidth'] : 600;
+        $maxh = isset($params['maxheight']) ? $params['maxheight'] : 340;
+        $attr = [];
+        $attr[] = 'width="' . esc_attr($maxw) . '"';
+        $attr[] = 'height="' . esc_attr($maxh) . '"';
+        $attr[] = 'src="' . esc_url($embedUrl) . '"';
+        $attr[] = 'frameborder="0"';
+        $attr[] = 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"';
+        $attr[] = 'allowfullscreen';
+        $attr[] = 'referrerpolicy="origin"';
+        return '<iframe ' . implode(' ', $attr) . '></iframe>';
+    }
+
+    /**
+     * When the API gallery could not be built (no key, quota used up, bad
+     * key), show the standard playlist player instead of nothing, which left
+     * visitors looking at the bare URL. An admin-only error notice, if any,
+     * stays above the player.
+     */
+    protected function with_player_fallback($results, $playlistId, $params) {
+        if (empty($playlistId)) {
+            return $results;
+        }
+
+        $html = isset($results['html']) ? (string) $results['html'] : '';
+        $has_player = stripos($html, '<iframe') !== false || strpos($html, 'data-vid') !== false;
+        if ($has_player) {
+            return $results;
+        }
+
+        $results['html'] = $html . $this->build_embed_iframe('videoseries', $playlistId, $params);
+        unset($results['error']);
         return $results;
     }
 
@@ -519,18 +562,12 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             "playlistID" => '',
             "title" => '',
         ];
-        $channel       = $this->getChannel();
         $channel_url   = $this->constructUrl('channels', $this->getParams());
         $transient_key = 'ep_embed_youtube_channel_playlist_id_' . md5($channel_url);
         $jsonResult    = get_transient($transient_key);
 
         if(!empty($jsonResult)){
             return $jsonResult;
-        }
-
-        if($channel['type'] == 'user' || $channel['type'] == 'c'){
-            $this->getChannelIDbyUsername();
-            $channel_url = $this->constructUrl('channels', $this->getParams());
         }
 
         if (empty($this->get_api_key())) {
@@ -580,29 +617,44 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
         return $handle_name;
     }
 
-    public function getChannelIDbyUsername(){
-        $url       = $this->getUrl();
-        $apiResult = wp_remote_get($url, array('timeout' => self::$curltimeout));
-
-        if (!is_wp_error($apiResult)) {
-            $channel_html = $apiResult['body'];
-            preg_match("/<meta\s+itemprop=[\"']channelId[\"']\s+content=[\"'](.*?)[\"']\/?>/", $channel_html, $matches);
-            if(!empty($matches[1])){
-                $url = "https://www.youtube.com/channel/{$matches[1]}";
-                $url = $this->normalizeUrl(new Url($url));
-            }
-        }
-    }
-
-    
     public function get_channel_id_by_handler($handle)
     {
+        // One render asks for the same handle many times (isChannel(),
+        // getParams(), the playlist and channel-info lookups), across several
+        // provider instances, so remember the answer for the whole request.
+        static $resolved = [];
+        if (isset($resolved[$handle])) {
+            return $resolved[$handle];
+        }
+
         $transient_key = 'channel_id_' . md5($handle);
         $channel_id = get_transient($transient_key);
 
         if (false !== $channel_id && preg_match('/^UC[\w-]+$/', $channel_id)) {
-            return $channel_id;
+            return $resolved[$handle] = $channel_id;
         }
+
+        // A recent lookup failed (renamed or deleted channel, typo, API or
+        // network error). Don't hit the API and youtube.com again until the
+        // negative cache expires.
+        if (self::HANDLE_NOT_FOUND === $channel_id) {
+            return $resolved[$handle] = '';
+        }
+
+        $resolved[$handle] = $this->lookup_channel_id_by_handler($handle, $transient_key);
+        if ('' === $resolved[$handle]) {
+            set_transient($transient_key, self::HANDLE_NOT_FOUND, HOUR_IN_SECONDS);
+        }
+
+        return $resolved[$handle];
+    }
+
+    /**
+     * Resolve an @handle to a channel ID through the Data API, then by reading
+     * the channel page. Caches a hit for a week and returns '' on a miss.
+     */
+    protected function lookup_channel_id_by_handler($handle, $transient_key)
+    {
 
         // Prefer the YouTube Data API when a key is configured. Scraping
         // youtube.com from EU server IPs gets bounced to consent.youtube.com
@@ -916,12 +968,17 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
         return '';
     }
 
-    public function layout_data(){
+    /**
+     * @param bool $with_channel_info Look up the channel (one Data API call
+     *                                when not cached). Playlist renders and
+     *                                the gallery page AJAX pass false.
+     */
+    public function layout_data($with_channel_info = true){
         $data = [];
         $data['get_pagesize'] = $this->get_pagesize(); 
         $data['get_api_key'] = $this->get_api_key(); 
         $data['get_api_key_error_message'] = $this->get_api_key_error_message(); 
-        $data['get_channel_info'] = $this->get_channel_info(); 
+        $data['get_channel_info'] = $with_channel_info ? $this->get_channel_info() : []; 
         $data['get_api_key'] = $this->get_api_key(); 
         $data['curltimeout'] = self::$curltimeout; 
         $data['self::class'] = self::class; 
@@ -1105,7 +1162,8 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
         }
         $layout = self::resolve_layout($picked, $is_playlist);
 
-        $layout_data                  = $this->layout_data();
+        // A playlist URL has no channel ID, so don't look one up.
+        $layout_data                  = $this->layout_data(!$is_playlist);
         $layout_data['is_playlist']   = $is_playlist;
         $layout_data['playlist_info'] = $playlist_info;
 
@@ -1135,14 +1193,18 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             $rel           = esc_url("https://www.youtube.com/embed/{$gallery->first_vid}?feature=oembed");
             $iframe_width  = esc_attr($params['maxwidth']);
             $iframe_height = esc_attr($params['maxheight']);
-            $iframe_title  = esc_attr($title);
+            $iframe_title  = Helper::esc_attr_no_shortcodes($title);
             $main_iframe   = "<div class='ep-first-video'><iframe width='{$iframe_width}' height='{$iframe_height}' src='{$rel}' frameborder='0' allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowfullscreen title='{$iframe_title}'></iframe></div>";
         }
 
         if (!empty($gallery->html)) {
             // Queue layout owns its own styling; skip the gallery/grid <style> block.
             $styles       = $layout === 'queue' ? '' : $this->styles($params, $this->getUrl());
-            $html_content = $main_iframe . $gallery->html . ' ' . $styles;
+            // Titles and channel names come from YouTube. The layouts encode
+            // them field by field; this second pass also covers markup that
+            // extensions print through the layout actions (#487). The gallery
+            // markup has no <script>/<style>, so encoding all of it is safe.
+            $html_content = $main_iframe . Helper::no_shortcodes($gallery->html) . ' ' . $styles;
 
             return [
                 "title" => $title,
@@ -1159,19 +1221,26 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
         $channel_id = $this->getChannel($this->url);
         $channel_id = $channel_id['id'];
 
+        // Nothing to look up (a playlist URL, or a handle that did not resolve).
+        if ($channel_id === '' || $channel_id === null) {
+            return 'No channel information found';
+        }
 
         // Create a unique transient key based on the channel ID
         $transient_key = 'youtube_channel_info_' . $channel_id;
 
-        // Attempt to get cached response
+        // Attempt to get cached response. A failed lookup is cached as its
+        // error string for a minute, like the playlist lookups, so a quota
+        // outage or a bad key does not cost one more request per view.
         $channel_info = get_transient($transient_key);
 
         if ($channel_info === false) {
             // No cached response, make the API call
-            $endpoint = "https://www.googleapis.com/youtube/v3/channels?part=snippet%2Cstatistics&id=$channel_id&key=$api_key";
+            $endpoint = "https://www.googleapis.com/youtube/v3/channels?part=snippet%2Cstatistics&id=" . rawurlencode($channel_id) . "&key=$api_key";
             $response = wp_remote_get($endpoint);
 
             if (is_wp_error($response)) {
+                set_transient($transient_key, 'Error fetching channel info', MINUTE_IN_SECONDS);
                 return 'Error fetching channel info';
             }
 
@@ -1179,6 +1248,7 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             $data = json_decode($body, true);
 
             if (empty($data['items'])) {
+                set_transient($transient_key, 'No channel information found', MINUTE_IN_SECONDS);
                 return 'No channel information found';
             }
 
@@ -1189,11 +1259,32 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
             set_transient($transient_key, $channel_info, HOUR_IN_SECONDS);
         }
 
-        update_option('youtube_channel_info_'. md5($this->url), $channel_info);
+        if (!is_array($channel_info)) {
+            return $channel_info;
+        }
 
+        // The gallery page AJAX only has the channel URL. Keep the channel
+        // info it needs in a transient instead of an autoloaded option per URL.
+        set_transient(self::channel_info_url_key($this->url), $channel_info, DAY_IN_SECONDS);
 
         return $channel_info;
         
+    }
+
+    private static function channel_info_url_key($url) {
+        return 'ep_yt_channel_info_' . md5((string) $url);
+    }
+
+    /**
+     * Channel info cached by get_channel_info() for a channel URL. Falls back
+     * to the option older versions stored per URL.
+     */
+    private static function get_cached_channel_info_for_url($url) {
+        $channel_info = get_transient(self::channel_info_url_key($url));
+        if (is_array($channel_info)) {
+            return $channel_info;
+        }
+        return get_option('youtube_channel_info_' . md5((string) $url));
     }
 
     
@@ -1332,10 +1423,11 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
 
                     <?php 
 
-                                $data = $this->layout_data();
+                                $data = $this->layout_data(false);
 
 
-                                $channel_info = get_option('youtube_channel_info_'.md5($options['channel_url']));
+                                $channel_info = self::get_cached_channel_info_for_url($options['channel_url']);
+                                $data['get_channel_info'] = is_array($channel_info) ? $channel_info : [];
 
                                 $channelTitle = isset($channel_info['snippet']['title']) ? $channel_info['snippet']['title'] : null;
                                 $channelThumb = isset($channel_info['snippet']['thumbnails']['high']['url']) ? $channel_info['snippet']['thumbnails']['high']['url'] : null;
@@ -1364,7 +1456,7 @@ class Youtube extends ProviderAdapter implements ProviderInterface {
                                     </div>
                                 </div>
                                 <div class="body">
-                                    <p><?php echo esc_html($item->snippet->title); ?></p>
+                                    <p><?php echo Helper::esc_html_no_shortcodes($item->snippet->title); ?></p>
                                 </div>
                             </div>
 

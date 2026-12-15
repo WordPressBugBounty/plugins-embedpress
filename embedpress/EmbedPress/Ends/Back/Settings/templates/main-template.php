@@ -16,7 +16,7 @@ $is_main_banner_dismissed = get_option('embedpress_main_banner_dismissed', false
 
 
         <!-- added leon  -->
-        <?php if (!$is_main_banner_dismissed && !apply_filters('embedpress/is_allow_rander', false) && $template === 'hub'): ?>
+        <?php if (!$is_main_banner_dismissed && !apply_filters('embedpress/is_allow_rander', false) && empty($pro_installed) && $template === 'hub'): ?>
 
             <?php include EMBEDPRESS_SETTINGS_PATH . 'templates/partials/getting-started.php'; ?>
 

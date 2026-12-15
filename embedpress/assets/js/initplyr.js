@@ -190,6 +190,9 @@ function initPlayer(wrapper) {
         key: 'plyr_volume'
       },
       displayDuration: true,
+      // "Mute" (block muteVideo / Elementor embedpress_pro_youtube_mute):
+      // start muted, so Auto Play + Mute is allowed to start by browsers.
+      ...(options.mute && { muted: true }),
       tooltips: { controls: options.player_tooltip, seek: options.player_tooltip },
       hideControls: options.hide_controls,
       // iOS fullscreen configuration - use fallback for YouTube on iOS
@@ -202,6 +205,7 @@ function initPlayer(wrapper) {
       playsinline: true,
       youtube: {
         ...(options.autoplay && { autoplay: options.autoplay }),
+        ...(options.mute && { mute: 1 }),
         ...(options.start && { start: options.start }),
         ...(options.end && { end: options.end }),
         ...(options.rel && { rel: options.rel }),

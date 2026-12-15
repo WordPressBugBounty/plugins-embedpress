@@ -2,23 +2,23 @@
 # This file is distributed under the same license as the EmbedPress plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: EmbedPress 4.8.0\n"
+"Project-Id-Version: EmbedPress 4.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/embedpress\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T09:13:19+00:00\n"
+"POT-Creation-Date: 2026-12-09T08:15:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: embedpress\n"
 
 #. Plugin Name of the plugin
 #: embedpress.php
 #: EmbedPress/Elementor/Embedpress_Elementor_Integration.php:64
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:31
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:228
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:227
 #: src/Blocks/index.js:16
 msgid "EmbedPress"
 msgstr ""
@@ -46,49 +46,45 @@ msgstr ""
 #. translators: %s: formatted number of views
 #: Core/LocalizationManager.php:245
 #: EmbedPress/Includes/Classes/View_Count_Display.php:613
-#, php-format
 msgid "%s view"
 msgstr ""
 
 #. translators: %s: formatted number of views
 #: Core/LocalizationManager.php:247
 #: EmbedPress/Includes/Classes/View_Count_Display.php:615
-#, php-format
 msgid "%s views"
 msgstr ""
 
 #. translators: %s: formatted number of downloads
 #: Core/LocalizationManager.php:249
 #: EmbedPress/Includes/Classes/View_Count_Display.php:618
-#, php-format
 msgid "%s download"
 msgstr ""
 
 #. translators: %s: formatted number of downloads
 #: Core/LocalizationManager.php:251
 #: EmbedPress/Includes/Classes/View_Count_Display.php:620
-#, php-format
 msgid "%s downloads"
 msgstr ""
 
 #: Core/LocalizationManager.php:544
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:469
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1043
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1444
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:470
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1044
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1445
 msgid "Watch from the beginning"
 msgstr ""
 
 #: Core/LocalizationManager.php:545
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:470
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1044
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1445
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:471
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1045
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1446
 msgid "Skip to where you left off"
 msgstr ""
 
 #: Core/LocalizationManager.php:546
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:471
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1045
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1446
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:472
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1046
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1447
 msgid "It looks like you've watched<br />part of this video before!"
 msgstr ""
 
@@ -99,18 +95,18 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: EmbedPress/Core.php:1000
-#: EmbedPress/CoreLegacy.php:336
+#: EmbedPress/Core.php:1012
+#: EmbedPress/CoreLegacy.php:339
 #: EmbedPress/Plugins/Plugin.php:158
 msgid "Open settings page"
 msgstr ""
 
-#: EmbedPress/Core.php:1003
-#: EmbedPress/CoreLegacy.php:337
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:249
+#: EmbedPress/Core.php:1015
+#: EmbedPress/CoreLegacy.php:340
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:248
 #: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:211
 #: EmbedPress/Ends/Back/Settings/templates/general.php:80
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:527
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:536
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:37
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:25
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:103
@@ -118,8 +114,8 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: EmbedPress/Core.php:1007
-#: EmbedPress/CoreLegacy.php:341
+#: EmbedPress/Core.php:1020
+#: EmbedPress/CoreLegacy.php:345
 #: EmbedPress/Plugins/Plugin.php:163
 msgid "Go Pro"
 msgstr ""
@@ -466,7 +462,6 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:105
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4810
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:105
-#, php-format
 msgid "Enable Lazy Loading %s"
 msgstr ""
 
@@ -616,15 +611,15 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:313
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:758
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:881
-#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1517
-#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1525
+#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1519
+#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1527
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:353
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:475
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:958
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2034
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2063
-#: EmbedPress/Shortcode.php:1697
-#: EmbedPress/Shortcode.php:1735
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:959
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2036
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2065
+#: EmbedPress/Shortcode.php:1710
+#: EmbedPress/Shortcode.php:1748
 #: src/AdminUI/Onboarding.js:293
 #: src/AdminUI/Onboarding.js:523
 msgid "Powered By EmbedPress"
@@ -677,7 +672,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:163
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:165
-#, php-format
 msgid "Count Position %s"
 msgstr ""
 
@@ -886,7 +880,6 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:466
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:681
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:523
-#, php-format
 msgid "Toolbar %s"
 msgstr ""
 
@@ -898,7 +891,6 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Document.php:499
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:743
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:556
-#, php-format
 msgid "Print/Download %s"
 msgstr ""
 
@@ -1002,7 +994,6 @@ msgid "User Account"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:212
-#, php-format
 msgid "Hashtag%s"
 msgstr ""
 
@@ -1029,7 +1020,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:246
 #: EmbedPress/Ends/Back/Settings/templates/instagram.php:65
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1175
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1213
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:244
 msgid "Business"
 msgstr ""
@@ -1062,7 +1053,6 @@ msgid "Engagement & Conversions"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:401
-#, php-format
 msgid "Email Capture %s"
 msgstr ""
 
@@ -1109,7 +1099,6 @@ msgid "Allow Skip"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:481
-#, php-format
 msgid "Action Lock %s"
 msgstr ""
 
@@ -1179,7 +1168,6 @@ msgid "Bypass for Admins"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:597
-#, php-format
 msgid "Timed Call To Action %s"
 msgstr ""
 
@@ -1210,7 +1198,6 @@ msgid "Navigation & UX"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:667
-#, php-format
 msgid "Video Chapters %s"
 msgstr ""
 
@@ -1239,7 +1226,6 @@ msgid "Chapters"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:718
-#, php-format
 msgid "Auto Resume Playback %s"
 msgstr ""
 
@@ -1248,7 +1234,6 @@ msgid "Resume Threshold (seconds)"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:743
-#, php-format
 msgid "Custom End Screen %s"
 msgstr ""
 
@@ -1294,7 +1279,6 @@ msgid "Privacy & Compliance"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:856
-#, php-format
 msgid "Advanced Privacy Mode %s"
 msgstr ""
 
@@ -1307,7 +1291,6 @@ msgid "Click to load. By playing, you accept third-party cookies."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:879
-#, php-format
 msgid "Country Restriction %s"
 msgstr ""
 
@@ -1341,12 +1324,10 @@ msgid "Analytics & Learning"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:939
-#, php-format
 msgid "Drop-off Heatmap %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:952
-#, php-format
 msgid "Course Completion Tracking %s"
 msgstr ""
 
@@ -1360,7 +1341,6 @@ msgid "Delivery"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:990
-#, php-format
 msgid "Adaptive Streaming (HLS/DASH) %s"
 msgstr ""
 
@@ -1369,7 +1349,6 @@ msgid "Auto-detects .m3u8 / .mpd self-hosted sources."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1004
-#, php-format
 msgid "Use CDN (if configured) %s"
 msgstr ""
 
@@ -1390,7 +1369,6 @@ msgid "Custom player take effect only when a single video is embedded."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1062
-#, php-format
 msgid "Preset %s"
 msgstr ""
 
@@ -1405,12 +1383,10 @@ msgid "Preset 2"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1082
-#, php-format
 msgid "Player Color %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1097
-#, php-format
 msgid "Sticky Video %s"
 msgstr ""
 
@@ -1419,7 +1395,6 @@ msgid "Watch video and seamlessly scroll through other content with a sleek pop-
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1114
-#, php-format
 msgid "Thumbnail %s"
 msgstr ""
 
@@ -1542,12 +1517,10 @@ msgid "White"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1308
-#, php-format
 msgid "Closed Captions %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1324
-#, php-format
 msgid "Modest Branding %s"
 msgstr ""
 
@@ -1589,7 +1562,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1414
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:320
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1342
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1418
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:375
 msgid "Spotlight"
 msgstr ""
@@ -1627,12 +1600,10 @@ msgid "List"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1441
-#, php-format
 msgid "Grid %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1442
-#, php-format
 msgid "Carousel %s"
 msgstr ""
 
@@ -1704,7 +1675,6 @@ msgid "YouTube Subscriber"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1604
-#, php-format
 msgid "Channel ID %s"
 msgstr ""
 
@@ -1713,7 +1683,6 @@ msgid "Enter Channel ID"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1619
-#, php-format
 msgid "Subscription Text %s"
 msgstr ""
 
@@ -1723,7 +1692,6 @@ msgid "Eg. Don't miss out! Subscribe"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1635
-#, php-format
 msgid "Layout %s"
 msgstr ""
 
@@ -1733,12 +1701,10 @@ msgid "Full"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1653
-#, php-format
 msgid "Theme %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1671
-#, php-format
 msgid "Subscriber Count %s"
 msgstr ""
 
@@ -1747,7 +1713,6 @@ msgid "YouTube Live Chat"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1701
-#, php-format
 msgid "Show YouTube Live Chat %s"
 msgstr ""
 
@@ -1756,7 +1721,6 @@ msgid "Dailymotion Controls"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1740
-#, php-format
 msgid "Logo %s"
 msgstr ""
 
@@ -1800,7 +1764,6 @@ msgid "Small Play Button"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1969
-#, php-format
 msgid "Captions %s"
 msgstr ""
 
@@ -1813,12 +1776,10 @@ msgid "Playbar "
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2013
-#, php-format
 msgid "Volume Control %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2029
-#, php-format
 msgid "Volume %s"
 msgstr ""
 
@@ -1846,7 +1807,6 @@ msgid "Allow Full Screen Video"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2134
-#, php-format
 msgid "Show Chat %s"
 msgstr ""
 
@@ -1888,12 +1848,10 @@ msgid "User Name"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2325
-#, php-format
 msgid "Buy Button %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2341
-#, php-format
 msgid "Download Button %s"
 msgstr ""
 
@@ -1902,7 +1860,6 @@ msgid "Vimeo Controls"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2401
-#, php-format
 msgid "Auto Pause %s"
 msgstr ""
 
@@ -1912,7 +1869,6 @@ msgid "Automatically stop the current video from playing when another one starts
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2418
-#, php-format
 msgid "DNT %s"
 msgstr ""
 
@@ -1934,7 +1890,6 @@ msgid "Avatar"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2509
-#, php-format
 msgid "Loop %s"
 msgstr ""
 
@@ -2070,7 +2025,6 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2832
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2861
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2890
-#, php-format
 msgid "Prefix %s"
 msgstr ""
 
@@ -2100,7 +2054,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2918
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3929
-#, php-format
 msgid "Button Label %s"
 msgstr ""
 
@@ -2110,7 +2063,6 @@ msgid "See Details"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2932
-#, php-format
 msgid "Load More %s"
 msgstr ""
 
@@ -2131,7 +2083,6 @@ msgid "Rank"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:2992
-#, php-format
 msgid "Rank Label %s"
 msgstr ""
 
@@ -2144,7 +2095,6 @@ msgid "Details"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3023
-#, php-format
 msgid "Details Label %s"
 msgstr ""
 
@@ -2236,17 +2186,14 @@ msgid "Content Typography"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3553
-#, php-format
 msgid "Masonry%s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3554
-#, php-format
 msgid "Carousel%s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3555
-#, php-format
 msgid "Justify%s"
 msgstr ""
 
@@ -2315,17 +2262,14 @@ msgid "Posts Per Page"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3746
-#, php-format
 msgid "Feed Tab %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3759
-#, php-format
 msgid "Like Count %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3774
-#, php-format
 msgid "Comments Count %s"
 msgstr ""
 
@@ -2359,7 +2303,6 @@ msgid "Profile Image"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:3899
-#, php-format
 msgid "Image %s"
 msgstr ""
 
@@ -2432,7 +2375,6 @@ msgid "Calender Settings"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4139
-#, php-format
 msgid "Calendly Data %s"
 msgstr ""
 
@@ -2458,12 +2400,10 @@ msgid "Main Color"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4255
-#, php-format
 msgid "Cover Image %s"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4270
-#, php-format
 msgid "Disable Download %s"
 msgstr ""
 
@@ -2478,7 +2418,6 @@ msgid "This option is for podcast playlists and doesn’t affect individual epis
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:4297
-#, php-format
 msgid "Continuous Playlist %s"
 msgstr ""
 
@@ -2578,7 +2517,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:318
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:187
 #: EmbedPress/Ends/Back/Settings/templates/instagram.php:201
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1340
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1416
 #: src/Blocks/pdf-gallery/src/inspector.js:110
 msgid "Masonry"
 msgstr ""
@@ -2823,7 +2762,7 @@ msgstr ""
 msgid "Padding"
 msgstr ""
 
-#: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:5442
+#: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:5445
 msgid "You need EmbedPress Pro to Embed Apple Podcast. Note. This message is only visible to you."
 msgstr ""
 
@@ -2945,12 +2884,12 @@ msgid "Card"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:319
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1341
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1417
 msgid "Compact badge"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:321
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1343
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1419
 msgid "Knowledge panel"
 msgstr ""
 
@@ -2959,7 +2898,7 @@ msgid "Marquee (auto-scroll)"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:323
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1345
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1421
 msgid "Bubble"
 msgstr ""
 
@@ -3234,7 +3173,6 @@ msgid "Text + Lightbox"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:349
-#, php-format
 msgid "Custom Thumbnail %s"
 msgstr ""
 
@@ -3249,7 +3187,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:383
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:58
-#: EmbedPress/Includes/Classes/Helper.php:462
+#: EmbedPress/Includes/Classes/Helper.php:547
 #: src/Blocks/embedpress-pdf/src/components/edit.js:612
 #: src/Blocks/embedpress-pdf/src/inspector.js:224
 msgid "View PDF"
@@ -3392,7 +3330,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:837
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:668
-#, php-format
 msgid "RTL Page Flip %s"
 msgstr ""
 
@@ -3437,7 +3374,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:913
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:566
-#, php-format
 msgid "Copy Text %s"
 msgstr ""
 
@@ -3450,7 +3386,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:945
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:577
-#, php-format
 msgid "Draw %s"
 msgstr ""
 
@@ -3476,7 +3411,6 @@ msgid "Properties"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1009
-#, php-format
 msgid "Default Selection Tool %s"
 msgstr ""
 
@@ -3489,7 +3423,6 @@ msgid "Hand Tool"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1024
-#, php-format
 msgid "Default Scrolling %s"
 msgstr ""
 
@@ -3534,7 +3467,6 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1067
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:714
-#, php-format
 msgid "Watermark Text %s"
 msgstr ""
 
@@ -3758,34 +3690,34 @@ msgstr ""
 msgid "Click \"Select PDF Files\" to add PDFs to the gallery."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:228
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:249
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:227
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:248
 msgid "EmbedPress Settings"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:232
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:231
 msgid "EmbedPress Dashboard"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:232
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:231
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:156
 msgid "Dashboard"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:236
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:235
 msgid "EmbedPress Branding"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:236
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:235
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:95
 msgid "Branding"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:240
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:239
 msgid "EmbedPress Custom Ads"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:240
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:239
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:27
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:107
 #: src/AdminUI/Onboarding.js:298
@@ -3794,11 +3726,11 @@ msgstr ""
 msgid "Custom Ads"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:245
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:244
 msgid "EmbedPress Shortcode"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:245
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:244
 #: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:33
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:47
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:9
@@ -3807,57 +3739,56 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:255
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:254
 msgid "EmbedPress License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:255
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:254
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:131
 msgid "License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:266
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:265
 msgid "EmbedPress Player & Engagement"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:267
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:266
 #: src/AdminUI/CustomPlayer.js:22
 msgid "Player & Engagement"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:275
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:274
 msgid "EmbedPress Setup Wizard"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:275
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:274
 msgid "Setup Wizard"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:382
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:385
 msgid "(Coming soon)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:383
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:386
 #: EmbedPress/Ends/Back/Settings/templates/partials/toast-message.php:6
 msgid "Settings Updated"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:384
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:387
 #: EmbedPress/Ends/Back/Settings/templates/partials/toast-message.php:10
 msgid "Ops! Something went wrong."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:814
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:775
 msgid "Insufficient permissions."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:818
+#: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:779
 msgid "Security check failed."
 msgstr ""
 
 #. translators: %s: link to the list of supported sources
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:33
-#, php-format
 msgid "Play your own video or image ad on embeds from %s, link it to your page and let viewers skip it. Try it on the demo below, then turn it on in an embed's Ads Settings in the block or widget."
 msgstr ""
 
@@ -3903,9 +3834,9 @@ msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:113
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:270
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:224
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:299
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:372
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:233
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:308
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:381
 msgid "Replace"
 msgstr ""
 
@@ -4069,7 +4000,6 @@ msgid "Save Changes"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:184
-#, php-format
 msgid "%s Custom Branding"
 msgstr ""
 
@@ -4086,7 +4016,6 @@ msgid "Upgrade to Pro to turn on custom branding"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:213
-#, php-format
 msgid "Turn on %s custom branding"
 msgstr ""
 
@@ -4260,7 +4189,6 @@ msgstr ""
 
 #. translators: %s: element name
 #: EmbedPress/Ends/Back/Settings/templates/elements.php:122
-#, php-format
 msgid "%s docs"
 msgstr ""
 
@@ -4284,7 +4212,6 @@ msgstr ""
 #. translators: % means coming soon text markup
 #: EmbedPress/Ends/Back/Settings/templates/general.php:114
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:140
-#, php-format
 msgid "Loading Animation %s"
 msgstr ""
 
@@ -4376,7 +4303,7 @@ msgstr ""
 #: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:15
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:230
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:175
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1362
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1438
 #: src/Blocks/GlobalCoponents/dynamic-source.js:55
 msgid "Upgrade to Pro"
 msgstr ""
@@ -4405,7 +4332,7 @@ msgid "Google Calendar Settings"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/google-calendar.php:30
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:543
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:552
 #: EmbedPress/Ends/Back/Settings/templates/main-template.php:43
 #: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:44
 #: EmbedPress/Ends/Back/Settings/templates/partials/footer.php:47
@@ -4493,9 +4420,9 @@ msgid "Compare plans"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:146
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:205
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:281
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:355
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:214
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:290
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:364
 msgid "Brand Your Work"
 msgstr ""
 
@@ -4520,8 +4447,8 @@ msgid "Upgrade now to unlock branding!"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:176
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:245
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:319
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:254
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:328
 msgid "License Inactive Icon"
 msgstr ""
 
@@ -4535,126 +4462,135 @@ msgstr ""
 
 #. translators: %s: WordPress username
 #: EmbedPress/Ends/Back/Settings/templates/hub.php:184
-#, php-format
 msgid "%s, you’ve installed EmbedPress Pro!"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:187
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:188
+msgid "Renew your license to keep EmbedPress Pro’s features, automatic updates and premium support."
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:189
 msgid "Activate your license key to enable EmbedPress Pro’s features and to start receiving automatic updates and premium support."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:190
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:199
 msgid "License Key Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:192
-#: EmbedPress/Includes/Classes/Helper.php:1519
-#: EmbedPress/Includes/Classes/Helper.php:1522
-#: EmbedPress/Includes/Classes/Helper.php:1566
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:201
+#: EmbedPress/Includes/Classes/Helper.php:1623
+#: EmbedPress/Includes/Classes/Helper.php:1676
+msgid "Renew License"
+msgstr ""
+
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:201
+#: EmbedPress/Includes/Classes/Helper.php:1629
+#: EmbedPress/Includes/Classes/Helper.php:1632
+#: EmbedPress/Includes/Classes/Helper.php:1676
 #: assets/js/license.js:43
 #: static/js/license.js:43
 msgid "Activate License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:201
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:278
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:352
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:210
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:287
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:361
 msgid "Brand Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:207
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:283
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:357
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:216
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:292
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:366
 msgid "Upload your custom logo to apply branding to your embeds. You can override the logo per content type from the individual source settings."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:209
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:218
 msgid "Branding Options (Disabled)"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:209
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:284
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:358
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:218
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:293
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:367
 msgid "Branding Options"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:224
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:299
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:372
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:233
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:308
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:381
 msgid "Upload"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:227
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:302
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:375
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:236
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:311
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:384
 #: src/Blocks/google-reviews/src/edit.js:1377
 #: src/Blocks/pdf-gallery/src/components/edit.js:501
 msgid "Remove"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:247
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:321
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:256
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:330
 msgid "License Key"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:259
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:333
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:268
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:342
 msgid "Active"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:269
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:343
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:278
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:352
 msgid "Manage License"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:391
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:400
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:110
 #: EmbedPress/Ends/Back/Settings/templates/partials/sidebar.php:121
 msgid "Premium"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:392
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:401
 msgid "Unlock More Power in Every Embed"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:394
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:403
 msgid "Take full control of your embeds, Customize every detail, protect your<br> content, and unlock monetization features to grow your business."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:397
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:406
 msgid "Add your own logo"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:398
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:407
 msgid "Lock content for members"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:399
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:408
 msgid "Apply lazy loading"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:400
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:409
 msgid "Control PDF usage"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:401
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:410
 msgid "Control video playback"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:402
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:411
 msgid "Show custom ads in embeds"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:403
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:412
 msgid "Advanced analytics"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:407
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:416
 msgid "Premium Crown Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:409
-#: EmbedPress/MilestoneNotification.php:213
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:418
+#: EmbedPress/MilestoneNotification.php:223
 #: src/AdminUI/CustomPlayer.js:205
 #: src/AdminUI/MilestoneNotification.js:95
 #: src/AdminUI/Onboarding.js:624
@@ -4666,60 +4602,58 @@ msgstr ""
 msgid "Unlock Premium Features"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:417
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:426
 msgid "No risk 14-day money-back guarantee included."
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:421
-#: EmbedPress/Includes/Classes/Helper.php:1365
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:430
+#: EmbedPress/Includes/Classes/Helper.php:1462
 msgid "Dismiss"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:423
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:432
 msgid "Premium Features Image"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:426
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:435
 msgid "Premium users get full branding, control, and monetization"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:439
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:448
 msgid "Source Control Icon"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:441
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:450
 msgid "Most Popular Content Types"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:443
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:452
 msgid "Discover all sources"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:454
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:463
 msgid "PDFs & Docs"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:467
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:476
 msgid "Audio & Video"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:479
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:488
 msgid "Social Media"
 msgstr ""
 
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:491
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:500
 msgid "Others"
 msgstr ""
 
 #. translators: %s: source name
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:527
-#, php-format
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:536
 msgid "%s settings"
 msgstr ""
 
 #. translators: %s: source name
-#: EmbedPress/Ends/Back/Settings/templates/hub.php:543
-#, php-format
+#: EmbedPress/Ends/Back/Settings/templates/hub.php:552
 msgid "%s documentation"
 msgstr ""
 
@@ -5015,7 +4949,6 @@ msgid "Enter API key"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/opensea.php:27
-#, php-format
 msgid "Insert your OpenSea API key. To obtain your API key, refer to this <a  class='ep-link' href='%s' target='_blank'>documentation</a>."
 msgstr ""
 
@@ -5219,7 +5152,6 @@ msgstr ""
 
 #. translators: %s: editor name, e.g. Gutenberg
 #: EmbedPress/Ends/Back/Settings/templates/partials/getting-started.php:95
-#, php-format
 msgid "Read the %s guide"
 msgstr ""
 
@@ -5362,13 +5294,11 @@ msgstr ""
 
 #. translators: %s: highlighted "Pro" label
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:213
-#, php-format
 msgid "Upgrade To %s"
 msgstr ""
 
 #. translators: 1: opening docs link tag, 2: closing link tag
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:13
-#, php-format
 msgid "Embed in any page builder or theme that has no EmbedPress block or widget. Paste a link, generate the shortcode and paste it where the embed should show. %1$sRead the docs%2$s"
 msgstr ""
 
@@ -5617,7 +5547,6 @@ msgstr ""
 
 #. translators: %s: SmugMug API key application URL.
 #: EmbedPress/Ends/Back/Settings/templates/smugmug.php:23
-#, php-format
 msgid "Insert your SmugMug API key to show gallery links as a photo grid. Sign in to SmugMug and apply for a key on the <a class='ep-link' href='%s' target='_blank'>SmugMug API page</a>. Only public galleries can be shown."
 msgstr ""
 
@@ -5688,7 +5617,6 @@ msgstr ""
 
 #. translators: 1: number of sources shown, 2: total number of sources in the category.
 #: EmbedPress/Ends/Back/Settings/templates/sources.php:251
-#, php-format
 msgid "Showing %1$s of %2$s sources"
 msgstr ""
 
@@ -5877,7 +5805,6 @@ msgid "YouTube API Key"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:42
-#, php-format
 msgid "Insert your YouTube API key. To obtain your API key, refer to this <a  class='ep-link' href='%s' target='_blank'>documentation</a>."
 msgstr ""
 
@@ -5902,7 +5829,6 @@ msgid "You can put a custom time in seconds to end the video."
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:97
-#, php-format
 msgid "Specifies the color that will be used in the player's video progress bar to highlight the amount of the video that the viewer has already seen. %s"
 msgstr ""
 
@@ -5911,7 +5837,6 @@ msgid "Force Closed Captions"
 msgstr ""
 
 #: EmbedPress/Ends/Back/Settings/templates/youtube.php:116
-#, php-format
 msgid "Setting this option to %s causes closed captions to be shown by default, even if the user has turned captions off. This will be based on user preference otherwise."
 msgstr ""
 
@@ -5992,7 +5917,7 @@ msgstr ""
 msgid "Show Subscriber Count"
 msgstr ""
 
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2046
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2048
 msgid "Invalid Calendar Link"
 msgstr ""
 
@@ -6001,7 +5926,6 @@ msgid "EmbedPress: Content could not be loaded."
 msgstr ""
 
 #: EmbedPress/Gutenberg/FallbackHandler.php:175
-#, php-format
 msgid "Original URL: %s"
 msgstr ""
 
@@ -6022,22 +5946,18 @@ msgid "Go to Analytics Cleanup"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:366
-#, php-format
 msgid "🎉 Congratulations! Your embedded content has reached %s total views! Consider upgrading to EmbedPress Pro for advanced analytics and features."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:370
-#, php-format
 msgid "🚀 Amazing! You've created %s embedded content pieces! Unlock more embedding options with EmbedPress Pro."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:374
-#, php-format
 msgid "📈 Fantastic! You've reached %s views today! Upgrade to Pro for detailed daily analytics and insights."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Analytics/Milestone_Manager.php:378
-#, php-format
 msgid "🏆 Incredible! %s views this month! Get advanced monthly reports with EmbedPress Pro."
 msgstr ""
 
@@ -6159,7 +6079,6 @@ msgstr ""
 
 #. translators: %s: date and time the embed becomes available.
 #: EmbedPress/Includes/Classes/Embed_Schedule.php:347
-#, php-format
 msgid "This content will be available on %s."
 msgstr ""
 
@@ -6185,17 +6104,14 @@ msgid "Fast Forward"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_CustomPlayer_Controls.php:59
-#, php-format
 msgid "Tooltip %s"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_CustomPlayer_Controls.php:72
-#, php-format
 msgid "Auto Hide Controls %s"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_CustomPlayer_Controls.php:87
-#, php-format
 msgid "Source Link %s"
 msgstr ""
 
@@ -6204,7 +6120,6 @@ msgid "EP Ads Settings"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:50
-#, php-format
 msgid "Ads Settings %s"
 msgstr ""
 
@@ -6266,7 +6181,6 @@ msgid "EP Content Protection"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:240
-#, php-format
 msgid "Enable Content Protection %s"
 msgstr ""
 
@@ -6292,7 +6206,6 @@ msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:290
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:291
-#, php-format
 msgid "You do not have access to this content. Only users with the following roles can view it: %s."
 msgstr ""
 
@@ -6425,7 +6338,6 @@ msgstr ""
 
 #. translators: %s: site timezone, for example UTC+6 or Asia/Dhaka.
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:619
-#, php-format
 msgid "Leave empty to keep the embed visible. Times use the site timezone (%s)."
 msgstr ""
 
@@ -6445,12 +6357,10 @@ msgid "Message after the end"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:657
-#, php-format
 msgid "Show a countdown before the start %s"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Extend_Elementor_Controls.php:670
-#, php-format
 msgid "Show another embed after the end %s"
 msgstr ""
 
@@ -6461,7 +6371,6 @@ msgstr ""
 
 #: EmbedPress/Includes/Classes/FeatureNotices.php:156
 #: EmbedPress/Includes/Classes/FeatureNotices.php:169
-#, php-format
 msgid "New in %s"
 msgstr ""
 
@@ -6568,7 +6477,6 @@ msgstr ""
 
 #. translators: 1: current step number, 2: total steps.
 #: EmbedPress/Includes/Classes/FeaturePreviewModal.php:529
-#, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
@@ -6583,7 +6491,7 @@ msgstr ""
 msgid "Missing version."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:240
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:239
 #: EmbedPress/Providers/Smugmug.php:491
 msgid "Invalid request."
 msgstr ""
@@ -6614,7 +6522,6 @@ msgstr ""
 
 #. translators: %s: link to Google Cloud Console
 #: EmbedPress/Includes/Classes/GoogleReviewsAdminPage.php:114
-#, php-format
 msgid "Get a key from <a href=\"%s\" target=\"_blank\" rel=\"noopener\">Google Cloud Console</a>. Enable both <code>Places API</code> and <code>Places API (New)</code>."
 msgstr ""
 
@@ -6693,7 +6600,6 @@ msgid "No Apify token configured."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsApify.php:171
-#, php-format
 msgid "Apify returned HTTP %d."
 msgstr ""
 
@@ -6716,7 +6622,6 @@ msgid "Fetching from Google…"
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsApify.php:256
-#, php-format
 msgid "Apify run %s."
 msgstr ""
 
@@ -6730,21 +6635,18 @@ msgstr ""
 
 #. translators: %d is the number of newly added reviews
 #: EmbedPress/Includes/Classes/GoogleReviewsApify.php:338
-#, php-format
 msgid "Added %d new review. There may be more — run a Full refresh to be sure."
 msgid_plural "Added %d new reviews. There may be more — run a Full refresh to be sure."
 msgstr[0] ""
 msgstr[1] ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsApify.php:348
-#, php-format
 msgid "Added %d new review."
 msgid_plural "Added %d new reviews."
 msgstr[0] ""
 msgstr[1] ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsApify.php:366
-#, php-format
 msgid "Imported %d…"
 msgstr ""
 
@@ -6769,7 +6671,6 @@ msgid "Connect to the EmbedPress API first."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsManaged.php:319
-#, php-format
 msgid "Connect failed (HTTP %d)."
 msgstr ""
 
@@ -6782,9 +6683,9 @@ msgid "Not connected to EmbedPress API. Open EmbedPress → Google Reviews and c
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsManaged.php:473
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:629
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:736
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1434
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:637
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:774
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1510
 msgid "No place selected."
 msgstr ""
 
@@ -6816,232 +6717,224 @@ msgstr ""
 msgid "Couldn’t fetch reviews this time. Please try Refetch again in a moment."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:459
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:467
 msgid "View on Google"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:560
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:568
 msgid "Load more reviews"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:906
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:944
 msgid "Write a review"
 msgstr ""
 
 #. translators: %s: average star rating out of 5
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:915
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:953
 msgid "%s out of 5 stars"
 msgstr ""
 
 #. translators: %s: number of Google reviews
 #. translators: %s: number of reviews the reviewer has written
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:922
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:982
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:960
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1020
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:937
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1154
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:975
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1192
 msgid "Anonymous"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:974
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1012
 msgid "Local Guide"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:990
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1028
 msgid "Posted on Google"
 msgstr ""
 
 #. translators: %d: star rating out of 5
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:998
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1036
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1015
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1053
 msgid "Read more"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1016
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1054
 msgid "Show less"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1038
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1076
 msgid "Response from the owner"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1046
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1084
 msgid "Helpful"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1255
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1331
 msgid "No reviews to display yet."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1295
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1371
 msgid "Loading Google reviews…"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1296
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1372
 msgid "Fetching the latest reviews for this place. This can take a little while the first time — they’ll appear here automatically when ready, no need to refresh."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1319
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1395
 msgid "Couldn’t load this place’s reviews."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1320
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1396
 msgid "The last attempt to fetch reviews for this place didn’t finish. Open EmbedPress → Google Reviews and use “Refetch” to try again."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1321
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1397
 msgid "Open Google Reviews settings →"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1322
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1398
 msgid "Only you (an editor) can see this message — visitors see nothing."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1344
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1420
 msgid "Marquee"
 msgstr ""
 
 #. translators: %s: layout name
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1359
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1435
 msgid "“%s” is a Pro layout"
 msgstr ""
 
 #. translators: %s: layout name
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1360
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1436
 msgid "Upgrade to EmbedPress Pro to use this layout, or pick a free one (List, Grid, Card, Carousel)."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1363
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1439
 msgid "Visitors see the List layout until you upgrade or switch."
 msgstr ""
 
 #. translators: %s: error message from Google API
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1373
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1449
 msgid "Google Reviews error: %s"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1398
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1474
 msgid "Choose a Google Business to show its reviews"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1399
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1475
 msgid "Search for a place in the panel, or paste a Place ID, to display its reviews here."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1437
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1513
 msgid "Invalid place identifier."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1446
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1522
 msgid "Could not load reviews. Open EmbedPress → Google Reviews and use “Refetch” for this place."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1447
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1498
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1523
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1574
 msgid "Not connected to the EmbedPress API. Open EmbedPress → Google Reviews and click “Connect to EmbedPress API” to start fetching reviews."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1497
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1573
 msgid "No places matched that search. Try a more specific name (including the city), or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1515
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1591
 #: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:675
 msgid "No key provided."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1659
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1871
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1735
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1947
 msgid "Google Places returned HTTP %d."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1698
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1874
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1774
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1950
 msgid "Invalid response from Google Places."
 msgstr ""
 
 #. translators: 1: Google API error status, 2: Google API error message
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1704
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1865
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1780
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1941
 msgid "Google Places error: %1$s — %2$s"
 msgstr ""
 
 #. translators: %s: Google API error status
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1705
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1866
-#, php-format
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1781
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1942
 msgid "Google Places error: %s"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1726
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1802
 msgid "Enable billing for your project in the Google Cloud Console — the Places API requires an active billing account."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1737
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1813
 msgid "Enable \"Places API (New)\" for your project in the Google Cloud Console (APIs & Services → Library), then wait a few minutes for it to take effect."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1743
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1819
 msgid "Check that \"Places API (New)\" is enabled for your project and that your API key is not restricted from calling it (APIs & Services → Credentials → your key → API restrictions). Server-side calls also require the key to allow application restriction \"None\" or your server IP."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1748
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1824
 msgid "Your Google Places API quota has been exceeded. Check your usage and quotas in the Google Cloud Console."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1753
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1829
 msgid "Your Google Places API key appears to be invalid. Re-copy it from the Google Cloud Console (APIs & Services → Credentials)."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1978
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2054
 #: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:416
 msgid "Connect to the EmbedPress API to search for places."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1999
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2075
 msgid "Search is busy right now — please try again in a moment."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2004
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2080
 msgid "Search service unavailable."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2073
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2149
 msgid "Could not load review counts."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2106
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2182
 msgid "Place search isn’t available right now. Paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2147
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2223
 msgid "Place search took too long to respond. Try searching again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2163
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2239
 msgid "Place search is temporarily unavailable. Try again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2165
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2241
 msgid "Place search is temporarily unavailable. Paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2172
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2248
 msgid "Place search returned an unexpected response. Try again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
@@ -7054,7 +6947,6 @@ msgid "Couldn’t reach the place-search service right now. Please check your co
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:687
-#, php-format
 msgid "Verified (Apify user: %s)."
 msgstr ""
 
@@ -7067,97 +6959,92 @@ msgstr ""
 msgid "Apify rejected this token. Check it in your Apify account → Integrations."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:722
+#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:725
 msgid "Connect failed."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:864
+#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:867
 msgid "The review fetch could not be completed."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:988
+#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:991
 msgid "place_id is required."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:1135
+#: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:1127
 msgid "Unknown action."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:606
+#: EmbedPress/Includes/Classes/Helper.php:691
 msgid "Requests to internal hosts are not allowed."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1299
+#: EmbedPress/Includes/Classes/Helper.php:1396
 msgid "This content is protected. The site administrator needs to update EmbedPress Pro."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1360
+#: EmbedPress/Includes/Classes/Helper.php:1457
 msgid "Please update EmbedPress Pro."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1361
+#: EmbedPress/Includes/Classes/Helper.php:1458
 msgid "Your EmbedPress Pro version is not compatible with this version of EmbedPress. Protected embeds stay hidden and some Pro settings are paused until you update EmbedPress Pro."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1364
+#: EmbedPress/Includes/Classes/Helper.php:1461
 msgid "Go to Plugins"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1501
+#: EmbedPress/Includes/Classes/Helper.php:1611
 msgid "EmbedPress Pro Required"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1502
+#: EmbedPress/Includes/Classes/Helper.php:1612
 msgid "This feature requires EmbedPress Pro. Please install and activate EmbedPress Pro to access this feature."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1513
-#: EmbedPress/Includes/Classes/Helper.php:1566
-msgid "Renew License"
-msgstr ""
-
-#: EmbedPress/Includes/Classes/Helper.php:1527
+#: EmbedPress/Includes/Classes/Helper.php:1637
 msgid "Pro Features Disabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1569
+#: EmbedPress/Includes/Classes/Helper.php:1679
 msgid "EmbedPress Pro Features Disabled"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1620
+#: EmbedPress/Includes/Classes/Helper.php:1730
 msgid "EmbedPress Pro is not installed or activated."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1625
+#: EmbedPress/Includes/Classes/Helper.php:1735
 msgid "Your license is active and valid."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1627
+#: EmbedPress/Includes/Classes/Helper.php:1737
 msgid "Your license has expired. Please renew to continue receiving updates and support."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1630
+#: EmbedPress/Includes/Classes/Helper.php:1740
 msgid "Your license is not active for this URL. Please activate your license."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1633
+#: EmbedPress/Includes/Classes/Helper.php:1743
 msgid "Your license key has been disabled or revoked."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1635
+#: EmbedPress/Includes/Classes/Helper.php:1745
 msgid "License key is missing. Please enter your license key."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1637
+#: EmbedPress/Includes/Classes/Helper.php:1747
 msgid "Unable to verify license due to connection issues. Please try again later."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1641
+#: EmbedPress/Includes/Classes/Helper.php:1751
 msgid "Please activate your license key to enable EmbedPress Pro features."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Helper.php:1853
-#: EmbedPress/Providers/Youtube.php:1536
+#: EmbedPress/Includes/Classes/Helper.php:1963
+#: EmbedPress/Providers/Youtube.php:1624
 msgid "EmbedPress: "
 msgstr ""
 
@@ -7186,7 +7073,6 @@ msgid "Download"
 msgstr ""
 
 #: EmbedPress/Includes/Traits/Branding.php:46
-#, php-format
 msgid "Custom Logo %s"
 msgstr ""
 
@@ -7195,7 +7081,6 @@ msgid "Leave it empty to hide it"
 msgstr ""
 
 #: EmbedPress/Includes/Traits/Branding.php:72
-#, php-format
 msgid "Logo X Position %s"
 msgstr ""
 
@@ -7204,7 +7089,6 @@ msgid "Change this number to move your logo in horizontal direction."
 msgstr ""
 
 #: EmbedPress/Includes/Traits/Branding.php:101
-#, php-format
 msgid "Logo Y Position %s"
 msgstr ""
 
@@ -7218,7 +7102,6 @@ msgstr ""
 
 #: EmbedPress/Includes/Traits/Branding.php:143
 #: EmbedPress/Includes/Traits/Branding.php:172
-#, php-format
 msgid "Logo Opacity %s"
 msgstr ""
 
@@ -7227,7 +7110,6 @@ msgid "Hover"
 msgstr ""
 
 #: EmbedPress/Includes/Traits/Branding.php:197
-#, php-format
 msgid "CTA link for Logo %s"
 msgstr ""
 
@@ -7272,7 +7154,6 @@ msgid "This message is only visible to you."
 msgstr ""
 
 #: EmbedPress/Providers/InstagramFeed.php:444
-#, php-format
 msgid "Unlock %s support by upgrading to our %s! Upgrade today to unlock a whole new level of functionality and make the most out of your experience with Hashtag."
 msgstr ""
 
@@ -7281,7 +7162,6 @@ msgid "Meetup Events Feed"
 msgstr ""
 
 #: EmbedPress/Providers/Meetup.php:143
-#, php-format
 msgid "Display multiple Meetup events from RSS feeds is a premium feature. You need to upgrade to the <a href=\"%s\" target=\"_blank\">Premium</a> Version to use this feature."
 msgstr ""
 
@@ -7291,7 +7171,6 @@ msgstr ""
 
 #. translators: %s: URL of the EmbedPress OpenSea settings screen.
 #: EmbedPress/Providers/OpenSea.php:147
-#, php-format
 msgid "EmbedPress: Please enter your OpenSea API key at <a class='ep-link' href='%s' target='_blank' style='color: #5b4e96; text-decoration: none'>EmbedPress > Platforms > OpenSea</a> to embed OpenSea NFTs."
 msgstr ""
 
@@ -7305,13 +7184,11 @@ msgstr ""
 
 #. translators: %s: settings page URL.
 #: EmbedPress/Providers/Smugmug.php:162
-#, php-format
 msgid "EmbedPress: Add a SmugMug API key at <a class=\"ep-link\" href=\"%s\" target=\"_blank\">EmbedPress &gt; Platforms &gt; SmugMug</a> to show this gallery as a photo grid."
 msgstr ""
 
 #. translators: %s: error message returned by the SmugMug API.
 #: EmbedPress/Providers/Smugmug.php:172
-#, php-format
 msgid "EmbedPress: SmugMug API error: %s"
 msgstr ""
 
@@ -7322,7 +7199,6 @@ msgstr ""
 
 #. translators: %s: number of photos in the gallery.
 #: EmbedPress/Providers/Smugmug.php:186
-#, php-format
 msgid "%s photo"
 msgid_plural "%s photos"
 msgstr[0] ""
@@ -7330,7 +7206,6 @@ msgstr[1] ""
 
 #. translators: 1: SmugMug account name, 2: "N photos".
 #: EmbedPress/Providers/Smugmug.php:191
-#, php-format
 msgid "by %1$s · %2$s"
 msgstr ""
 
@@ -7340,7 +7215,6 @@ msgstr ""
 
 #. translators: 1: photos shown so far, 2: photos in the gallery.
 #: EmbedPress/Providers/Smugmug.php:225
-#, php-format
 msgid "Showing %1$s of %2$s photos"
 msgstr ""
 
@@ -7358,7 +7232,6 @@ msgstr ""
 
 #. translators: %s: SmugMug account name.
 #: EmbedPress/Providers/Smugmug.php:543
-#, php-format
 msgid "by %s on SmugMug"
 msgstr ""
 
@@ -7396,33 +7269,32 @@ msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:547
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:781
-#: EmbedPress/Providers/Youtube.php:1276
-#: EmbedPress/Providers/Youtube.php:1488
+#: EmbedPress/Providers/Youtube.php:1363
+#: EmbedPress/Providers/Youtube.php:1576
 msgid "There is nothing on the playlist."
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:554
-#: EmbedPress/Providers/Youtube.php:558
-#: EmbedPress/Providers/Youtube.php:1283
+#: EmbedPress/Providers/Youtube.php:595
+#: EmbedPress/Providers/Youtube.php:1370
 msgid "Sorry, there may be an issue with your YouTube API key."
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:682
-#: EmbedPress/Providers/Youtube.php:1389
+#: EmbedPress/Providers/Youtube.php:1477
 msgid "Prev"
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:766
-#: EmbedPress/Providers/Youtube.php:1473
+#: EmbedPress/Providers/Youtube.php:1561
 msgid "Next "
 msgstr ""
 
-#: EmbedPress/Providers/Youtube.php:946
+#: EmbedPress/Providers/Youtube.php:1003
 msgid "Please enter your YouTube API key to embed YouTube Channel."
 msgstr ""
 
-#: EmbedPress/Providers/Youtube.php:1495
-#, php-format
+#: EmbedPress/Providers/Youtube.php:1583
 msgid "EmbedPress: Please enter your YouTube API key at <a class='ep-link' href='%s' target='_blank' style='color: #5b4e96; text-decoration: none'>EmbedPress > Platforms > YouTube</a> to embed YouTube Channel."
 msgstr ""
 
@@ -7603,7 +7475,6 @@ msgid "This is a Pro feature — click to upgrade."
 msgstr ""
 
 #: src/AdminUI/GoogleReviews.jsx:1603
-#, js-format
 msgid "Fetching reviews… %d"
 msgstr ""
 
@@ -9125,7 +8996,6 @@ msgstr ""
 
 #. translators: %d: number of reviews fetched so far
 #: src/Blocks/google-reviews/src/edit.js:1416
-#, js-format
 msgid "Fetching all reviews… %d so far"
 msgstr ""
 

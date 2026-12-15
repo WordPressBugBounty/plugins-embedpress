@@ -740,6 +740,17 @@ class AssetManager
         // This runs on both frontend and editor for blocks
         // For frontend, we don't need the editor scripts
         if (is_admin()) {
+            // The block editor builds its iframe's styles by firing this hook
+            // before admin_enqueue_scripts, where our assets get registered.
+            // Without registering here, provider styles such as the PDF Gallery
+            // CSS were never enqueued inside the editor canvas.
+            if (!did_action('admin_enqueue_scripts')) {
+                // Iframe pass: styles only. Editor scripts and their localized
+                // data load in the main editor document.
+                self::register_all_assets();
+                self::enqueue_assets_for_context('editor', '', 'style');
+                return;
+            }
             self::enqueue_assets_for_context('editor');
         }
     }
@@ -794,14 +805,14 @@ class AssetManager
     /**
      * Enqueue assets for a specific context
      */
-    private static function enqueue_assets_for_context($context, $hook = '')
+    private static function enqueue_assets_for_context($context, $hook = '', $only_type = '')
     {
 
         $assets_to_enqueue = [];
 
         // Collect assets for this context
         foreach (self::$assets as $key => $asset) {
-            if (in_array($context, $asset['contexts'])) {
+            if (in_array($context, $asset['contexts']) && ($only_type === '' || $asset['type'] === $only_type)) {
                 // Check if asset has page restriction
                 if (isset($asset['page']) && !empty($asset['page'])) {
                     // Only enqueue if we're on the specified page
@@ -927,6 +938,13 @@ class AssetManager
                     get_option('classic-editor-replace') === 'classic'
                 ) {
                     $is_classic_editor = true;
+                }
+                // classic-editor-replace is only the default editor. When users may
+                // switch, the post can still open in the block editor, so trust the
+                // screen that is actually being rendered.
+                $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+                if ($screen && method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+                    $is_classic_editor = false;
                 }
             }
         }
@@ -1346,6 +1364,12 @@ class AssetManager
             }
         }
 
+        // has_block() does not look inside synced patterns (core/block refs).
+        if (has_block('core/block', $post) && self::blocks_have_embedpress_block(parse_blocks($content))) {
+            self::$has_embedpress_content = true;
+            return true;
+        }
+
         // Check for Elementor EmbedPress widgets
         if (class_exists('\Elementor\Plugin')) {
             $document = \Elementor\Plugin::$instance->documents->get($post->ID);
@@ -1468,7 +1492,7 @@ class AssetManager
      * @param array $blocks
      * @return array
      */
-    private static function detect_types_from_blocks($blocks)
+    private static function detect_types_from_blocks($blocks, $patterns = [])
     {
         $types = [];
 
@@ -1508,11 +1532,94 @@ class AssetManager
 
             // Recursively check inner blocks
             if (!empty($block['innerBlocks'])) {
-                $types = array_merge($types, self::detect_types_from_blocks($block['innerBlocks']));
+                $types = array_merge($types, self::detect_types_from_blocks($block['innerBlocks'], $patterns));
+            }
+
+            // Synced patterns: the embed lives in the referenced wp_block post.
+            $synced = self::get_synced_pattern_blocks($block, $patterns);
+            if ($synced) {
+                $types = array_merge($types, self::detect_types_from_blocks($synced, $patterns + [(int) $block['attrs']['ref'] => true]));
             }
         }
 
         return $types;
+    }
+
+    /**
+     * Blocks of the synced pattern a `core/block` block points to, or [] for
+     * any other block.
+     *
+     * @param array $block    A parsed block.
+     * @param array $patterns IDs of the patterns already being expanded on
+     *                        this path, so a pattern that (directly or not)
+     *                        references itself is not expanded again.
+     * @return array
+     */
+    private static function get_synced_pattern_blocks($block, $patterns = [])
+    {
+        static $parsed = [];
+
+        if (($block['blockName'] ?? '') !== 'core/block' || empty($block['attrs']['ref'])) {
+            return [];
+        }
+
+        $ref = (int) $block['attrs']['ref'];
+        if (isset($patterns[$ref])) {
+            return [];
+        }
+
+        if (!isset($parsed[$ref])) {
+            $pattern = get_post($ref);
+            $parsed[$ref] = ($pattern && $pattern->post_type === 'wp_block' && $pattern->post_status === 'publish')
+                ? parse_blocks($pattern->post_content)
+                : [];
+        }
+
+        return $parsed[$ref];
+    }
+
+    /**
+     * Whether any of the given blocks (including inner blocks and synced
+     * patterns) is an EmbedPress block.
+     *
+     * @param array $blocks Parsed blocks.
+     * @return bool
+     */
+    private static function blocks_have_embedpress_block($blocks, $patterns = [])
+    {
+        foreach ($blocks as $block) {
+            if (strpos((string) ($block['blockName'] ?? ''), 'embedpress/') === 0) {
+                return true;
+            }
+            if (!empty($block['innerBlocks']) && self::blocks_have_embedpress_block($block['innerBlocks'], $patterns)) {
+                return true;
+            }
+            $synced = self::get_synced_pattern_blocks($block, $patterns);
+            if ($synced && self::blocks_have_embedpress_block($synced, $patterns + [(int) $block['attrs']['ref'] => true])) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Enqueue the PDF lightbox script and style from a renderer.
+     *
+     * Page-level detection only reads the main post's content, so an embed
+     * that reaches the page another way (a block widget, a template part, an
+     * Elementor template) would render a thumbnail that does nothing. Both
+     * handles are registered on every front-end request and the script goes
+     * in the footer, so enqueuing them while the content renders still works.
+     */
+    public static function enqueue_pdf_lightbox_assets()
+    {
+        if (wp_script_is('embedpress-pdf-lightbox', 'registered')) {
+            wp_enqueue_script('embedpress-pdf-lightbox');
+        }
+        if (wp_style_is('embedpress-pdf-lightbox-css', 'registered')) {
+            wp_enqueue_style('embedpress-pdf-lightbox-css');
+        }
     }
 
     /**

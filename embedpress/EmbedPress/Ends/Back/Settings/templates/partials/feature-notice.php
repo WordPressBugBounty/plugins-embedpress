@@ -19,7 +19,7 @@ if ($is_feature_notice_dismissed) {
 }
 
 $analytics_url = admin_url('admin.php?page=embedpress-analytics');
-$learn_more_url = 'https://embedpress.com/docs/analytics-dashboard/';
+$learn_more_url = 'https://embedpress.com/docs/analyze-embedded-analytics-in-wordpress/';
 $nonce = wp_create_nonce('embedpress_feature_notice_nonce');
 ?>
 

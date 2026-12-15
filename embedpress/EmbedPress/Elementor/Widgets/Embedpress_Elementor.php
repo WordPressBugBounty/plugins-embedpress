@@ -5082,6 +5082,9 @@ class Embedpress_Elementor extends Widget_Base
 			} else {
 				$playerOptions['rel'] = false;
 			}
+			if (isset($settings['embedpress_pro_youtube_mute']) && 'yes' === $settings['embedpress_pro_youtube_mute']) {
+				$playerOptions['mute'] = true;
+			}
 
 			//vimeo options
 			if (!empty($settings['embedpress_pro_vimeo_start_time'])) {

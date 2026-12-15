@@ -9,7 +9,7 @@
     <a href="#" class="site__logo"><img src="<?php echo EMBEDPRESS_URL_ASSETS; ?>images/logo.svg" alt=""></a>
     <p><?php echo esc_html__('Embed content instantly. No code needed. Trusted by 100,000+ sites.', 'embedpress'); ?></p>
     <div class="embedpress-version-wrapper">
-        <?php if ($pro_active) : ?>
+        <?php if ($pro_active || !empty($pro_installed)) : ?>
             <a target="_blank" href="<?php echo esc_url('https://www.facebook.com/groups/wpdeveloper.net/'); ?>" class="comunity-link"><?php echo esc_html__('Join Our Community', 'embedpress'); ?></a>
         <?php else : ?>
             <a href="<?php echo esc_url('https://wpdeveloper.com/in/upgrade-embedpress'); ?>" target="_blank" class="upgrade-link">

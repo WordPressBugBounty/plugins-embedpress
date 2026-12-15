@@ -140,6 +140,9 @@ class CoreLegacy
         \EmbedPress\Includes\Classes\GoogleReviewsAdminPage::register();
         new \EmbedPress\Includes\Classes\GoogleReviewsApify();
         new \EmbedPress\Includes\Classes\GoogleReviewsManaged();
+        // Background refresh of stored places past their cache TTL. Without it
+        // the event is scheduled on Classic Editor sites but never runs.
+        add_action(\EmbedPress\Includes\Classes\GoogleReviewsRenderer::REFRESH_HOOK, [\EmbedPress\Includes\Classes\GoogleReviewsRenderer::class, 'run_scheduled_refresh'], 10, 1);
 
         if (is_admin()) {
             new EmbedpressSettings();
@@ -337,7 +340,8 @@ class CoreLegacy
                 'embedpress') . '">' . __('Settings', 'embedpress') . '</a>';
 
         array_unshift($links, $settingsLink);
-	    if ( !apply_filters('embedpress/is_allow_rander', false) ) {
+	    // No "Go Pro" for Pro owners, even while the license is paused.
+	    if ( !apply_filters('embedpress/is_allow_rander', false) && !defined('EMBEDPRESS_SL_ITEM_SLUG') ) {
 		    $links[] = '<a href="https://wpdeveloper.com/in/upgrade-embedpress" target="_blank" class="embedpress-go-pro-action" style="color: green">'.__('Go Pro', 'embedpress').'</a>';
 	    }
 	    return $links;

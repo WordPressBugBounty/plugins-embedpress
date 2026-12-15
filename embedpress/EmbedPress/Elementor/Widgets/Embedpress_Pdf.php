@@ -534,7 +534,7 @@ class Embedpress_Pdf extends Widget_Base
 					'unit' => 'px',
 				],
 				'selectors' => [
-                    '{{WRAPPER}} .embedpress-document-embed iframe, , {{WRAPPER}} .ep-share-position-bottom .ep-embed-content-wraper'               => 'width: {{SIZE}}{{UNIT}}!important; max-width: {{SIZE}}{{UNIT}}!important',
+                    '{{WRAPPER}} .embedpress-document-embed iframe, {{WRAPPER}} .ep-share-position-bottom .ep-embed-content-wraper'               => 'width: {{SIZE}}{{UNIT}}!important; max-width: {{SIZE}}{{UNIT}}!important',
                     // '{{WRAPPER}} .embedpress-document-embed' => 'width: {{SIZE}}{{UNIT}}; max-width: 100%',
                     // '{{WRAPPER}} .embedpress-document-embed .pdfobject-container' => 'width: {{SIZE}}{{UNIT}} !important; max-width: 100%',
                 ],
@@ -1137,6 +1137,7 @@ class Embedpress_Pdf extends Widget_Base
 
     private function render_lightbox_thumbnail($url, $settings, $client_id)
     {
+        \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
         $viewerStyle = $settings['embedpress_pdf_viewer_style'] ?? 'modern';
         $maxWidth = $settings['embedpress_elementor_document_width']['size'] . $settings['embedpress_elementor_document_width']['unit'];
         $customThumb = !empty($settings['embedpress_pdf_lightbox_thumbnail']['url']) ? $settings['embedpress_pdf_lightbox_thumbnail']['url'] : '';
@@ -1199,6 +1200,7 @@ class Embedpress_Pdf extends Widget_Base
 
     private function render_trigger_element($url, $settings, $client_id, $mode)
     {
+        \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
         $viewerStyle = $settings['embedpress_pdf_viewer_style'] ?? 'modern';
         $triggerText = Helper::get_pdf_trigger_text($settings['embedpress_pdf_trigger_text'] ?? '');
 
@@ -1319,11 +1321,12 @@ class Embedpress_Pdf extends Widget_Base
             $urlParamData['customColor'] = $custom_color;
         }
 
+        // http_build_query() percent-encodes every value, so the query is plain ASCII and needs no mbstring.
         if($settings['embedpress_pdf_viewer_style'] == 'flip-book'){
-            return "&key=" . base64_encode(mb_convert_encoding(http_build_query($urlParamData), "UTF-8"));
+            return "&key=" . base64_encode(http_build_query($urlParamData));
         }
 
-        return "#key=" . base64_encode(mb_convert_encoding(http_build_query($urlParamData), "UTF-8"));
+        return "#key=" . base64_encode(http_build_query($urlParamData));
 
     }
 

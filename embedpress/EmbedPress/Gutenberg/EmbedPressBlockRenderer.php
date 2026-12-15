@@ -893,6 +893,7 @@ class EmbedPressBlockRenderer
      */
     private static function render_pdf_lightbox_thumbnail($attributes, $client_id)
     {
+        \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
         $href = $attributes['href'];
         $viewerStyle = $attributes['viewerStyle'] ?? 'modern';
         $unitoption = ($attributes['unitoption'] ?? 'px') === '%' ? '%' : 'px';
@@ -968,6 +969,7 @@ class EmbedPressBlockRenderer
      */
     private static function render_pdf_trigger($attributes, $client_id, $mode)
     {
+        \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
         $href = $attributes['href'];
         $viewerStyle = $attributes['viewerStyle'] ?? 'modern';
         $triggerText = Helper::get_pdf_trigger_text($attributes['triggerText'] ?? '');
@@ -1113,12 +1115,13 @@ class EmbedPressBlockRenderer
             $urlParamData['customColor'] = !empty($attributes['customColor']) ? $attributes['customColor'] : '#403A81';
         }
 
+        // http_build_query() percent-encodes every value, so the query is plain ASCII and needs no mbstring.
         // Handle flip-book viewer style
         if (isset($attributes['viewerStyle']) && $attributes['viewerStyle'] === 'flip-book') {
-            return "&key=" . base64_encode(mb_convert_encoding(http_build_query($urlParamData), 'UTF-8'));
+            return "&key=" . base64_encode(http_build_query($urlParamData));
         }
 
-        return "#key=" . base64_encode(mb_convert_encoding(http_build_query($urlParamData), 'UTF-8'));
+        return "#key=" . base64_encode(http_build_query($urlParamData));
     }
 
     /**

@@ -13,6 +13,14 @@ class GoogleReviewsRenderer
     const CACHE_PREFIX   = 'embedpress_gr_';
     const OPT_API_KEY    = 'embedpress_google_reviews_api_key';
     const OPT_CACHE_TTL  = 'embedpress_google_reviews_cache_ttl';
+
+    // Background refresh of a place whose stored reviews are older than the
+    // cache TTL (see maybe_schedule_refresh()).
+    const REFRESH_HOOK = 'embedpress_gr_refresh_place';
+
+    // Site-local timestamp set by "Clear reviews cache": places fetched
+    // before it count as stale whatever the TTL.
+    const OPT_STALE_BEFORE = 'embedpress_gr_stale_before';
     const OPT_API_MODE   = 'embedpress_google_reviews_api_mode';
     const OPT_RECENT     = 'embedpress_google_reviews_recent';
     const OPT_SAVED      = 'embedpress_google_reviews_saved';
@@ -445,11 +453,18 @@ class GoogleReviewsRenderer
                      * here to add per-card chrome (e.g. a Google logo, owner
                      * response, "verified" badge).
                      *
+                     * The returned HTML has `[` / `]` encoded as `&#091;` /
+                     * `&#093;` (#487), so a shortcode added through this
+                     * filter is printed as text and does not run. Render it
+                     * yourself (do_shortcode()) before returning the HTML.
+                     *
                      * @param string $card_html Rendered card HTML.
                      * @param array  $review    The review data.
                      * @param array  $args      Render args.
                      */
-                    echo apply_filters('embedpress/google_reviews/review_card', self::render_review($review, $args), $review, $args);
+                    // Brackets encoded after the filter so filter-added markup
+                    // (e.g. Pro's photo strip) can't carry a shortcode either (#487).
+                    echo Helper::no_shortcodes(apply_filters('embedpress/google_reviews/review_card', self::render_review($review, $args), $review, $args));
                     ?>
                 <?php endforeach; ?>
             </div>
@@ -604,7 +619,7 @@ class GoogleReviewsRenderer
 
         $html = '';
         foreach ($slice as $review) {
-            $html .= apply_filters('embedpress/google_reviews/review_card', self::render_review($review, $args), $review, $args);
+            $html .= Helper::no_shortcodes(apply_filters('embedpress/google_reviews/review_card', self::render_review($review, $args), $review, $args));
         }
 
         $next_offset = $offset + count($slice);
@@ -691,7 +706,26 @@ class GoogleReviewsRenderer
             }
         }
 
-        if (!$job_active && (!$row || empty($row['last_fetched_at']))) {
+        // The first fetch adds the place to the site-wide library and starts a
+        // paid scrape, so it follows the same rule as POST /google-reviews/places
+        // (can_manage). Anyone else rendering a place that isn't in the store yet
+        // (a Contributor's draft preview, an Author's /preview call, a visitor on
+        // a published page) gets the "not fetched yet" state; an administrator's
+        // editor render or a Refetch from the settings page fills it in.
+        $can_auto_fetch = (bool) apply_filters(
+            'embedpress/google_reviews/can_auto_fetch',
+            GoogleReviewsRestController::can_manage(),
+            $place_id
+        );
+
+        // A failed first fetch leaves last_fetched_at empty, which would read as
+        // "never fetched" and start a new (paid) fetch on every page view. After
+        // a failure, wait out a backoff window before the render tries again;
+        // the settings page Refetch is not affected.
+        $fail_key   = 'embedpress_gr_fail_' . md5($place_id);
+        $in_backoff = false !== get_transient($fail_key);
+
+        if (!$job_active && !$in_backoff && (!$row || empty($row['last_fetched_at'])) && $can_auto_fetch) {
             // First render of a freshly-selected place: do a CHEAP, BOUNDED
             // preview fetch (≤5) only. The expensive "fetch all" (Apify run /
             // background job, up to the ceiling) must be an explicit, opted-in
@@ -699,14 +733,25 @@ class GoogleReviewsRenderer
             // automatic side effect of dropping the block on a page. The `auto`
             // flag tells fetch_into_store to stay on the cheap path.
             $fetched = self::fetch_into_store($place_id, array_merge($args, ['auto' => true]));
+            $row = GoogleReviewsStore::get($place_id);
+            if (is_wp_error($fetched) || ($row && ($row['fetch_status'] ?? '') === GoogleReviewsStore::STATUS_FAILED)) {
+                set_transient(
+                    $fail_key,
+                    1,
+                    (int) apply_filters('embedpress/google_reviews/failed_fetch_backoff', HOUR_IN_SECONDS, $place_id)
+                );
+            }
             if (is_wp_error($fetched)) {
                 return $fetched;
             }
-            $row = GoogleReviewsStore::get($place_id);
         }
 
         if (!$row) {
             return ['reviews' => [], 'meta' => [], 'fetch_status' => GoogleReviewsStore::STATUS_IDLE];
+        }
+
+        if (!$job_active && !empty($row['last_fetched_at'])) {
+            self::maybe_schedule_refresh($place_id, $row, $args);
         }
 
         return [
@@ -896,10 +941,10 @@ class GoogleReviewsRenderer
             <div class="ep-gr-summary-head">
                 <div class="ep-gr-summary-place">
                     <?php if ($name !== '' && $show_name) : ?>
-                        <div class="ep-gr-summary-name"><?php echo esc_html($name); ?></div>
+                        <div class="ep-gr-summary-name"><?php echo Helper::esc_html_no_shortcodes((string) $name); ?></div>
                     <?php endif; ?>
                     <?php if ($address !== '' && $show_name) : ?>
-                        <div class="ep-gr-summary-address"><?php echo esc_html($address); ?></div>
+                        <div class="ep-gr-summary-address"><?php echo Helper::esc_html_no_shortcodes($address); ?></div>
                     <?php endif; ?>
                 </div>
                 <?php if (!empty($args['place_id']) && $show_write) : ?>
@@ -960,14 +1005,14 @@ class GoogleReviewsRenderer
                     <?php /* Initials placeholder sits underneath; the photo overlays it
                              and, if it fails to load, removes itself so the initials show. */ ?>
                     <span class="ep-gr-avatar ep-gr-avatar--placeholder" aria-hidden="true">
-                        <?php echo esc_html(self::initials($author)); ?>
+                        <?php echo Helper::esc_html_no_shortcodes(self::initials($author)); ?>
                         <?php if ($photo) : ?>
                             <img class="ep-gr-avatar-img" src="<?php echo esc_url($photo); ?>" alt="" loading="lazy" width="40" height="40" referrerpolicy="no-referrer" onerror="this.remove()" />
                         <?php endif; ?>
                     </span>
                 <?php endif; ?>
                 <div class="ep-gr-meta">
-                    <div class="ep-gr-author"><?php echo esc_html($author); ?></div>
+                    <div class="ep-gr-author"><?php echo Helper::esc_html_no_shortcodes((string) $author); ?></div>
                     <?php if ($is_local_guide || $rev_count > 0) : ?>
                         <div class="ep-gr-reviewer-meta">
                             <?php if ($is_local_guide) : ?>
@@ -1001,7 +1046,7 @@ class GoogleReviewsRenderer
                     <?php endif; ?>
                     <?php if ($args['show_date'] && ($relative !== '' || $time)) : ?>
                         <time class="ep-gr-date"<?php echo $time ? ' datetime="' . esc_attr(gmdate('c', $time)) . '"' : ''; ?>><?php
-                            echo esc_html($relative !== '' ? $relative : date_i18n(get_option('date_format'), $time));
+                            echo Helper::esc_html_no_shortcodes($relative !== '' ? $relative : date_i18n(get_option('date_format'), $time));
                         ?></time>
                     <?php endif; ?>
                 </div>
@@ -1009,7 +1054,7 @@ class GoogleReviewsRenderer
 
             <?php if ($text) : ?>
                 <div class="ep-gr-body">
-                    <div class="ep-gr-text"><?php echo esc_html($text); ?></div>
+                    <div class="ep-gr-text"><?php echo Helper::esc_html_no_shortcodes((string) $text); ?></div>
                     <?php /* JS reveals this only when the text actually overflows the clamp. */ ?>
                     <button type="button" class="ep-gr-readmore" hidden aria-expanded="false">
                         <span class="ep-gr-readmore-more"><?php esc_html_e('Read more', 'embedpress'); ?></span>
@@ -1036,7 +1081,8 @@ class GoogleReviewsRenderer
             <?php if ($owner_resp !== '') : ?>
                 <div class="ep-gr-owner">
                     <div class="ep-gr-owner-head"><?php esc_html_e('Response from the owner', 'embedpress'); ?></div>
-                    <div class="ep-gr-owner-text"><?php echo wp_kses(nl2br(esc_html($owner_resp)), ['br' => []]); ?></div>
+                    <?php /* Brackets encoded after wp_kses(): kses normalises `&#091;` to `&#91;`, which core's do_shortcode turns back into `[` (#487). */ ?>
+                    <div class="ep-gr-owner-text"><?php echo Helper::no_shortcodes(wp_kses(nl2br(esc_html($owner_resp)), ['br' => []])); ?></div>
                 </div>
             <?php endif; ?>
 
@@ -1199,6 +1245,13 @@ class GoogleReviewsRenderer
             return $html;
         }
 
+        // The <script> sits in post content too, so core's do_shortcode would
+        // run a shortcode in a review/business name or body here (#487).
+        $json = Helper::json_no_shortcodes($json);
+        if ($json === '') {
+            return $html;
+        }
+
         return $html . '<script type="application/ld+json" class="ep-gr-schema">' . $json . '</script>';
     }
 
@@ -1236,8 +1289,9 @@ class GoogleReviewsRenderer
                 });
                 break;
             case 'newest':
-                usort($reviews, function ($a, $b) {
-                    return (int) ($b['time'] ?? 0) <=> (int) ($a['time'] ?? 0);
+                $now = time();
+                usort($reviews, function ($a, $b) use ($now) {
+                    return self::review_sort_time($b, $now) <=> self::review_sort_time($a, $now);
                 });
                 break;
             case 'relevant':
@@ -1247,6 +1301,43 @@ class GoogleReviewsRenderer
         }
 
         return $reviews;
+    }
+
+    /**
+     * Timestamp used to sort a review by date. Reviews from the EmbedPress
+     * API carry no absolute `time`, only Google's relative label ("3 months
+     * ago", "Edited a year ago"), so fall back to an approximate timestamp
+     * from that label. Only used for ordering: it is not stored, because the
+     * dedupe fingerprint includes `time` and the label drifts between fetches.
+     *
+     * @param array $review A stored review.
+     * @param int   $now    Reference time for relative labels.
+     * @return int
+     */
+    public static function review_sort_time(array $review, int $now): int
+    {
+        $time = (int) ($review['time'] ?? 0);
+        if ($time > 0) {
+            return $time;
+        }
+
+        $label = strtolower(trim((string) ($review['relative_time'] ?? '')));
+        if ($label === '' || !preg_match('/^(?:edited\s+)?(a|an|one|\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago$/', $label, $m)) {
+            return 0;
+        }
+
+        $count = ctype_digit($m[1]) ? (int) $m[1] : 1;
+        $units = [
+            'second' => 1,
+            'minute' => MINUTE_IN_SECONDS,
+            'hour'   => HOUR_IN_SECONDS,
+            'day'    => DAY_IN_SECONDS,
+            'week'   => WEEK_IN_SECONDS,
+            'month'  => MONTH_IN_SECONDS,
+            'year'   => YEAR_IN_SECONDS,
+        ];
+
+        return max(1, $now - $count * $units[$m[2]]);
     }
 
     private static function render_empty(): string
@@ -2287,6 +2378,113 @@ class GoogleReviewsRenderer
     {
         $ttl = (int) get_option(self::OPT_CACHE_TTL, 6 * HOUR_IN_SECONDS);
         return $ttl > 0 ? $ttl : 6 * HOUR_IN_SECONDS;
+    }
+
+    /**
+     * When a place's stored reviews are older than the cache TTL (the
+     * "Cache reviews for" setting, or the block/widget override through the
+     * embedpress/google_reviews/cache_ttl filter), or older than the last
+     * "Clear reviews cache", schedule one background refetch and keep
+     * rendering the stored set. A per-place lock allows at most one
+     * scheduled refresh per TTL window, whatever the outcome of the fetch.
+     */
+    private static function maybe_schedule_refresh(string $place_id, array $row, array $args): void
+    {
+        $ttl = (int) apply_filters('embedpress/google_reviews/cache_ttl', self::get_cache_ttl(), $place_id, $args);
+        if ($ttl <= 0) {
+            $ttl = self::get_cache_ttl();
+        }
+
+        // last_fetched_at is stored in site-local time (current_time('mysql')).
+        $fetched_at   = strtotime((string) $row['last_fetched_at']);
+        $now_local    = (int) current_time('timestamp');
+        $stale_before = (int) get_option(self::OPT_STALE_BEFORE, 0);
+        $is_stale     = $fetched_at && (($now_local - $fetched_at) >= $ttl || $fetched_at < $stale_before);
+        if (!$is_stale) {
+            return;
+        }
+
+        $lock = self::CACHE_PREFIX . 'refresh_' . md5($place_id);
+        if (false !== get_transient($lock) || wp_next_scheduled(self::REFRESH_HOOK, [$place_id])) {
+            return;
+        }
+
+        set_transient($lock, 1, max(MINUTE_IN_SECONDS, $ttl));
+        wp_schedule_single_event(time(), self::REFRESH_HOOK, [$place_id]);
+    }
+
+    /**
+     * Cron callback for REFRESH_HOOK: refetch one stored place the same way
+     * the settings page Refetch (quick mode) does.
+     */
+    public static function run_scheduled_refresh($place_id): void
+    {
+        $place_id = trim((string) $place_id);
+        if ($place_id === '' || !GoogleReviewsStore::exists($place_id)) {
+            return;
+        }
+
+        $row = GoogleReviewsStore::get($place_id);
+        if ($row && in_array($row['fetch_status'] ?? '', [GoogleReviewsStore::STATUS_RUNNING, GoogleReviewsStore::STATUS_QUEUED], true)) {
+            return;
+        }
+
+        self::refetch_place($place_id, [
+            'fetch_max'    => 0,
+            'sort'         => 'newest',
+            'places'       => [],
+            'incremental'  => true,
+            // Past its TTL: ask for fresh data, not the proxy's cached copy.
+            'user_refetch' => true,
+        ]);
+    }
+
+    /**
+     * Refetch a stored place through the active provider: a background job
+     * for Apify / the EmbedPress API, or a synchronous fetch with a Google
+     * key. Shared by the settings page Refetch and the scheduled refresh.
+     *
+     * @return true|\WP_Error
+     */
+    public static function refetch_place(string $place_id, array $job_args)
+    {
+        $provider  = self::get_search_provider();
+        $fetch_all = in_array($provider, ['apify', 'managed'], true);
+        $job_args['fetch_all'] = $fetch_all;
+
+        $started = $fetch_all
+            ? (bool) apply_filters('embedpress/google_reviews/start_fetch_job', false, $place_id, $job_args)
+            : false;
+
+        if (!$started) {
+            $fetched = self::fetch_into_store($place_id, $job_args);
+            if (is_wp_error($fetched)) {
+                return $fetched;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * "Clear reviews cache": mark every stored place stale so its next view
+     * schedules a refresh, and drop the Google Reviews transients (search
+     * results, place counts, refresh locks). Returns how many stored reviews
+     * will be refreshed.
+     */
+    public static function mark_all_stale(): int
+    {
+        update_option(self::OPT_STALE_BEFORE, (int) current_time('timestamp'), false);
+        self::clear_cache();
+
+        $reviews = 0;
+        foreach (GoogleReviewsStore::all() as $place) {
+            $reviews += (int) ($place['review_count'] ?? 0);
+            // clear_cache() deletes rows by SQL, which misses transients held
+            // in a persistent object cache, so drop each refresh lock by name.
+            delete_transient(self::CACHE_PREFIX . 'refresh_' . md5((string) $place['place_id']));
+        }
+        return $reviews;
     }
 
     /**

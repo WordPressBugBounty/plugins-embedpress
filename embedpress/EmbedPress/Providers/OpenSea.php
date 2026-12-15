@@ -16,6 +16,7 @@ namespace EmbedPress\Providers;
 use Embera\Provider\ProviderAdapter;
 use Embera\Provider\ProviderInterface;
 use Embera\Url;
+use EmbedPress\Includes\Classes\Helper;
 
 /**
  * opensea.io Provider
@@ -659,7 +660,7 @@ class OpenSea extends ProviderAdapter implements ProviderInterface {
         else{
             $img_thumb = '<img
             src="'.esc_url($image_url).'"
-            alt="'.esc_attr($name).'">';
+            alt="'.Helper::esc_attr_no_shortcodes($name).'">';
         }
 
         $created_by = $item['created_by'];
@@ -731,16 +732,16 @@ class OpenSea extends ProviderAdapter implements ProviderInterface {
             $creator = '<div class="ep_nft_owner_wrapper">
                 <div class="ep_nft_creator">';
             if(!empty($creator_img_url)) {
-                $creator .= '<img src="'.esc_url($creator_img_url).'" alt="'.esc_attr($created_by).'">';
+                $creator .= '<img src="'.esc_url($creator_img_url).'" alt="'.Helper::esc_attr_no_shortcodes($created_by).'">';
             }
             $creator .= '<span '.$this->createStye('creatorColor', 'creatorFontsize', '').'>'.esc_html($prefix_creator).' <a target="_blank"
-                        href="'.esc_url($item['creator_url']).'" '.$this->createStye('creatorLinkColor', 'creatorLinkFontsize', '').'>'.esc_html($created_by).'</a></span>
+                        href="'.esc_url($item['creator_url']).'" '.$this->createStye('creatorLinkColor', 'creatorLinkFontsize', '').'>'.Helper::esc_html_no_shortcodes($created_by).'</a></span>
                 </div>
             </div>';
         endif;
         
         if(($params['nfttitle'] == 'yes') || ($params['nfttitle'] == 'true')):
-            $title = ' <h3 class="ep_nft_title" '.$this->createStye('titleColor', 'titleFontsize', '').'>'.esc_html($name).'</h3>';
+            $title = ' <h3 class="ep_nft_title" '.$this->createStye('titleColor', 'titleFontsize', '').'>'.Helper::esc_html_no_shortcodes($name).'</h3>';
         endif;
 
         if(($params['nftbutton'] == 'yes') || ($params['nftbutton'] == 'true')):
@@ -863,7 +864,7 @@ class OpenSea extends ProviderAdapter implements ProviderInterface {
         else{
             $img_thumb = '<img
             src="'.esc_url($image_url).'"
-            alt="'.esc_attr($name).'">';
+            alt="'.Helper::esc_attr_no_shortcodes($name).'">';
         }
 
         $created_by = isset($item['created_by']) ? $item['created_by'] : '';
@@ -962,7 +963,7 @@ class OpenSea extends ProviderAdapter implements ProviderInterface {
 
         if(isset($item['collectionname']) && ($params['collectionname'] == 'yes' || $params['collectionname'] == 'true') && !empty($params['collectionname'])){
             $collectionname = '<a class="CollectionLink--link" target="_blank" href="'.esc_url('https://opensea.io/collection/'.$item['collection_slug']).'" '.$this->createStye('collectionNameColor', 'collectionNameFZ', '').'><span
-            class="CollectionLink--name">'.esc_html($item['collectionname']).$is_verified.'</span></a>';
+            class="CollectionLink--name">'.Helper::esc_html_no_shortcodes($item['collectionname']).$is_verified.'</span></a>';
         }
 
         if(!empty($nft_current_price) &&  (($nft_current_price > 0) && (($params['nftprice'] == 'yes') || ($params['nftprice'] == 'true')))){
@@ -991,16 +992,16 @@ class OpenSea extends ProviderAdapter implements ProviderInterface {
             $creator = '<div class="ep_nft_owner_wrapper">
                 <div class="ep_nft_creator">';
             if(!empty($creator_img_url)) {
-                $creator .= '<img src="'.esc_url($creator_img_url).'" alt="'.esc_attr($created_by).'">';
+                $creator .= '<img src="'.esc_url($creator_img_url).'" alt="'.Helper::esc_attr_no_shortcodes($created_by).'">';
             }
             $creator .= '<span '.$this->createStye('creatorColor', 'creatorFontsize', '').'>'.esc_html($prefix_creator).' <a target="_blank"
-                        href="'.esc_url($item['creator_url']).'" '.$this->createStye('creatorLinkColor', 'creatorLinkFontsize', '').'>'.esc_html($created_by).'</a></span>
+                        href="'.esc_url($item['creator_url']).'" '.$this->createStye('creatorLinkColor', 'creatorLinkFontsize', '').'>'.Helper::esc_html_no_shortcodes($created_by).'</a></span>
                 </div>
             </div>';
         endif;
 
         if(($params['nfttitle'] == 'yes') || ($params['nfttitle'] == 'true')):
-            $title = ' <h3 class="ep_nft_title" '.$this->createStye('titleColor', 'titleFontsize', '').'>'.esc_html($name).'</h3>';
+            $title = ' <h3 class="ep_nft_title" '.$this->createStye('titleColor', 'titleFontsize', '').'>'.Helper::esc_html_no_shortcodes($name).'</h3>';
         endif;
 
         $detailsbtn = '';

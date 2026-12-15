@@ -14,4 +14,12 @@
             </fields>
         </widget>
     </elementor-widgets>
+    <shortcodes>
+        <shortcode>
+            <tag ignore-content="1">embedpress_pdf</tag>
+            <attributes>
+                <attribute>trigger_text</attribute>
+            </attributes>
+        </shortcode>
+    </shortcodes>
 </wpml-config>

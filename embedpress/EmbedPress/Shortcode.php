@@ -1449,10 +1449,21 @@ KAMAL;
     public static function getParamData($attributes)
     {
 
+        // WordPress lowercases shortcode attribute names, so `lazyLoad="true"`
+        // arrives as `lazyload`. Accept that, the snake_case `lazy_load` used by
+        // the other attributes, and the camelCase key for direct callers.
+        $lazy_load = 'false';
+        foreach (['lazy_load', 'lazyload', 'lazyLoad'] as $lazy_key) {
+            if (isset($attributes[$lazy_key])) {
+                $lazy_load = esc_attr($attributes[$lazy_key]);
+                break;
+            }
+        }
+
         $urlParamData = array(
             'themeMode' => isset($attributes['theme_mode']) ? esc_attr($attributes['theme_mode']) : 'default',
             'toolbar' => 'true',
-            'lazyLoad' => isset($attributes['lazyLoad']) ? esc_attr($attributes['lazyLoad']) : 'false',
+            'lazyLoad' => $lazy_load,
             'position' => isset($attributes['toolbar_position']) ? esc_attr($attributes['toolbar_position']) : 'top',
             'presentation' => isset($attributes['presentation']) ? esc_attr($attributes['presentation']) : 'true',
             'download' => 'true',
@@ -1643,6 +1654,7 @@ KAMAL;
                 $viewer_params = $matches[1];
             }
             $trigger_text = Helper::get_pdf_trigger_text($attributes['trigger_text'] ?? '');
+            \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
             ?>
             <div class="embedpress-document-embed ep-doc-<?php echo esc_attr(md5($id)); ?>">
                 <div class="ep-pdf-thumbnail-wrap"
@@ -1670,6 +1682,7 @@ KAMAL;
             // Server-resolved poster: avoids making every visitor download the
             // whole PDF just to render a preview canvas (FB #84167).
             $pdf_poster = Helper::get_pdf_poster_url($url);
+            \EmbedPress\Core\AssetManager::enqueue_pdf_lightbox_assets();
             ?>
             <div class="embedpress-document-embed ep-doc-<?php echo esc_attr(md5($id)); ?>" style="max-width: <?php echo esc_attr($max_width); ?>;">
                 <div class="ep-pdf-thumbnail-card">

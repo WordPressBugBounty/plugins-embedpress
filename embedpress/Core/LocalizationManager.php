@@ -201,7 +201,7 @@ class LocalizationManager
             'documentCta' => $documents_cta_options,
             'pdfRenderer' => Helper::get_pdf_renderer(),
             'flipbookRenderer' => Helper::get_flipbook_renderer(),
-            'isProPluginActive' => defined('EMBEDPRESS_SL_ITEM_SLUG'),
+            'isProPluginActive' => \EmbedPress\Includes\Classes\Helper::is_pro_active(),
             // Google Reviews: when the hosted EmbedPress API (managed proxy) is
             // connected, a place can hold far more than Google's 5-review API
             // cap, so the "Reviews per page" ceiling lifts to 50. (Drives the
@@ -270,7 +270,7 @@ class LocalizationManager
             'document_cta' => $documents_cta_options,
             'pdf_renderer' => Helper::get_pdf_renderer(),
             'flipbook_renderer' => Helper::get_flipbook_renderer(),
-            'is_pro_plugin_active' => defined('EMBEDPRESS_SL_ITEM_SLUG'),
+            'is_pro_plugin_active' => \EmbedPress\Includes\Classes\Helper::is_pro_active(),
             'ajaxurl' => admin_url('admin-ajax.php'),
             'source_nonce' => wp_create_nonce('source_nonce_embedpress'),
             'can_upload_media' => current_user_can('upload_files'),
@@ -303,7 +303,7 @@ class LocalizationManager
 
         $localization_data = [
             'ajaxurl' => admin_url('admin-ajax.php'),
-            'isProPluginActive' => defined('EMBEDPRESS_SL_ITEM_SLUG'),
+            'isProPluginActive' => \EmbedPress\Includes\Classes\Helper::is_pro_active(),
             'nonce' => wp_create_nonce('ep_nonce'),
             'rest_url' => esc_url_raw(rest_url()),
             'rest_nonce' => wp_create_nonce('wp_rest'),

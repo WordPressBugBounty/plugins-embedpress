@@ -59,6 +59,12 @@ class MilestoneNotification
             return;
         }
 
+        // The popup shows site analytics and its dismissal is site-wide, so it
+        // is only for users who manage the plugin.
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
         // Never show two EmbedPress announcements at once: when the "What's
         // New" feature-preview modal is queued for this release it owns the
         // dashboard, so suppress the milestone entirely (assets + markup).
@@ -144,6 +150,10 @@ class MilestoneNotification
             return;
         }
 
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
         // Never show two EmbedPress announcements at once: the "What's New"
         // feature-preview modal takes precedence on the dashboard, so bail if
         // it's queued for this release (mirrors FeatureNoticeManager's tooltip
@@ -223,22 +233,28 @@ class MilestoneNotification
 <?php
     }
 
-    /**
-     * Get milestone data
-     * Fetches real analytics data from the database to show user's embed performance
-     */
-    private function get_milestone_data()
-    {
-        // Get Analytics Manager instance
-        $analytics_manager = \EmbedPress\Includes\Classes\Analytics\Analytics_Manager::get_instance();
+    /** @var array|null Totals for this request, see get_totals(). */
+    private $totals = null;
 
-        // Get real analytics data
+    /**
+     * Total embeds, views, unique viewers and impressions.
+     *
+     * @return int[]
+     */
+    private function get_totals()
+    {
+        if ($this->totals !== null) {
+            return $this->totals;
+        }
+
         $total_embeds = 0;
         $total_views = 0;
         $total_unique_viewers = 0;
         $total_impressions = 0;
 
         try {
+            $analytics_manager = \EmbedPress\Includes\Classes\Analytics\Analytics_Manager::get_instance();
+
             // Get content count by type
             $content_by_type = $analytics_manager->get_total_content_by_type();
             $total_embeds = isset($content_by_type['total']) ? $content_by_type['total'] : 0;
@@ -252,6 +268,20 @@ class MilestoneNotification
             // Fallback to default values if there's an error
             error_log('EmbedPress Milestone: Error fetching analytics data - ' . $e->getMessage());
         }
+
+        $this->totals = [$total_embeds, $total_views, $total_unique_viewers, $total_impressions];
+        return $this->totals;
+    }
+
+    /**
+     * Get milestone data
+     * Fetches real analytics data from the database to show user's embed performance
+     */
+    private function get_milestone_data()
+    {
+        // The same four aggregates feed both the "should show" check and the
+        // popup itself, so they are computed once per request.
+        list($total_embeds, $total_views, $total_unique_viewers, $total_impressions) = $this->get_totals();
 
         // Format numbers for display
         $embeds_formatted = $this->format_number($total_embeds);
@@ -412,29 +442,9 @@ class MilestoneNotification
             return false;
         }
 
-        // Get Analytics Manager instance
-        $analytics_manager = \EmbedPress\Includes\Classes\Analytics\Analytics_Manager::get_instance();
-
-        // Get real analytics data
-        $total_embeds = 0;
-        $total_views = 0;
-        $total_unique_viewers = 0;
-        $total_impressions = 0;
-
-        try {
-            // Get content count by type
-            $content_by_type = $analytics_manager->get_total_content_by_type();
-            $total_embeds = isset($content_by_type['total']) ? $content_by_type['total'] : 0;
-
-            // Get total views, impressions, and unique viewers from Data_Collector
-            $data_collector = new \EmbedPress\Includes\Classes\Analytics\Data_Collector();
-            $total_views = $data_collector->get_total_views();
-            $total_impressions = $data_collector->get_total_impressions();
-            $total_unique_viewers = $data_collector->get_total_unique_viewers();
-        } catch (\Exception $e) {
-            error_log('EmbedPress Milestone: Error fetching analytics data - ' . $e->getMessage());
-            return false;
-        }
+        // The same four aggregates feed both the "should show" check and the
+        // popup itself, so they are computed once per request.
+        list($total_embeds, $total_views, $total_unique_viewers, $total_impressions) = $this->get_totals();
 
         // Calculate total interactions
         $total_interactions = $total_embeds + $total_views + $total_unique_viewers + $total_impressions;
@@ -502,6 +512,12 @@ class MilestoneNotification
         // Verify nonce
         if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'embedpress_milestone_nonce')) {
             wp_send_json_error('Invalid nonce');
+            return;
+        }
+
+        // Dismissing marks the milestone as seen for the whole site.
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(null, 403);
             return;
         }
 

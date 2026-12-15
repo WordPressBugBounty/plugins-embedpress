@@ -37,7 +37,7 @@ class Embedpress_Pdf_Gallery extends Widget_Base
             'ajaxUrl'      => admin_url('admin-ajax.php'),
             'nonce'        => wp_create_nonce('ep_pdf_gallery_nonce'),
             'assetsUrl'    => EMBEDPRESS_URL_ASSETS,
-            'isProActive'  => defined('EMBEDPRESS_SL_ITEM_SLUG') ? true : false,
+            'isProActive'  => \EmbedPress\Includes\Classes\Helper::is_pro_active(),
         ]);
     }
 

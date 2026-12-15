@@ -545,7 +545,10 @@
       url: pdfUrl,
       cMapPacked: true,
       disableFontFace: true,
-      isEvalSupported: true
+      // Never compile glyphs with `new Function` (CVE-2024-4367). viewer.html's
+      // pdfjsLib wrapper forces this too; keep it here so this file is safe on
+      // its own (e.g. after a PDF.js upgrade or if the wrapper is bypassed).
+      isEvalSupported: false
     }).promise;
     // Timeout: reject if document doesn't load within 30 seconds
     const timeout = new Promise((_, reject) =>

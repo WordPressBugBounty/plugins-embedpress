@@ -103,7 +103,7 @@ class Analytics
             'nonce' => wp_create_nonce('wp_rest'),
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'cacheNonce' => wp_create_nonce('embedpress_clear_cache'),
-            'isProActive' => defined('EMBEDPRESS_SL_ITEM_SLUG'),
+            'isProActive' => \EmbedPress\Includes\Classes\Helper::is_pro_active(),
             'currentUser' => wp_get_current_user()->ID,
             'siteUrl' => site_url(),
             'trackingEnabled' => (bool) $tracking_enabled,

@@ -6,7 +6,7 @@
  * Description: EmbedPress lets you embed videos, images, posts, audio, maps and upload PDF, DOC, PPT & all other types of content into your WordPress site with one-click and showcase it beautifully for the visitors. 250+ sources supported.
  * Author: WPDeveloper
  * Author URI: https://wpdeveloper.com
- * Version: 4.8.0
+ * Version: 4.8.1
  * Requires at least: 6.2
  * Text Domain: embedpress
  * Domain Path: /languages
@@ -88,10 +88,6 @@ if (!defined('EMBEDPRESS_IS_LOADED')) {
 
 add_action('embedpress_cache_cleanup_action', 'embedpress_cache_cleanup');
 
-
-if (!empty($_GET['hash'])) {
-    remove_action('wp_head', 'rel_canonical');
-}
 
 function onPluginActivationCallback()
 {

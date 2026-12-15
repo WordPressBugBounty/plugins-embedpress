@@ -271,24 +271,10 @@ class FeatureNoticeManager {
     }
 
     /**
-     * AJAX handler for dismissing a notice
+     * AJAX handler for dismissing a notice (the X button)
      */
     public function ajax_dismiss_notice() {
-        check_ajax_referer('embedpress_feature_notice', 'nonce');
-        
-        $notice_id = isset($_POST['notice_id']) ? sanitize_text_field($_POST['notice_id']) : '';
-        
-        if (empty($notice_id)) {
-            wp_send_json_error(['message' => 'Invalid notice ID']);
-        }
-        
-        $dismissed = get_option(self::DISMISSED_NOTICES_OPTION, []);
-        if (!in_array($notice_id, $dismissed)) {
-            $dismissed[] = $notice_id;
-            update_option(self::DISMISSED_NOTICES_OPTION, $dismissed);
-        }
-        
-        wp_send_json_success(['message' => 'Notice dismissed']);
+        $this->dismiss_from_request();
     }
     
     /**
@@ -296,22 +282,7 @@ class FeatureNoticeManager {
      * Skip = Permanent dismiss (same as close button)
      */
     public function ajax_skip_notice() {
-        check_ajax_referer('embedpress_feature_notice', 'nonce');
-
-        $notice_id = isset($_POST['notice_id']) ? sanitize_text_field($_POST['notice_id']) : '';
-
-        if (empty($notice_id)) {
-            wp_send_json_error(['message' => 'Invalid notice ID']);
-        }
-
-        // Permanently dismiss (same as close button)
-        $dismissed = get_option(self::DISMISSED_NOTICES_OPTION, []);
-        if (!in_array($notice_id, $dismissed)) {
-            $dismissed[] = $notice_id;
-            update_option(self::DISMISSED_NOTICES_OPTION, $dismissed);
-        }
-
-        wp_send_json_success(['message' => 'Notice dismissed']);
+        $this->dismiss_from_request();
     }
 
     /**
@@ -319,17 +290,34 @@ class FeatureNoticeManager {
      * View = Permanent dismiss (user engaged with the notice)
      */
     public function ajax_view_notice() {
+        $this->dismiss_from_request();
+    }
+
+    /**
+     * Shared body of the three AJAX handlers: verify the request, then store
+     * the notice as dismissed. Only a registered notice can be dismissed, and
+     * only by a user who may see it (its `capability`, manage_options by
+     * default), so the autoloaded option holds nothing else.
+     */
+    private function dismiss_from_request() {
         check_ajax_referer('embedpress_feature_notice', 'nonce');
 
-        $notice_id = isset($_POST['notice_id']) ? sanitize_text_field($_POST['notice_id']) : '';
+        $notice_id = isset($_POST['notice_id']) ? sanitize_text_field(wp_unslash($_POST['notice_id'])) : '';
 
-        if (empty($notice_id)) {
-            wp_send_json_error(['message' => 'Invalid notice ID']);
+        if (empty($notice_id) || !isset($this->notices[$notice_id])) {
+            wp_send_json_error(['message' => 'Invalid notice ID'], 400);
         }
 
-        // Permanently dismiss (user clicked the button)
+        $capability = !empty($this->notices[$notice_id]['capability']) ? $this->notices[$notice_id]['capability'] : 'manage_options';
+        if (!current_user_can($capability)) {
+            wp_send_json_error(['message' => 'Insufficient permissions'], 403);
+        }
+
         $dismissed = get_option(self::DISMISSED_NOTICES_OPTION, []);
-        if (!in_array($notice_id, $dismissed)) {
+        if (!is_array($dismissed)) {
+            $dismissed = [];
+        }
+        if (!in_array($notice_id, $dismissed, true)) {
             $dismissed[] = $notice_id;
             update_option(self::DISMISSED_NOTICES_OPTION, $dismissed);
         }

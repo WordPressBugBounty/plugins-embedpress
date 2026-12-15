@@ -180,7 +180,7 @@ function Edit(props) {
                     onChange={(event) => setUrl(event.target.value)}
                     icon={googleSheetsIcon}
                     DocTitle={__('Learn More About Google Sheets Embed')}
-                    docLink={'https://embedpress.com/docs/embed-google-sheets-wordpress/'}
+                    docLink={'https://embedpress.com/docs/how-to-embed-google-sheets-in-wordpress/'}
                 />
             </div>
         );

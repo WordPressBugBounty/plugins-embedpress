@@ -22,7 +22,7 @@ if ( ! defined('EMBEDPRESS_PLG_NAME')) {
 }
 
 if ( ! defined('EMBEDPRESS_VERSION')) {
-	define('EMBEDPRESS_VERSION', "4.8.0");
+	define('EMBEDPRESS_VERSION', "4.8.1");
 	/**
 	 * @deprecated 2.2.0
 	 */
@@ -90,7 +90,7 @@ if ( ! defined('EMBEDPRESS_LICENSES_API_URL')) {
 }
 
 if ( ! defined('EMBEDPRESS_LICENSES_MORE_INFO_URL')) {
-	define('EMBEDPRESS_LICENSES_MORE_INFO_URL', "https://embedpress.com/docs/activate-license");
+	define('EMBEDPRESS_LICENSES_MORE_INFO_URL', "https://embedpress.com/docs/embedpress-pro-license/");
 }
 function embedpress_cache_cleanup( ){
 	$dirname = wp_get_upload_dir()['basedir'].'/embedpress';

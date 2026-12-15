@@ -578,7 +578,8 @@ class Embedpress_Document extends Widget_Base
             $urlParamData['customColor'] = $custom_color;
         }
 
-        return "#key=" . base64_encode(mb_convert_encoding(http_build_query($urlParamData), "UTF-8"));
+        // http_build_query() percent-encodes every value, so the query is plain ASCII and needs no mbstring.
+        return "#key=" . base64_encode(http_build_query($urlParamData));
     }
 
     private function is_pdf( $url )

@@ -383,7 +383,9 @@ class Pdf_Thumbnail_Handler
                 return;
             }
             // Cached thumbnail attachment no longer exists, clear stale meta
-            delete_post_meta($attachment_id, '_ep_pdf_thumbnail_id');
+            if (current_user_can('edit_post', $attachment_id)) {
+                delete_post_meta($attachment_id, '_ep_pdf_thumbnail_id');
+            }
         }
 
         // Method 1: WordPress already generated a preview during upload
@@ -394,6 +396,13 @@ class Pdf_Thumbnail_Handler
                 'id'  => $attachment_id,
             ]);
             return;
+        }
+
+        // Methods 2 and 3 write to the PDF attachment (its metadata or its
+        // poster), so they need the right to edit it. Other users get an error
+        // and the editor falls back to rendering the thumbnail in the browser.
+        if (!current_user_can('edit_post', $attachment_id)) {
+            wp_send_json_error(['message' => 'Could not generate thumbnail']);
         }
 
         // Method 2: Try regenerating attachment metadata (triggers WP PDF preview)
@@ -449,8 +458,15 @@ class Pdf_Thumbnail_Handler
             wp_send_json_error(['message' => 'Missing data']);
         }
 
+        // The poster is stored on the PDF attachment and shown by every embed of
+        // that PDF, so only a user who may edit the attachment can set it. Anyone
+        // else still gets the uploaded image back for their own block, but the
+        // PDF's poster is left alone.
+        $is_pdf         = $attachment_id && get_post_mime_type($attachment_id) === 'application/pdf';
+        $can_set_poster = $is_pdf && current_user_can('edit_post', $attachment_id);
+
         // Check cached thumbnail for this PDF attachment
-        if ($attachment_id) {
+        if ($is_pdf) {
             $cached_thumb_id = get_post_meta($attachment_id, '_ep_pdf_thumbnail_id', true);
             if ($cached_thumb_id) {
                 $cached_url = wp_get_attachment_url($cached_thumb_id);
@@ -462,7 +478,9 @@ class Pdf_Thumbnail_Handler
                     return;
                 }
                 // Stale meta, clear it
-                delete_post_meta($attachment_id, '_ep_pdf_thumbnail_id');
+                if ($can_set_poster) {
+                    delete_post_meta($attachment_id, '_ep_pdf_thumbnail_id');
+                }
             }
         }
 
@@ -514,7 +532,7 @@ class Pdf_Thumbnail_Handler
         wp_update_attachment_metadata($thumb_id, $meta);
 
         // Cache thumbnail ID on the PDF attachment for future lookups
-        if ($attachment_id) {
+        if ($can_set_poster) {
             update_post_meta($attachment_id, '_ep_pdf_thumbnail_id', $thumb_id);
         }
 

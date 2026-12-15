@@ -291,16 +291,6 @@ class InstagramFeed extends Instagram
         $like_count = !empty($post['like_count']) ? $post['like_count'] : 0;
         $comments_count = !empty($post['comments_count']) ? $post['comments_count'] : 0;
 
-        $connected_usersAttributes = 'data-caption="' . htmlspecialchars($caption) . '" ' .
-            'data-media-type="' . htmlspecialchars($media_type) . '" ' .
-            'data-media-type="' . htmlspecialchars($media_type) . '" ' .
-            'data-media-url="' . htmlspecialchars($media_url) . '" ' .
-            'data-permalink="' . htmlspecialchars($permalink) . '" ' .
-            'data-timestamp="' . htmlspecialchars($timestamp) . '" ' .
-            'data-username="' . htmlspecialchars($username) . '" ' .
-            'data-like-count="' . htmlspecialchars($like_count) . '" ' .
-            'data-comments-count="' . htmlspecialchars($comments_count) . '" ';
-
         $post['account_type'] = $account_type;
         $post['profile_picture_url'] = $profile_picture_url;
         $post['show_likes_count'] = isset($params['instafeedLikesCount']) ? $params['instafeedLikesCount'] : false;
@@ -309,7 +299,7 @@ class InstagramFeed extends Instagram
         $post['popup_follow_button_text'] = isset($params['instafeedPopupFollowBtnLabel']) ? $params['instafeedPopupFollowBtnLabel'] : 'Follow';
 
         ob_start(); ?>
-        <div class="insta-gallery-item cg-carousel__slide js-carousel__slide" data-insta-postid="<?php echo esc_attr($post['id']) ?>" data-postindex="<?php echo esc_attr($index + 1); ?>" data-postdata="<?php echo htmlspecialchars(json_encode($post), ENT_QUOTES, 'UTF-8'); ?>" data-media-type="<?php echo esc_attr($media_type); ?>">
+        <div class="insta-gallery-item cg-carousel__slide js-carousel__slide" data-insta-postid="<?php echo esc_attr($post['id']) ?>" data-postindex="<?php echo esc_attr($index + 1); ?>" data-postdata="<?php echo Helper::no_shortcodes(htmlspecialchars(json_encode($post), ENT_QUOTES, 'UTF-8')); ?>" data-media-type="<?php echo esc_attr($media_type); ?>">
             <?php
             if (!empty($hashtag) && $media_type == 'CAROUSEL_ALBUM') {
                 if (isset($post['children']['data'][0]['media_url'])) {
@@ -498,13 +488,13 @@ class InstagramFeed extends Instagram
 
                     <?php if (!empty($params['instafeedProfileImage']) && $params['instafeedProfileImage'] !== 'false') : ?>
                         <div class="profile-image ep-insta-profile-image">
-                            <img src="<?php echo esc_url($avater_url); ?>" alt="<?php echo esc_attr($name); ?>">
+                            <img src="<?php echo esc_url($avater_url); ?>" alt="<?php echo Helper::esc_attr_no_shortcodes($name); ?>">
                         </div>
                     <?php endif; ?>
                     <section class="profile-details ep-insta-profile-details">
                         <div class="username-section ep-insta-username-section">
                             <a class="profile-link ep-insta-profile-link" target="__blank" href="<?php echo esc_url('https://instagram.com/' . $username); ?>" role="link" tabindex="0">
-                                <h2 class="username ep-insta-username" dir="auto"><?php echo esc_html($username); ?></h2>
+                                <h2 class="username ep-insta-username" dir="auto"><?php echo Helper::esc_html_no_shortcodes($username); ?></h2>
                             </a>
 
                             <?php if (!empty($params['instafeedFollowBtn']) && $params['instafeedFollowBtn'] !== 'false' && !empty($params['instafeedFollowBtnLabel']) && $params['instafeedFollowBtnLabel'] !== 'false' && $params['instafeedFollowBtnLabel'] !== 'true') : ?>
@@ -544,7 +534,7 @@ class InstagramFeed extends Instagram
                         </div>
                         <?php if (!empty($params['instafeedAccName']) && $params['instafeedAccName'] !== 'false') : ?>
                             <div class="bio-section ep-insta-bio-section">
-                                <span class="bio ep-insta-bio" dir="auto"><?php echo esc_attr($name); ?></span>
+                                <span class="bio ep-insta-bio" dir="auto"><?php echo Helper::esc_html_no_shortcodes($name); ?></span>
                             </div>
                         <?php endif; ?>
                     </section>

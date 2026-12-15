@@ -150,6 +150,8 @@ class Core
         // Lowest-priority handler on the same filters — Apify (user token) wins
         // when configured; managed runs as the zero-setup fallback.
         new \EmbedPress\Includes\Classes\GoogleReviewsManaged();
+        // Background refresh of stored places past their cache TTL.
+        add_action(\EmbedPress\Includes\Classes\GoogleReviewsRenderer::REFRESH_HOOK, [\EmbedPress\Includes\Classes\GoogleReviewsRenderer::class, 'run_scheduled_refresh'], 10, 1);
 
         // just disabled rating and feedback
         // add_action('rest_api_init', [$this, 'register_feedback_email_endpoint']);
@@ -874,9 +876,19 @@ class Core
     {
         flush_rewrite_rules();
         embedpress_cache_cleanup();
-        $timestamp = wp_next_scheduled('embedpress_backup_cleanup_action');
-        if ($timestamp) {
-            wp_unschedule_event($timestamp, 'embedpress_backup_cleanup_action');
+
+        // Remove every event the free plugin schedules, including the
+        // single events that carry arguments (wp_unschedule_hook() clears a
+        // hook whatever its arguments). Pro clears its own events.
+        $hooks = [
+            'embedpress_cache_cleanup_action',
+            'embedpress_daily_milestone_check',
+            \EmbedPress\Includes\Classes\Pdf_Thumbnail_Handler::BACKFILL_HOOK,
+            \EmbedPress\Includes\Classes\GoogleReviewsManaged::CRON_HOOK,
+            \EmbedPress\Includes\Classes\GoogleReviewsApify::CRON_HOOK,
+        ];
+        foreach ($hooks as $hook) {
+            wp_unschedule_hook($hook);
         }
     }
 
@@ -1003,7 +1015,8 @@ class Core
         ) . '">' . __('Settings', 'embedpress') . '</a>';
 
         array_unshift($links, $settingsLink);
-        if (!apply_filters('embedpress/is_allow_rander', false)) {
+        // No "Go Pro" for Pro owners, even while the license is paused.
+        if (!apply_filters('embedpress/is_allow_rander', false) && !defined('EMBEDPRESS_SL_ITEM_SLUG')) {
             $links[] = '<a href="https://wpdeveloper.com/in/upgrade-embedpress" target="_blank" class="embedpress-go-pro-action" style="color: green">' . __('Go Pro', 'embedpress') . '</a>';
         }
         return $links;

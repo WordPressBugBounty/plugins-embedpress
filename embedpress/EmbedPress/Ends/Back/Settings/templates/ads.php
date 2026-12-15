@@ -40,7 +40,7 @@ if(!$pro_active){
                 <?php if ( ! $pro_active ) : ?>
                     <span class="ep-ads__pro-note"><?php esc_html_e( 'Pro feature. You can still try the demo.', 'embedpress' ); ?></span>
                 <?php endif; ?>
-                <a class="ep-ads__docs" href="<?php echo esc_url( 'https://embedpress.com/docs/how-to-configure-ep-ads-settings/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Read the docs', 'embedpress' ); ?> <span aria-hidden="true">↗</span></a>
+                <a class="ep-ads__docs" href="<?php echo esc_url( 'https://embedpress.com/docs/how-to-configure-ep-custom-ad/' ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Read the docs', 'embedpress' ); ?> <span aria-hidden="true">↗</span></a>
             </div>
         </div>
         <?php

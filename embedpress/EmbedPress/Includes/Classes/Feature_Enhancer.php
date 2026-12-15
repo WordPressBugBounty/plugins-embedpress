@@ -47,7 +47,9 @@ class Feature_Enhancer
 		add_action('embedpress:isEmbra', [$this, 'isEmbra'], 10, 3);
 		add_action('elementor/editor/after_save', [$this, 'save_el_source_data_on_post_update']);
 
-		add_action('wp_head', [$this, 'embedpress_generate_social_share_meta']);
+		// Priority 1 so the canonical tag can still be dropped (rel_canonical
+		// runs at 10) when share meta for a real embed is printed.
+		add_action('wp_head', [$this, 'embedpress_generate_social_share_meta'], 1);
 
 		add_action('wp_ajax_get_viewer', function () {
 			$pdf = EMBEDPRESS_PATH_BASE . 'assets/pdf/web/viewer.html';
@@ -66,7 +68,12 @@ class Feature_Enhancer
 			die;
 		});
 
-		add_action('wp_ajax_get_flipbook_viewer', function () {
+		// External PDF URLs stay allowed: the CVE-2024-4367 fix is the forced
+		// isEvalSupported:false in viewer.html and book-view.html, which keeps
+		// a crafted font from running script. A same-origin rule broke flip
+		// books that use a CDN, offloaded media or another domain, so it is
+		// left out until it can ship with an allowlist (#462).
+		$serve_flipbook_viewer = function () {
 			$pdf = EMBEDPRESS_PATH_BASE . 'assets/pdf-flip-book/viewer.html';
 			// header type html
 			header('Content-Type: text/html');
@@ -75,17 +82,9 @@ class Feature_Enhancer
 			$contents = str_replace('templates/book-view.html', admin_url('admin-ajax.php?action=get_flipbook_template'), $contents);
 			echo $contents;
 			die;
-		});
-		add_action('wp_ajax_nopriv_get_flipbook_viewer', function () {
-			$pdf = EMBEDPRESS_PATH_BASE . 'assets/pdf-flip-book/viewer.html';
-			// header type html
-			header('Content-Type: text/html');
-			$contents = file_get_contents($pdf);
-			$contents = str_replace('<head>', '<head><base href="' . EMBEDPRESS_URL_ASSETS . 'pdf-flip-book/' . '">', $contents);
-			$contents = str_replace('templates/book-view.html', admin_url('admin-ajax.php?action=get_flipbook_template'), $contents);
-			echo $contents;
-			die;
-		});
+		};
+		add_action('wp_ajax_get_flipbook_viewer', $serve_flipbook_viewer);
+		add_action('wp_ajax_nopriv_get_flipbook_viewer', $serve_flipbook_viewer);
 
 		add_action('wp_ajax_get_flipbook_template', function () {
 			$template = EMBEDPRESS_PATH_BASE . 'assets/pdf-flip-book/templates/book-view.html';
@@ -402,15 +401,16 @@ class Feature_Enhancer
 
 					parse_str($query ?? '', $params);
 
-					$params['controls']       = isset($attributes['controls']) ? $attributes['controls'] : '1';
+					$controls                 = isset($attributes['controls']) ? (string) $attributes['controls'] : '1';
+					$params['controls']       = in_array($controls, ['0', '1', '2'], true) ? $controls : '1';
 					$params['iv_load_policy'] = !empty($attributes['videoannotations']) ? 1 : 0;
 					$params['fs']             = !empty($attributes['fullscreen']) ? 1 : 0;
 					$params['rel']             = !empty($attributes['relatedvideos']) ? 1 : 0;
-					$params['end']            = !empty($attributes['endtime']) ? $attributes['endtime'] : '';
+					$params['end']            = !empty($attributes['endtime']) ? absint($attributes['endtime']) : '';
 					$params['autoplay'] 		= !empty($attributes['autoplay']) ? 1 : 0;
 					$params['mute'] 		= !empty($attributes['muteVideo']) ? 1 : 0;
-					$params['start'] 			= !empty($attributes['starttime']) ? $attributes['starttime'] : '';
-					$params['color'] = !empty($attributes['progressbarcolor']) ? $attributes['progressbarcolor'] : 'red';
+					$params['start'] 			= !empty($attributes['starttime']) ? absint($attributes['starttime']) : '';
+					$params['color'] = !empty($attributes['progressbarcolor']) && in_array($attributes['progressbarcolor'], ['red', 'white'], true) ? $attributes['progressbarcolor'] : 'red';
 					$params['modestbranding'] = empty($attributes['modestbranding']) ? 0 : 1; // Reverse the condition value for modestbranding. 0 = display, 1 = do not display
 					$params['cc_load_policy'] = !empty($attributes['closedcaptions']) ? 0 : 1;
 
@@ -422,7 +422,8 @@ class Feature_Enhancer
 
 					$url = $url[1];
 
-					// Reassemble the url with the new variables.
+					// Reassemble the url with the new variables. Names and values are
+					// URL-encoded so a block attribute can never leave the src attribute.
 					$url_modified = $url . '?';
 
 					foreach ($params as $paramName => $paramValue) {
@@ -432,8 +433,8 @@ class Feature_Enhancer
 							$and = '';
 						}
 
-						if (isset($paramValue) && $paramValue !== '') {
-							$url_modified .= $paramName . '=' . $paramValue . $and;
+						if (isset($paramValue) && $paramValue !== '' && is_scalar($paramValue)) {
+							$url_modified .= rawurlencode((string) $paramName) . '=' . rawurlencode((string) $paramValue) . $and;
 						}
 					}
 
@@ -1666,118 +1667,202 @@ class Feature_Enhancer
 
 	public function embedpress_generate_social_share_meta()
 	{
+		// Share meta only makes sense on a single post or page. On a 404, a
+		// search page or an archive there is no post to read embeds from.
+		if (empty($_GET['hash']) || !is_singular()) {
+			return;
+		}
+
 		$post_id = get_the_ID();
 		$post = get_post($post_id);
+		if (!$post instanceof \WP_Post) {
+			return;
+		}
+
+		// A password-protected post's content, and every embed in it, stays
+		// private until the visitor enters the password. Print nothing from it
+		// into the public page head (#464).
+		if (post_password_required($post)) {
+			return;
+		}
+
+		// Embed IDs are block clientIds, the PDF/document block `id`
+		// ("embedpress-pdf-<time>") or Elementor element IDs. Accept only that
+		// shape; anything else is not one of our share links (#464).
+		$id_value = is_string($_GET['hash']) ? wp_unslash($_GET['hash']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated against a strict pattern below.
+		if (!preg_match('/^[A-Za-z0-9_-]{1,64}$/', $id_value)) {
+			return;
+		}
+
 		$tags = '';
 
 		$thumbnail_url = get_the_post_thumbnail_url($post_id);
 
-		if (!empty($_GET['hash'])) {
+		// `unique` is the md5 that Helper::embed_content_share() adds to share
+		// links; it is only echoed back into og:url. Drop anything else.
+		$unique_hash = (isset($_GET['unique']) && is_string($_GET['unique']) && preg_match('/^[a-f0-9]{32}$/i', $_GET['unique'])) ? $_GET['unique'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated against a strict pattern.
 
-			$id_value = sanitize_text_field($_GET['hash']);
-			$unique_hash = !empty($_GET['unique']) ? sanitize_text_field($_GET['unique']) : '';
+		$url = get_the_permalink($post_id);
 
-			$url = get_the_permalink($post_id);
+		$elementor_doc = class_exists('Elementor\Plugin') ? \Elementor\Plugin::$instance->documents->get($post_id) : false;
 
-			if (class_exists('Elementor\Plugin') && \Elementor\Plugin::$instance->documents->get(get_the_ID())->is_built_with_elementor()) {
+		if ($elementor_doc && $elementor_doc->is_built_with_elementor()) {
 
-				$page_settings = get_post_meta($post_id, '_elementor_data', true);
+			$page_settings = get_post_meta($post_id, '_elementor_data', true);
 
-				$ep_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpres_elementor');
-				$pdf_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpress_pdf');
-				$doc_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpres_document');
+			$ep_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpres_elementor');
+			$pdf_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpress_pdf');
+			$doc_settings = Helper::ep_get_elementor_widget_settings($page_settings, $id_value, 'embedpres_document');
 
-				if (is_array($ep_settings) && !empty($ep_settings)) {
-					$title = !empty($ep_settings[0]['embedpress_content_title']) ? $ep_settings[0]['embedpress_content_title'] : '';
+			$embed_found = !empty($ep_settings) || !empty($pdf_settings) || !empty($doc_settings);
 
-					$description = !empty($ep_settings[0]['embedpress_content_descripiton']) ? $ep_settings[0]['embedpress_content_descripiton'] : '';
+			if (is_array($ep_settings) && !empty($ep_settings)) {
+				$title = !empty($ep_settings[0]['embedpress_content_title']) ? $ep_settings[0]['embedpress_content_title'] : '';
 
-					$image_url = !empty($ep_settings[0]['embedpress_content_share_custom_thumbnail']['url']) ? $ep_settings[0]['embedpress_content_share_custom_thumbnail']['url'] : '';
-				} else if (is_array($pdf_settings) && !empty($pdf_settings)) {
-					$title = !empty($pdf_settings[0]['embedpress_pdf_content_title']) ? $pdf_settings[0]['embedpress_pdf_content_title'] : '';
+				$description = !empty($ep_settings[0]['embedpress_content_descripiton']) ? $ep_settings[0]['embedpress_content_descripiton'] : '';
 
-					$description = !empty($pdf_settings[0]['embedpress_pdf_content_descripiton']) ? $pdf_settings[0]['embedpress_pdf_content_descripiton'] : '';
+				$image_url = !empty($ep_settings[0]['embedpress_content_share_custom_thumbnail']['url']) ? $ep_settings[0]['embedpress_content_share_custom_thumbnail']['url'] : '';
+			} else if (is_array($pdf_settings) && !empty($pdf_settings)) {
+				$title = !empty($pdf_settings[0]['embedpress_pdf_content_title']) ? $pdf_settings[0]['embedpress_pdf_content_title'] : '';
 
-					$image_url = !empty($pdf_settings[0]['embedpress_pdf_content_share_custom_thumbnail']['url']) ? $pdf_settings[0]['embedpress_pdf_content_share_custom_thumbnail']['url'] : '';
-				} else if (is_array($doc_settings) && !empty($doc_settings)) {
-					$title = !empty($doc_settings[0]['embedpress_doc_content_title']) ? $doc_settings[0]['embedpress_doc_content_title'] : '';
+				$description = !empty($pdf_settings[0]['embedpress_pdf_content_descripiton']) ? $pdf_settings[0]['embedpress_pdf_content_descripiton'] : '';
 
-					$description = !empty($doc_settings[0]['embedpress_doc_content_descripiton']) ? $doc_settings[0]['embedpress_doc_content_descripiton'] : '';
+				$image_url = !empty($pdf_settings[0]['embedpress_pdf_content_share_custom_thumbnail']['url']) ? $pdf_settings[0]['embedpress_pdf_content_share_custom_thumbnail']['url'] : '';
+			} else if (is_array($doc_settings) && !empty($doc_settings)) {
+				$title = !empty($doc_settings[0]['embedpress_doc_content_title']) ? $doc_settings[0]['embedpress_doc_content_title'] : '';
 
-					$image_url = !empty($doc_settings[0]['embedpress_doc_content_share_custom_thumbnail']['url']) ? $doc_settings[0]['embedpress_doc_content_share_custom_thumbnail']['url'] : '';
-				}
+				$description = !empty($doc_settings[0]['embedpress_doc_content_descripiton']) ? $doc_settings[0]['embedpress_doc_content_descripiton'] : '';
 
-				if (!empty($image_url)) {
-					$tags .= "<meta name='twitter:image' content='" . esc_url($image_url) . "'/>\n";
-					$tags .= "<meta property='og:image' content='" . esc_url($image_url) . "'/>\n";
-				} else if (!empty($thumbnail_url)) {
-					$tags .= "<meta name='twitter:image' content='" . esc_url($thumbnail_url) . "'/>\n";
-					$tags .= "<meta property='og:image' content='" . esc_url($thumbnail_url) . "'/>\n";
-				}
+				$image_url = !empty($doc_settings[0]['embedpress_doc_content_share_custom_thumbnail']['url']) ? $doc_settings[0]['embedpress_doc_content_share_custom_thumbnail']['url'] : '';
+			}
 
-				if (!empty($title)) {
-					$title = json_decode('"' . $title . '"', JSON_UNESCAPED_UNICODE);
-					$tags .= "<meta property='og:title' content='" . esc_attr($title) . "'/>\n";
-					$tags .= "<meta name='title' content='" . esc_attr($title) . "'>\n";
-					$tags .= "<meta name='twitter:title' content='" . esc_attr($title) . "'/>\n";
-					
-				}
+			if (!empty($image_url)) {
+				$tags .= "<meta name='twitter:image' content='" . esc_url($image_url) . "'/>\n";
+				$tags .= "<meta property='og:image' content='" . esc_url($image_url) . "'/>\n";
+			} else if (!empty($thumbnail_url)) {
+				$tags .= "<meta name='twitter:image' content='" . esc_url($thumbnail_url) . "'/>\n";
+				$tags .= "<meta property='og:image' content='" . esc_url($thumbnail_url) . "'/>\n";
+			}
 
-				if (!empty($description)) {
-					$description = json_decode('"' . $description . '"', JSON_UNESCAPED_UNICODE);
-					$tags .= "<meta property='og:description' content='" . esc_attr($description) . "'/>\n";
-					$tags .= "<meta name='description' content='" . esc_attr($description) . "'/>\n";
-					$tags .= "<meta name='twitter:description' content='" . esc_attr($description) . "'/>\n";
+			// Elementor settings are already plain strings (unlike the JSON
+			// fragments the block branch cuts out of post_content), so they
+			// must not go through json_decode(): a quote made it return null.
+			$title = isset($title) ? trim(wp_strip_all_tags((string) $title)) : '';
+			$description = isset($description) ? trim(wp_strip_all_tags((string) $description)) : '';
 
-				}
+			if ($title !== '') {
+				$tags .= "<meta property='og:title' content='" . esc_attr($title) . "'/>\n";
+				$tags .= "<meta name='title' content='" . esc_attr($title) . "'>\n";
+				$tags .= "<meta name='twitter:title' content='" . esc_attr($title) . "'/>\n";
+				
+			}
 
-			} else {
+			if ($description !== '') {
+				$tags .= "<meta property='og:description' content='" . esc_attr($description) . "'/>\n";
+				$tags .= "<meta name='description' content='" . esc_attr($description) . "'/>\n";
+				$tags .= "<meta name='twitter:description' content='" . esc_attr($description) . "'/>\n";
 
-				$block_content = $post->post_content;
+			}
 
-				// Regular expression to match the id and href keys and their values
-				$thumb = '/(?:"id":"' . $id_value . '"|"clientId":"' . $id_value . '").*?"customThumbnail":"(.*?)"/';
-				$title_regex = '/(?:"id":"' . $id_value . '"|"clientId":"' . $id_value . '").*?"customTitle":"(.*?)"/';
-				$description_regex = '/(?:"id":"' . $id_value . '"|"clientId":"' . $id_value . '").*?"customDescription":"(.*?)"/';
+		} else {
 
-				// Search for the regex pattern in the string and extract the href value
-				if (preg_match($thumb, $block_content, $matches1)) {
-					$image_url = esc_url($matches1[1]);
-					$tags .= "\n<meta name='twitter:image' content='" . esc_attr($image_url) . "'/>\n";
-					$tags .= "<meta property='og:image' content='" . esc_attr($image_url) . "'/>\n";
-					
-				} else if (!empty($thumbnail_url)) {
-					$tags .= "\n<meta name='twitter:image' content='" . esc_attr($thumbnail_url) . "'/>\n";
-					$tags .= "<meta property='og:image' content='" . esc_attr($thumbnail_url) . "'/>\n";
-				}
+			// Find the embed by its exact ID in the parsed blocks. The share data
+			// is read only from that block's own attributes, never by running a
+			// pattern over the raw post content (#464).
+			$block = self::find_share_block(parse_blocks($post->post_content), $id_value);
+			$embed_found = null !== $block;
 
-				if (preg_match($title_regex, $block_content, $matches2)) {
-					$title = json_decode('"' . $matches2[1] . '"', JSON_UNESCAPED_UNICODE);
-					$tags .= "<meta property='og:title' content='" . esc_attr($title) . "'/>\n";
-					$tags .= "<meta name='title' content='" . esc_attr($title) . "'>\n";
-					$tags .= "<meta name='twitter:title' content='" . esc_attr($title) . "'/>\n";
+			$attrs = $embed_found ? $block['attrs'] : [];
+			$image_url = (isset($attrs['customThumbnail']) && is_string($attrs['customThumbnail'])) ? esc_url($attrs['customThumbnail']) : '';
+			$title = (isset($attrs['customTitle']) && is_string($attrs['customTitle'])) ? $attrs['customTitle'] : '';
+			$description = (isset($attrs['customDescription']) && is_string($attrs['customDescription'])) ? $attrs['customDescription'] : '';
 
-				}
+			if ($image_url !== '') {
+				$tags .= "\n<meta name='twitter:image' content='" . esc_attr($image_url) . "'/>\n";
+				$tags .= "<meta property='og:image' content='" . esc_attr($image_url) . "'/>\n";
 
-				if (preg_match($description_regex, $block_content, $matches3)) {
-					$description = json_decode('"' . $matches3[1] . '"', JSON_UNESCAPED_UNICODE);
-					$tags .= "<meta property='og:description' content='" . esc_attr($description) . "'/>\n";
-					$tags .= "<meta name='description' content='" . esc_attr($description) . "'/>\n";
-					$tags .= "<meta name='twitter:description' content='" . esc_attr($description) . "'/>\n";
+			} else if (!empty($thumbnail_url)) {
+				$tags .= "\n<meta name='twitter:image' content='" . esc_attr($thumbnail_url) . "'/>\n";
+				$tags .= "<meta property='og:image' content='" . esc_attr($thumbnail_url) . "'/>\n";
+			}
 
+			if ($title !== '') {
+				$tags .= "<meta property='og:title' content='" . esc_attr($title) . "'/>\n";
+				$tags .= "<meta name='title' content='" . esc_attr($title) . "'>\n";
+				$tags .= "<meta name='twitter:title' content='" . esc_attr($title) . "'/>\n";
+
+			}
+
+			if ($description !== '') {
+				$tags .= "<meta property='og:description' content='" . esc_attr($description) . "'/>\n";
+				$tags .= "<meta name='description' content='" . esc_attr($description) . "'/>\n";
+				$tags .= "<meta name='twitter:description' content='" . esc_attr($description) . "'/>\n";
+
+			}
+		}
+
+		// No embed with this ID on the page: print nothing and keep the
+		// canonical tag, so a made-up ?hash= cannot change the page head.
+		if (empty($embed_found)) {
+			return;
+		}
+
+		$share_args = ['hash' => $id_value];
+		if (!empty($unique_hash)) {
+			$share_args['unique'] = $unique_hash;
+		}
+		$share_url = add_query_arg($share_args, $url);
+		$tags .= "<meta property='og:url' content='". esc_url($share_url) . "'/>\n";
+		$tags .= "<meta name='twitter:card' content='summary_large_image'/>\n";
+
+		// Add Open Graph type for better LinkedIn compatibility
+		$tags .= "<meta property='og:type' content='article'/>\n";
+
+		remove_action('wp_head', 'rel_canonical');
+
+		echo $tags;
+	}
+
+	/**
+	 * First EmbedPress block (including nested inner blocks) whose `id` or
+	 * `clientId` attribute is exactly $id, in document order.
+	 *
+	 * Share links carry the PDF/document block's `id` or the EmbedPress
+	 * block's `clientId` as `?hash=`. Matching parsed attributes, instead of
+	 * running a pattern over post_content, means the request value is never
+	 * part of a regex and the share data can only come from that one block.
+	 *
+	 * @param array  $blocks Result of parse_blocks().
+	 * @param string $id     Embed ID from the share link.
+	 * @return array|null The parsed block, or null when there is none.
+	 */
+	private static function find_share_block($blocks, $id)
+	{
+		foreach ((array) $blocks as $block) {
+			if (!is_array($block)) {
+				continue;
+			}
+
+			$name = isset($block['blockName']) && is_string($block['blockName']) ? $block['blockName'] : '';
+			$attrs = isset($block['attrs']) && is_array($block['attrs']) ? $block['attrs'] : [];
+
+			if (0 === strpos($name, 'embedpress/')) {
+				foreach (['id', 'clientId'] as $key) {
+					if (isset($attrs[$key]) && is_string($attrs[$key]) && $attrs[$key] === $id) {
+						$block['attrs'] = $attrs;
+						return $block;
+					}
 				}
 			}
 
-			$share_url = !empty($unique_hash) ? "$url?hash=$id_value&unique=$unique_hash" : "$url?hash=$id_value";
-			$tags .= "<meta property='og:url' content='". esc_url($share_url) . "'/>\n";
-			$tags .= "<meta name='twitter:card' content='summary_large_image'/>\n";
-
-			// Add Open Graph type for better LinkedIn compatibility
-			$tags .= "<meta property='og:type' content='article'/>\n";
-
-			remove_action('wp_head', 'rel_canonical');
-
-			echo $tags;
+			if (!empty($block['innerBlocks'])) {
+				$found = self::find_share_block($block['innerBlocks'], $id);
+				if (null !== $found) {
+					return $found;
+				}
+			}
 		}
+
+		return null;
 	}
 }

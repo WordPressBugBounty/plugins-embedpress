@@ -25,11 +25,11 @@ class YoutubeLayout
         ob_start();
         ?>
         <div class="channel-header" data-channel-url="<?php echo esc_url($channel_url); ?>">
-            <img src="<?php echo esc_url($thumbnailUrl); ?>" alt="<?php echo esc_attr($title); ?>" class="profile-picture">
+            <img src="<?php echo esc_url($thumbnailUrl); ?>" alt="<?php echo Helper::esc_attr_no_shortcodes($title); ?>" class="profile-picture">
             <div class="channel-info">
                 <div class="info-description">
-                    <h1 class="channel-name"><?php echo esc_html($title); ?></h1>
-                    <p class="channel-details"><?php echo esc_html($handle); ?> · <?php echo esc_html(Helper::format_number($subscriberCount)); ?> subscribers · <?php echo esc_html(Helper::format_number($videoCount)); ?> videos</p>
+                    <h1 class="channel-name"><?php echo Helper::esc_html_no_shortcodes($title); ?></h1>
+                    <p class="channel-details"><?php echo Helper::esc_html_no_shortcodes($handle); ?> · <?php echo esc_html(Helper::format_number($subscriberCount)); ?> subscribers · <?php echo esc_html(Helper::format_number($videoCount)); ?> videos</p>
                 </div>
                 <a target="_blank" href="<?php echo esc_url('https://www.youtube.com/' . $handle);  ?>" class="subscribe-button">
                     <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,8 +57,8 @@ class YoutubeLayout
         $videoUrl = $videoId ? "https://www.youtube.com/watch?v={$videoId}" : null;
 
     
-        $title        = esc_html($title);
-        $description  = esc_html($description);
+        $title        = Helper::esc_html_no_shortcodes($title);
+        $description  = Helper::esc_html_no_shortcodes($description);
         $viewCount    = esc_html($viewCount);
         $likeCount    = esc_html($likeCount);
         $commentCount = esc_html($commentCount);
@@ -120,9 +120,9 @@ class YoutubeLayout
                     <div class="description-container">
                         <div class="thumbnail"><img src="<?php echo esc_url($channelThumb ); ?>"/></div>
                         <div class="details">
-                            <div class="channel"><?php echo esc_html($channelTitle); ?></div>
-                            <div class="title"><?php echo esc_html($videoTitle); ?></div>
-                            <p class="description"><?php echo esc_html(Helper::trimTitle($videoDescription, 25)); ?></p>
+                            <div class="channel"><?php echo Helper::esc_html_no_shortcodes($channelTitle); ?></div>
+                            <div class="title"><?php echo Helper::esc_html_no_shortcodes($videoTitle); ?></div>
+                            <p class="description"><?php echo Helper::esc_html_no_shortcodes(Helper::trimTitle($videoDescription, 25)); ?></p>
                             
                             <div class="views-time">
                                  <span class="time"><?php echo esc_html(Helper::timeAgo($publishedAt)); ?></span>
@@ -163,8 +163,8 @@ class YoutubeLayout
                     <div class="description-container">
                         <div class="thumbnail"><img src="<?php echo esc_url($channelThumb ); ?>"/></div>
                         <div class="details">
-                            <div class="channel"><?php echo esc_html($channelTitle); ?></div>
-                            <div class="title"><?php echo esc_html(Helper::trimTitle($videoTitle, 6)); ?></div>
+                            <div class="channel"><?php echo Helper::esc_html_no_shortcodes($channelTitle); ?></div>
+                            <div class="title"><?php echo Helper::esc_html_no_shortcodes(Helper::trimTitle($videoTitle, 6)); ?></div>
                             
                             <div class="views-time">
                                  <span class="time"><?php echo esc_html(Helper::timeAgo($publishedAt)); ?></span>
@@ -219,13 +219,13 @@ class YoutubeLayout
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen
-                            title="<?php echo esc_attr($title); ?>"></iframe>
+                            title="<?php echo Helper::esc_attr_no_shortcodes($title); ?>"></iframe>
                 </div>
                 <aside class="ep-yt-queue__list">
                     <header class="ep-yt-queue__header">
-                        <a class="ep-yt-queue__title" href="<?php echo esc_url($playlist_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($title); ?></a>
+                        <a class="ep-yt-queue__title" href="<?php echo esc_url($playlist_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo Helper::esc_html_no_shortcodes($title); ?></a>
                         <div class="ep-yt-queue__meta">
-                            <span class="ep-yt-queue__channel"><?php echo esc_html($channel_title); ?></span>
+                            <span class="ep-yt-queue__channel"><?php echo Helper::esc_html_no_shortcodes($channel_title); ?></span>
                             <span class="ep-yt-queue__sep">&middot;</span>
                             <span class="ep-yt-queue__position"><span class="ep-yt-queue__position-current">1</span> / <span class="ep-yt-queue__position-total"><?php echo esc_html($item_count); ?></span></span>
                         </div>
@@ -284,16 +284,16 @@ class YoutubeLayout
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen
-                            title="<?php echo esc_attr($title); ?>"></iframe>
+                            title="<?php echo Helper::esc_attr_no_shortcodes($title); ?>"></iframe>
                 </div>
                 <header class="ep-yt-theatre__meta">
                     <a class="ep-yt-theatre__title" href="<?php echo esc_url($playlist_url); ?>" target="_blank" rel="noopener noreferrer">
                         <span class="ep-yt-theatre__playicon" aria-hidden="true">▶</span>
-                        <?php echo esc_html($title); ?>
+                        <?php echo Helper::esc_html_no_shortcodes($title); ?>
                     </a>
                     <div class="ep-yt-theatre__sub">
                         <?php if ($channel_title) : ?>
-                            <span class="ep-yt-theatre__channel"><?php echo esc_html($channel_title); ?></span>
+                            <span class="ep-yt-theatre__channel"><?php echo Helper::esc_html_no_shortcodes($channel_title); ?></span>
                             <span class="ep-yt-theatre__sep">&middot;</span>
                         <?php endif; ?>
                         <span class="ep-yt-theatre__position"><span class="ep-yt-theatre__position-current">1</span> / <span class="ep-yt-theatre__position-total"><?php echo esc_html($item_count); ?></span></span>
@@ -365,9 +365,9 @@ class YoutubeLayout
                     <img class="ep-yt-theatre__card-thumb" src="<?php echo esc_url($thumbnail); ?>" alt="" loading="lazy" />
                     <span class="ep-yt-theatre__card-num"><?php echo esc_html($i); ?></span>
                 </span>
-                <span class="ep-yt-theatre__card-title"><?php echo esc_html($title); ?></span>
+                <span class="ep-yt-theatre__card-title"><?php echo Helper::esc_html_no_shortcodes($title); ?></span>
                 <?php if ($channel) : ?>
-                    <span class="ep-yt-theatre__card-channel"><?php echo esc_html($channel); ?></span>
+                    <span class="ep-yt-theatre__card-channel"><?php echo Helper::esc_html_no_shortcodes($channel); ?></span>
                 <?php endif; ?>
             </li>
             <?php
@@ -411,9 +411,9 @@ class YoutubeLayout
                 <span class="ep-yt-queue__item-index"><?php echo esc_html($i); ?></span>
                 <img class="ep-yt-queue__item-thumb" src="<?php echo esc_url($thumbnail); ?>" alt="" loading="lazy" />
                 <span class="ep-yt-queue__item-body">
-                    <span class="ep-yt-queue__item-title"><?php echo esc_html($title); ?></span>
+                    <span class="ep-yt-queue__item-title"><?php echo Helper::esc_html_no_shortcodes($title); ?></span>
                     <?php if ($channel) : ?>
-                        <span class="ep-yt-queue__item-channel"><?php echo esc_html($channel); ?></span>
+                        <span class="ep-yt-queue__item-channel"><?php echo Helper::esc_html_no_shortcodes($channel); ?></span>
                     <?php endif; ?>
                 </span>
             </li>

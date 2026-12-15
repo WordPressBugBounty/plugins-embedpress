@@ -34,7 +34,7 @@ $ep_element_groups = [
 			[ 'name' => 'youtube-block', 'type' => 'gutenberg', 'label' => 'YouTube', 'img' => $ep_icons . 'youtube.svg', 'docs' => 'https://embedpress.com/docs/embed-youtube-videos-in-gutenberg/' ],
 			[ 'name' => 'google-docs-block', 'type' => 'gutenberg', 'label' => 'Google Docs', 'img' => $ep_icons . 'google-docs.svg', 'docs' => 'https://embedpress.com/docs/embed-google-docs-wordpress/' ],
 			[ 'name' => 'google-slides-block', 'type' => 'gutenberg', 'label' => 'Google Slides', 'img' => $ep_icons . 'google-slides.svg', 'docs' => 'https://embedpress.com/docs/embed-google-slides-wordpress/' ],
-			[ 'name' => 'google-sheets-block', 'type' => 'gutenberg', 'label' => 'Google Sheets', 'img' => $ep_icons . 'google-sheets.svg', 'docs' => 'https://embedpress.com/docs/embed-google-sheets-wordpress/' ],
+			[ 'name' => 'google-sheets-block', 'type' => 'gutenberg', 'label' => 'Google Sheets', 'img' => $ep_icons . 'google-sheets.svg', 'docs' => 'https://embedpress.com/docs/how-to-embed-google-sheets-in-wordpress/' ],
 			[ 'name' => 'google-forms-block', 'type' => 'gutenberg', 'label' => 'Google Forms', 'img' => $ep_icons . 'google-forms.svg', 'docs' => 'https://embedpress.com/docs/embed-google-forms-wordpress/' ],
 			[ 'name' => 'google-drawings-block', 'type' => 'gutenberg', 'label' => 'Google Drawings', 'img' => $ep_icons . 'google-drawings.svg', 'docs' => 'https://embedpress.com/docs/embed-google-drawings-wordpress/' ],
 			[ 'name' => 'google-maps-block', 'type' => 'gutenberg', 'label' => 'Google Maps', 'img' => $ep_icons . 'google-maps.svg', 'docs' => 'https://embedpress.com/docs/embed-google-maps-wordpress/' ],

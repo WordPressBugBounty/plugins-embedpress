@@ -700,8 +700,11 @@ class GoogleReviewsRestController
 
     public static function clear_cache()
     {
-        $deleted = GoogleReviewsRenderer::clear_cache();
-        return new WP_REST_Response(['deleted' => $deleted], 200);
+        // Stored reviews are refreshed on their next view; `deleted` is the
+        // number of stored reviews that will be refetched (the admin toast
+        // reads "Cache cleared (N reviews)").
+        $reviews = GoogleReviewsRenderer::mark_all_stale();
+        return new WP_REST_Response(['deleted' => $reviews], 200);
     }
 
     /**
@@ -1095,13 +1098,10 @@ class GoogleReviewsRestController
                 // Both background providers hook the start_fetch_job filter;
                 // GoogleReviewsApify wins at priority 10 when a user token is
                 // present, GoogleReviewsManaged falls in at priority 20.
-                $provider  = GoogleReviewsRenderer::get_search_provider();
-                $fetch_all = in_array($provider, ['apify', 'managed'], true);
                 $fetch_max = (int) $request->get_param('fetch_max'); // 0 = all
                 $mode      = sanitize_key((string) $request->get_param('mode'));
                 $incremental = ($mode === 'quick' || $mode === ''); // default to quick
                 $job_args  = [
-                    'fetch_all'   => $fetch_all,
                     'fetch_max'   => max(0, $fetch_max),
                     'sort'        => sanitize_key((string) $request->get_param('sort')) ?: 'newest',
                     'places'      => [],
@@ -1114,21 +1114,13 @@ class GoogleReviewsRestController
                 ];
 
                 // Pro "fetch all" runs as a BACKGROUND batched job (Apify async +
-                // cron) to avoid the 300s sync timeout on large places. Pro hooks
-                // this filter to start the job and returns true; the hosted
-                // scraping proxy (GoogleReviewsManaged) also hooks it at the
-                // lowest priority so it kicks in for users with no Apify token
-                // and no Google key. Falls through to a synchronous ≤5 API fetch
-                // when the active provider is plain Google.
-                $started = $fetch_all
-                    ? (bool) apply_filters('embedpress/google_reviews/start_fetch_job', false, $place_id, $job_args)
-                    : false;
-
-                if (!$started) {
-                    $fetched = GoogleReviewsRenderer::fetch_into_store($place_id, $job_args);
-                    if (is_wp_error($fetched)) {
-                        return $fetched;
-                    }
+                // cron) to avoid the 300s sync timeout on large places; the hosted
+                // scraping proxy (GoogleReviewsManaged) handles it when there is no
+                // Apify token. A plain Google key falls through to a synchronous
+                // ≤5 API fetch. See GoogleReviewsRenderer::refetch_place().
+                $refetched = GoogleReviewsRenderer::refetch_place($place_id, $job_args);
+                if (is_wp_error($refetched)) {
+                    return $refetched;
                 }
                 break;
             default:

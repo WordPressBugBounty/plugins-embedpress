@@ -3,6 +3,7 @@
 namespace EmbedPress\Providers;
 
 use Embera\Url;
+use EmbedPress\Includes\Classes\Helper;
 use Embera\Provider\Smugmug as EmberaSmugmug;
 
 (defined('ABSPATH') && defined('EMBEDPRESS_IS_LOADED')) or die("No direct script access allowed.");
@@ -194,8 +195,8 @@ class Smugmug extends EmberaSmugmug
         $html  = '<div class="smugmug-html smugmug-album" data-total="' . $total . '">';
         $html .= '<div class="smugmug-album__header">';
         $html .= '<div class="smugmug-album__heading">';
-        $html .= '<span class="smugmug-album__title">' . esc_html($title) . '</span>';
-        $html .= '<span class="smugmug-album__meta">' . esc_html($meta) . '</span>';
+        $html .= '<span class="smugmug-album__title">' . Helper::esc_html_no_shortcodes($title) . '</span>';
+        $html .= '<span class="smugmug-album__meta">' . Helper::esc_html_no_shortcodes($meta) . '</span>';
         $html .= '</div>';
         $html .= '<a class="smugmug-album__link" href="' . esc_url((string) $this->getUrl()) . '" target="_blank" rel="noopener noreferrer">'
             . esc_html__('View on SmugMug', 'embedpress') . ' &rarr;</a>';
@@ -406,9 +407,9 @@ class Smugmug extends EmberaSmugmug
                 ? ' width="' . (int) $image['width'] . '" height="' . (int) $image['height'] . '"'
                 : '';
             $title = isset($image['title']) ? $image['title'] : '';
-            $html .= '<a class="smugmug-album__item" href="' . esc_url($image['large']) . '" target="_blank" rel="noopener noreferrer" data-title="' . esc_attr($title) . '">'
-                . '<img class="smugmug-album__img" src="' . esc_url($image['thumb']) . '" alt="' . esc_attr($image['alt']) . '" loading="lazy" decoding="async"' . $size . ' />'
-                . ($title !== '' ? '<span class="smugmug-album__caption">' . esc_html($title) . '</span>' : '')
+            $html .= '<a class="smugmug-album__item" href="' . esc_url($image['large']) . '" target="_blank" rel="noopener noreferrer" data-title="' . Helper::esc_attr_no_shortcodes($title) . '">'
+                . '<img class="smugmug-album__img" src="' . esc_url($image['thumb']) . '" alt="' . Helper::esc_attr_no_shortcodes($image['alt']) . '" loading="lazy" decoding="async"' . $size . ' />'
+                . ($title !== '' ? '<span class="smugmug-album__caption">' . Helper::esc_html_no_shortcodes($title) . '</span>' : '')
                 . '</a>';
         }
         return $html;
@@ -537,10 +538,10 @@ class Smugmug extends EmberaSmugmug
         $html  = '<div class="smugmug-html smugmug-gallery">';
         $html .= '<a class="smugmug-gallery__card" href="' . esc_url((string) $this->getUrl()) . '" target="_blank" rel="noopener noreferrer">';
         $html .= $icon;
-        $html .= '<span class="smugmug-gallery__title">' . esc_html($title) . '</span>';
+        $html .= '<span class="smugmug-gallery__title">' . Helper::esc_html_no_shortcodes($title) . '</span>';
         if ($author !== '') {
             /* translators: %s: SmugMug account name. */
-            $html .= '<span class="smugmug-gallery__meta">' . esc_html(sprintf(__('by %s on SmugMug', 'embedpress'), $author)) . '</span>';
+            $html .= '<span class="smugmug-gallery__meta">' . Helper::esc_html_no_shortcodes(sprintf(__('by %s on SmugMug', 'embedpress'), $author)) . '</span>';
         }
         $html .= '<span class="smugmug-gallery__cta">' . esc_html__('View gallery', 'embedpress') . ' &rarr;</span>';
         $html .= '</a></div>';

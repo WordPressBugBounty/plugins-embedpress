@@ -19,11 +19,15 @@ class Elementor_Enhancer {
 				$params = [];
 			}
 
-			$params['controls']       = $setting['embedpress_pro_youtube_display_controls'];
-			$params['iv_load_policy'] = $setting['embedpress_pro_youtube_display_video_annotations'];
+			// Select and switcher values are not validated by Elementor on save,
+			// so only accept the values the controls actually offer.
+			$controls                 = isset( $setting['embedpress_pro_youtube_display_controls'] ) ? (string) $setting['embedpress_pro_youtube_display_controls'] : '1';
+			$params['controls']       = in_array( $controls, [ '0', '1', '2' ], true ) ? $controls : '1';
+			$annotations              = isset( $setting['embedpress_pro_youtube_display_video_annotations'] ) ? (string) $setting['embedpress_pro_youtube_display_video_annotations'] : '';
+			$params['iv_load_policy'] = in_array( $annotations, [ 'yes', '1' ], true ) ? 1 : 3;
 			$params['fs']             = ( $setting['embedpress_pro_youtube_enable_fullscreen_button'] === 'yes' ) ? 1 : 0;
 			$params['rel']             = ( $setting['embedpress_pro_youtube_display_related_videos'] === 'yes' ) ? 1 : 0;
-			$params['end']            = $setting['embedpress_pro_youtube_end_time'];
+			$params['end']            = isset( $setting['embedpress_pro_youtube_end_time'] ) && '' !== $setting['embedpress_pro_youtube_end_time'] ? absint( $setting['embedpress_pro_youtube_end_time'] ) : '';
 			$params['playsinline']    = 1;
 			if ( $setting['embedpress_pro_youtube_auto_play'] === 'yes' ) {
 				$params['autoplay'] = 1;
@@ -31,9 +35,10 @@ class Elementor_Enhancer {
 			if (isset($setting['embedpress_pro_youtube_mute']) && $setting['embedpress_pro_youtube_mute'] === 'yes' ) {
 				$params['mute'] = 1;
 			}
-			$params['start'] = $setting['embedpress_pro_video_start_time'];
+			$params['start'] = isset( $setting['embedpress_pro_video_start_time'] ) && '' !== $setting['embedpress_pro_video_start_time'] ? absint( $setting['embedpress_pro_video_start_time'] ) : '';
 
-			$params['color'] = $setting['embedpress_pro_youtube_progress_bar_color'];
+			$color           = isset( $setting['embedpress_pro_youtube_progress_bar_color'] ) ? (string) $setting['embedpress_pro_youtube_progress_bar_color'] : 'red';
+			$params['color'] = in_array( $color, [ 'red', 'white' ], true ) ? $color : 'red';
 
 			$params = apply_filters('embedpress/elementor_enhancer_youtube', $params, $setting);
 
@@ -44,9 +49,14 @@ class Elementor_Enhancer {
 			$url = $url[1];
 
 			// Reassemble the url with the new variables.
+			// Every name and value is URL-encoded, so a setting (or a value added
+			// by the filter above) can never leave the iframe's src attribute.
 			$url_modified = $url . '?';
 			foreach ( $params as $paramName => $paramValue ) {
-				$url_modified .= $paramName . '=' . $paramValue . '&';
+				if ( is_array( $paramValue ) || is_object( $paramValue ) ) {
+					continue;
+				}
+				$url_modified .= rawurlencode( (string) $paramName ) . '=' . rawurlencode( (string) $paramValue ) . '&';
 			}
 			// Replaces the old url with the new one.
 			$embed->embed = str_replace( $url_full, rtrim( $url_modified, '&' ), $embed->embed );

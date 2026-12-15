@@ -6,7 +6,7 @@ Tags: embed, embed YouTube, embed PDF, Google Docs, Social Feeds
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.8.0
+Stable tag: 4.8.1
 License: GPLv3 or later
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -64,7 +64,7 @@ Sharing content directly from your website is now one click away. You can instan
 
 EmbedPress makes embedding content on Classic Editor, Gutenberg Block Editor & Elementor completely hassle-free for you with advanced customizations.
 
-You can also effortlessly use advanced [EmbedPress shortcodes](https://embedpress.com/docs/how-to-use-embedpress-shortcodes-page-builders/) to embed content into any of your preferred WordPress page builders, like Beaver Builder & Divi, in less than a minute.
+You can also effortlessly use advanced [EmbedPress shortcodes](https://embedpress.com/docs/how-to-use-embedpress-shortcodes-for-page-builders/) to embed content into any of your preferred WordPress page builders, like Beaver Builder & Divi, in less than a minute.
 
 ### 📈 ANALYZE EMBEDDED CONTENT ANALYTICS [PRO]
 
@@ -89,10 +89,10 @@ You can seamlessly embed YouTube, Wistia, and Vimeo, but EmbedPress and other 25
 -   [Clypit embeds](https://embedpress.com/docs/embed-clypit-audio-wordpress/)
 -   [Daily Motion embeds](https://embedpress.com/docs/embed-dailymotion-videos-wordpress/)
 -   [Funny or Die embeds](https://embedpress.com/docs/embed-funnyordie-videos-wordpress/)
--   [Hulu embeds](https://embedpress.com/docs/embed-hulu-videos-wordpress/)
+-   Hulu embeds
 -   [Kickstarter embeds](https://embedpress.com/docs/embed-kickstarter-videos-wordpress/)
 -   [NFB embeds](https://embedpress.com/docs/embed-nfb-videos-wordpress/)
--   [Sapo Videos embeds](https://embedpress.com/docs/embed-sapo-videos-wordpress/)
+-   [Sapo Videos embeds](https://embedpress.com/docs/how-to-embed-sapo-videos-in-wordpress/)
 -   [SproutVideo embeds](https://embedpress.com/docs/how-to-embed-sproutvideo/)
 -   [TED embeds](https://embedpress.com/docs/embed-ted-videos-wordpress/)
 -   [Twitch embeds](https://embedpress.com/docs/embed-twitch-streams-chat/)
@@ -151,7 +151,7 @@ Embedding Google sources has become easier than ever, whether they're stored in 
 -   [Embed Google Forms](https://embedpress.com/docs/google-forms-embed-wordpress/)
 -   [Embed Google Maps](https://embedpress.com/docs/google-maps-embed-wordpress/)
 -   [Embed Google Drawings](https://embedpress.com/docs/google-drawings-embed-wordpress/)
--   [Embed Google Sheets](https://embedpress.com/docs/embed-google-sheets-wordpress/)
+-   [Embed Google Sheets](https://embedpress.com/docs/how-to-embed-google-sheets-in-wordpress/)
 -   [Embed Google Slides](https://embedpress.com/docs/embed-google-slides-wordpress/)
 
 Check the video tutorial 👇
@@ -179,7 +179,7 @@ EmbedPress supports all of these major options for audio on your WordPress site.
 -   [Embed Boomplay](https://embedpress.com/docs/how-to-embed-boomplay-music/)
 -   [Embed MixCloud](https://embedpress.com/docs/embed-mixcloud-audio-wordpress/)
 -   [Embed SoundCloud](https://embedpress.com/docs/embed-soundcloud-audio-wordpress/)
--   [Embed HuffDuffer](https://embedpress.com/docs/embed-huffduffer-audios-wordpress/)
+-   [Embed HuffDuffer](https://embedpress.com/docs/how-to-embed-huffduffer-podcasts-in-wordpress/)
 -   [Embed Chirbit](https://embedpress.com/docs/embed-chirbit-audio-wordpress/)
 -   [Embed Clyp](https://embedpress.com/docs/embed-clypit-audio-wordpress/)
 -   [iHeartRadio embeds](https://embedpress.com/docs/how-to-embed-iheartradio-podcasts-in-wordpress/)
@@ -408,6 +408,27 @@ Some admin screens load images from embedpress.com and cloud.zoobbe.com (What's 
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
+
+= [4.8.1] – 2026-12-14 =
+- Improved: Security hardening for share meta, widgets and notices.
+- Improved: Renew prompts instead of upgrade prompts when the Pro license has expired.
+- Fixed: Security issue in the flip-book PDF viewer.
+- Fixed: Security issue where text from Google Reviews, YouTube, Instagram, OpenSea, SmugMug and Meetup embeds could run shortcodes.
+- Fixed: PDF and Document embeds crashed the page when PHP mbstring was missing.
+- Fixed: Google Reviews refetch, cache refresh and "Newest" sort issues.
+- Fixed: Extra YouTube API requests for handles, channels and playlists.
+- Fixed: YouTube playlist showed a bare URL when the gallery couldn't load.
+- Fixed: YouTube Mute was ignored with Custom Player on.
+- Fixed: Embeds in synced patterns, widgets and templates missed their styles.
+- Fixed: Elementor PDF widget ignored Tablet and Mobile width.
+- Fixed: PDF shortcode ignored lazy load.
+- Fixed: Flip-book viewer kept filling browser storage.
+- Fixed: Social share links and titles broke in some cases.
+- Fixed: TinyMCE error in the block editor with the Classic Editor plugin.
+- Fixed: Scheduled tasks stayed after deactivation.
+- Fixed: Broken documentation links.
+- Fixed: PDF shortcode button label wasn't translatable with WPML.
+- Few minor bug fixes and improvements.
 
 = [4.8.0] – 2026-12-06 =
 - Added: Embed schedule to show an embed only between a start and an end date.

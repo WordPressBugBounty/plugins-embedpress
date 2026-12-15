@@ -215,7 +215,7 @@ export default function TwitchEdit({ attributes, setAttributes, isSelected, clie
 					onChange={(event) => setState(prev => ({ ...prev, url: event.target.value }))}
 					icon={twitchIcon}
 					DocTitle={__('Learn more about Twitch embed')}
-					docLink={'https://embedpress.com/docs/embed-twitch-wordpress/'}
+					docLink={'https://embedpress.com/docs/embed-twitch-streams-chat/'}
 				/>
 			</div>
 		);

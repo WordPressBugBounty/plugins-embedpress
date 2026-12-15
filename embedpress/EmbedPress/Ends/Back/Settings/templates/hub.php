@@ -184,12 +184,21 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                                 printf(esc_html__('%s, you’ve installed EmbedPress Pro!', 'embedpress'), esc_html($username));
                             ?></h3>
                             <p class="embedpress-font-m embedpress-font-family-dmsans embedpress-mb-16 embedpress-font-m embedpress-banner-sub-header">
-                                <?php esc_html_e('Activate your license key to enable EmbedPress Pro’s features and to start receiving automatic updates and premium support.', 'embedpress'); ?> </p>
-                            <a href="<?php echo esc_url(admin_url('admin.php?page=embedpress&page_type=license')); ?>" class="embedpress-btn embedpress-license-btn   embedpress-activate-license-btn ">
+                                <?php echo $license_status === 'expired'
+                                    ? esc_html__('Renew your license to keep EmbedPress Pro’s features, automatic updates and premium support.', 'embedpress')
+                                    : esc_html__('Activate your license key to enable EmbedPress Pro’s features and to start receiving automatic updates and premium support.', 'embedpress'); ?> </p>
+                            <?php
+                            // Expired: send to the renewal checkout when Pro provides it (embedpress-pro#40).
+                            $ep_license_btn_url = admin_url('admin.php?page=embedpress&page_type=license');
+                            if ($license_status === 'expired' && is_callable(['\Embedpress\Pro\Classes\License_Gate', 'renew_url'])) {
+                                $ep_license_btn_url = \Embedpress\Pro\Classes\License_Gate::renew_url();
+                            }
+                            ?>
+                            <a href="<?php echo esc_url($ep_license_btn_url); ?>"<?php echo $ep_license_btn_url !== admin_url('admin.php?page=embedpress&page_type=license') ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="embedpress-btn embedpress-license-btn   embedpress-activate-license-btn ">
                                 <span class="embedpress-line-height-0 ">
                                     <img src="<?php echo esc_url(EMBEDPRESS_URL_ASSETS . 'images/icons/key-removebg-preview 1.png'); ?>" alt="<?php esc_attr_e('License Key Icon', 'embedpress'); ?>">
                                 </span>
-                                <?php echo  esc_html__('Activate License', 'embedpress'); ?>
+                                <?php echo $license_status === 'expired' ? esc_html__('Renew License', 'embedpress') : esc_html__('Activate License', 'embedpress'); ?>
                             </a>
                         </div>
                     </div>
@@ -457,8 +466,8 @@ $username = $current_user->display_name ? $current_user->display_name : $current
                     ['name' => 'PDF', 'provider' => 'pdf', 'icon' => $icon_src . '/pdf.svg', 'settings_url' => '', 'doc_url' => 'https://wpdeveloper.com/embed-pdf-documents-wordpress', 'arival_status' => 'popular'],
                     ['name' => 'Google Docs', 'provider' => 'google-docs', 'icon' => $icon_src . '/google-docs.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-docs-wordpress/', 'arival_status' => 'popular'],
                     ['name' => 'Google Slides', 'provider' => 'google-slides', 'icon' => $icon_src . '/google-slides.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-slides-wordpress/', 'arival_status' => 'popular'],
-                    ['name' => 'Google Sheets', 'provider' => 'google-sheets', 'icon' => $icon_src . '/google-sheets.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-google-sheets-wordpress/', 'arival_status' => 'popular'],
-                    ['name' => 'MS Word', 'provider' => 'ms-word', 'icon' => $icon_src . '/word.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-word-document-in-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'Google Sheets', 'provider' => 'google-sheets', 'icon' => $icon_src . '/google-sheets.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/how-to-embed-google-sheets-in-wordpress/', 'arival_status' => 'popular'],
+                    ['name' => 'MS Word', 'provider' => 'ms-word', 'icon' => $icon_src . '/word.svg', 'settings_url' => '', 'doc_url' => 'https://embedpress.com/docs/embed-word-documents-in-wordpress/', 'arival_status' => 'popular'],
 
                 ]
             ],

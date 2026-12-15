@@ -412,6 +412,91 @@ class Helper
 		return apply_filters('embedpress_flipbook_renderer_url', $renderer);
 	}
 
+	/**
+	 * Whether a PDF URL handed to a viewer is on the same host as the viewer.
+	 *
+	 * The flipbook viewer runs on the site's own origin and can be opened
+	 * logged-out with any `file=` value, so a PDF from another host would be
+	 * parsed in the site's origin (CVE-2024-4367). An empty value is allowed
+	 * (the viewer then shows nothing), as is a relative URL.
+	 *
+	 * The scheme is not compared here: the viewer's in-browser check compares
+	 * the full origin, and an http PDF on an https page is blocked by the
+	 * browser as mixed content anyway.
+	 *
+	 * @param string $file       PDF URL from the request.
+	 * @param string $viewer_url URL the viewer page is served from.
+	 * @return bool
+	 */
+	public static function is_same_origin_pdf_url($file, $viewer_url)
+	{
+		if (!is_string($file)) {
+			return true;
+		}
+
+		// The browser's URL parser strips leading/trailing C0 controls and
+		// spaces (U+0000–U+0020) before parsing; parse_url() does not. Without
+		// this, " //evil.tld/a.pdf" looks relative here but resolves to
+		// evil.tld in the viewer. Trim the same set so both parse one string.
+		$file = trim($file, "\x00..\x20");
+		if ('' === $file) {
+			return true;
+		}
+
+		// Reject remaining control characters and backslashes, which browsers
+		// normalise differently from parse_url() (e.g. "https:\\evil.tld", or a
+		// tab inside "/\t/evil.tld", which the browser drops).
+		if (preg_match('/[\x00-\x1F\x7F\\\\]/', $file)) {
+			return false;
+		}
+
+		$parts = wp_parse_url($file);
+		if (false === $parts) {
+			return false;
+		}
+
+		// Relative path ("/wp-content/uploads/a.pdf"): same origin by definition.
+		// A protocol-relative "//host/..." has a host and is checked below.
+		if (!isset($parts['host']) && !isset($parts['scheme'])) {
+			return true;
+		}
+
+		if (!isset($parts['scheme'], $parts['host']) || !in_array(strtolower($parts['scheme']), ['http', 'https'], true)) {
+			return false;
+		}
+
+		$viewer = wp_parse_url($viewer_url);
+		if (empty($viewer['host'])) {
+			return false;
+		}
+
+		$file_port   = self::normalize_url_port($parts);
+		$viewer_port = self::normalize_url_port($viewer);
+
+		return strtolower($parts['host']) === strtolower($viewer['host']) && $file_port === $viewer_port;
+	}
+
+	/**
+	 * Port of a parsed URL, or null when it is absent or the scheme's default
+	 * (":443" on https, ":80" on http), the way browsers treat it, so
+	 * "https://site:443/a.pdf" and "https://site/a.pdf" compare equal.
+	 *
+	 * @param array $parts Result of wp_parse_url().
+	 * @return int|null
+	 */
+	private static function normalize_url_port($parts)
+	{
+		if (!isset($parts['port'])) {
+			return null;
+		}
+
+		$port     = (int) $parts['port'];
+		$defaults = ['http' => 80, 'https' => 443];
+		$scheme   = isset($parts['scheme']) ? strtolower($parts['scheme']) : '';
+
+		return (isset($defaults[$scheme]) && $defaults[$scheme] === $port) ? null : $port;
+	}
+
 	public static  function get_extension_from_file_url($url)
 	{
 		$path = parse_url((string) $url, PHP_URL_PATH);
@@ -861,7 +946,9 @@ class Helper
 		$style = isset($attributes['width']) ? 'style="max-width: ' . esc_attr($attributes['width']) . 'px;"' : '';
 
 
-		$page_url = urlencode(get_permalink() . '?hash=' . $content_id . '&unique=' . $content_hash);
+		// add_query_arg() appends with & when the permalink already has a query
+		// string (plain permalinks: ?p=123), so hash and unique stay real args.
+		$page_url = urlencode(add_query_arg(['hash' => $content_id, 'unique' => $content_hash], get_permalink()));
 
 		$social_icons = '<div class="ep-social-share-wraper"' . $style . ' ><div class="ep-social-share share-position-' . esc_attr($share_position) . '">';
 
@@ -1217,12 +1304,22 @@ class Helper
 
 
 
+	/**
+	 * Whether EmbedPress Pro is installed and its features are switched on.
+	 *
+	 * Filter `embedpress/pro_features_enabled` lets Pro report that its
+	 * features are paused (license grace period ended), so free shows the
+	 * normal upsell UI instead of Pro controls that would do nothing.
+	 * Defaults to true, so Pro versions without the filter behave as before.
+	 *
+	 * @return bool
+	 */
 	public static function is_pro_active()
 	{
-		if (defined('EMBEDPRESS_SL_ITEM_SLUG')) {
-			return true;
+		if (!defined('EMBEDPRESS_SL_ITEM_SLUG')) {
+			return false;
 		}
-		return false;
+		return (bool) apply_filters('embedpress/pro_features_enabled', true);
 	}
 
 	/**
@@ -1397,11 +1494,20 @@ class Helper
 			return false;
 		}
 
-		// Get license status
 		$license_status = get_option('embedpress_pro_software__license_status', '');
 
-		// Pro features are enabled only if license is valid
-		return $license_status === 'valid';
+		if ($license_status === 'valid') {
+			return true;
+		}
+
+		// A Pro version with the license grace period hooks
+		// `embedpress/pro_features_enabled` and writes `expired`/`disabled`
+		// here as soon as the license server reports it, on day 0 of the
+		// grace period. Features stay on until that gate pauses Pro, which
+		// is_pro_active() above already reflects. Older Pro versions don't
+		// hook the filter and keep the strict `valid` check.
+		return in_array($license_status, ['expired', 'disabled'], true)
+			&& has_filter('embedpress/pro_features_enabled');
 	}
 
 	/**
@@ -1411,7 +1517,11 @@ class Helper
 	 */
 	public static function get_license_info()
 	{
-		$is_pro_active = self::is_pro_active();
+		// "Pro installed", not "Pro features on": a paused Pro license must
+		// still be treated as a Pro customer (hub.php shows "License Expired",
+		// not the free "Upgrade to Pro" banner). Feature gating uses
+		// is_features_enabled below.
+		$is_pro_active = defined('EMBEDPRESS_SL_ITEM_SLUG');
 		$license_status = '';
 		$license_key = '';
 		$license_data = [];
@@ -1437,7 +1547,7 @@ class Helper
 				$license_key = $license_data['license_key'];
 			}
 
-			$is_features_enabled = ($license_status === 'valid');
+			$is_features_enabled = self::is_pro_active() && $license_status === 'valid';
 		}
 
 		return [
@@ -2219,5 +2329,80 @@ class Helper
 		return hash_equals(self::yt_video_sig($video_id), $sig);
 	}
 
+	/**
+	 * Hide `[` / `]` from the shortcode parser in markup built from remote
+	 * text: Google reviews, YouTube titles, Instagram captions, NFT names,
+	 * SmugMug titles, Meetup events (#487).
+	 *
+	 * Our dynamic block output runs through core do_shortcode() (the_content,
+	 * priority 11), and Elementor runs its own pass over widget HTML, so a
+	 * third party who writes `[some_shortcode]` into a review or a video title
+	 * would run that shortcode on the site. esc_html() / esc_attr() keep the
+	 * brackets; these entities render the same characters in the browser.
+	 *
+	 * Zero-padded on purpose: every do_shortcode() pass ends with
+	 * unescape_invalid_shortcodes(), which turns `&#91;` / `&#93;` back into
+	 * real brackets, so content that gets a second pass (Elementor's element
+	 * cache, an enclosing shortcode) would run the payload. `&#091;` is not in
+	 * that map.
+	 *
+	 * Call it on the final string: wp_kses() / wp_kses_post() normalise
+	 * `&#091;` to `&#91;`, so encode after them, never before.
+	 *
+	 * Safe for text nodes and attribute values (both decode entities). Not for
+	 * <script> or <style> contents: use json_no_shortcodes() for inline JSON.
+	 *
+	 * @param string $html Already escaped HTML.
+	 * @return string
+	 */
+	public static function no_shortcodes($html)
+	{
+		return str_replace(['[', ']'], ['&#091;', '&#093;'], (string) $html);
+	}
 
+	/**
+	 * esc_html() for remote text, with shortcode brackets encoded (#487).
+	 *
+	 * @param mixed $text Raw text.
+	 * @return string
+	 */
+	public static function esc_html_no_shortcodes($text)
+	{
+		return self::no_shortcodes(esc_html((string) $text));
+	}
+
+	/**
+	 * esc_attr() for remote text, with shortcode brackets encoded (#487).
+	 * do_shortcode() also runs shortcodes inside attribute values.
+	 *
+	 * @param mixed $text Raw text.
+	 * @return string
+	 */
+	public static function esc_attr_no_shortcodes($text)
+	{
+		return self::no_shortcodes(esc_attr((string) $text));
+	}
+
+	/**
+	 * Encode `[` / `]` inside the string literals of a JSON document as
+	 * `\u005b` / `\u005d` (#487), for JSON printed inside <script>. HTML
+	 * entities don't work there, and the structural array brackets must stay,
+	 * so only string contents change. JSON parsers read the same values back.
+	 *
+	 * @param string $json Output of wp_json_encode().
+	 * @return string Encoded JSON, or '' if the regex failed (fail closed).
+	 */
+	public static function json_no_shortcodes($json)
+	{
+		// Unrolled, possessive string-literal pattern: linear time, so long
+		// strings can't exhaust the PCRE JIT stack.
+		$out = preg_replace_callback(
+			'/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"/s',
+			function ($m) {
+				return str_replace(['[', ']'], ['\u005b', '\u005d'], $m[0]);
+			},
+			(string) $json
+		);
+		return is_string($out) ? $out : '';
+	}
 }

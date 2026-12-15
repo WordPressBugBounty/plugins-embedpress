@@ -132,7 +132,7 @@ export default function WistiaEdit({ attributes, setAttributes, isSelected, clie
 					onChange={(event) => setState(prev => ({ ...prev, url: event.target.value }))}
 					icon={wistiaIcon}
 					DocTitle={__('Learn more about Wistia embed')}
-					docLink={'https://embedpress.com/docs/embed-wistia-wordpress/'}
+					docLink={'https://embedpress.com/docs/embed-wistia-videos-wordpress/'}
 				/>
 			</div>
 		);

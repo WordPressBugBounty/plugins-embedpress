@@ -11,7 +11,7 @@
 			printf(
 				/* translators: 1: opening docs link tag, 2: closing link tag */
 				esc_html__( 'Embed in any page builder or theme that has no EmbedPress block or widget. Paste a link, generate the shortcode and paste it where the embed should show. %1$sRead the docs%2$s', 'embedpress' ),
-				'<a class="ep-link" href="https://embedpress.com/docs/how-to-use-embedpress-shortcodes-page-builders/" target="_blank" rel="noopener">',
+				'<a class="ep-link" href="https://embedpress.com/docs/how-to-use-embedpress-shortcodes-for-page-builders/" target="_blank" rel="noopener">',
 				' <span aria-hidden="true">↗</span></a>'
 			);
 		?></p>
@@ -151,7 +151,7 @@
 						<div class="ep-shortcode__ref-example"><code><?php echo esc_html( $ref['example'] ); ?></code></div>
 					</details>
 				<?php endforeach; ?>
-				<a class="ep-shortcode__attrs-more" href="<?php echo esc_url( 'https://embedpress.com/docs/how-to-use-embedpress-shortcodes-page-builders/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See all attributes in the docs', 'embedpress' ); ?></a>
+				<a class="ep-shortcode__attrs-more" href="<?php echo esc_url( 'https://embedpress.com/docs/how-to-use-embedpress-shortcodes-for-page-builders/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See all attributes in the docs', 'embedpress' ); ?></a>
 			</div>
 		</div>
 		<?php if (empty($pro_active) || !$pro_active) : ?>

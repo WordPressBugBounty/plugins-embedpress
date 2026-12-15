@@ -125,7 +125,7 @@
             </li>
 
             <?php
-            if (isset($pro_active) && $pro_active) {
+            if (!empty($pro_active) || !empty($pro_installed)) {
                 do_action('ep_before_license_menu'); ?>
                 <li class="sidebar__item <?php echo 'license' === $template ? 'show' : ''; ?>">
                     <a href="<?php echo esc_url($ep_page . '&page_type=license'); ?>" class="sidebar__link <?php echo 'license' === $template ? 'active' : ''; ?>"><span><i class="ep-icon ep-lock"></i></span> <?php esc_html_e("License", "embedpress"); ?></a>
@@ -138,7 +138,7 @@
 
 
         <?php
-        if (empty($pro_active) || !$pro_active) {
+        if (empty($pro_active) && empty($pro_installed)) {
             do_action('ep_before_premium_menu'); ?>
 
             <div class="premium-button">
