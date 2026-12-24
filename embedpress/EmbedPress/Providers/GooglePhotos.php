@@ -125,7 +125,9 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
              * @param string[]  $photos Photo base URLs (no size suffix).
              * @param string    $title  Album title (og:title), may be empty.
              */
-            return (string) apply_filters('embedpress/google_photos/gallery_html', '', $props, $photos, $title);
+            // The album title is remote text that the album owner controls and
+            // this markup goes through do_shortcode(): encode brackets (#520).
+            return Helper::no_shortcodes((string) apply_filters('embedpress/google_photos/gallery_html', '', $props, $photos, $title));
         }
 
         foreach ($photos as $photo) {
@@ -173,7 +175,8 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
         $attributes_string = '';
         foreach ($attributes as $key => $value) {
             if ($value !== null) {
-                $attributes_string .= sprintf(' %s="%s"', $key, $value);
+                // Remote values (album title) must not run shortcodes (#520).
+                $attributes_string .= sprintf(' %s="%s"', esc_attr($key), Helper::esc_attr_no_shortcodes($value));
             }
         }
 
@@ -181,7 +184,7 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
         return sprintf(
             "<div class=\"pa-%s-widget\" style=\"%s\" %s>%s</div>%s\n",
             esc_attr($props->mode),
-            $style,
+            esc_attr($style),
             $attributes_string,
             $items_code,
             $external_link_html
@@ -286,6 +289,26 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
         return in_array($mode, $modes, true) ? $mode : self::DEFAULT_MODE;
     }
 
+    /**
+     * Keep the background colour when it is empty or looks like a CSS colour
+     * (hex with or without #, rgb()/rgba()/hsl()/hsla(), or a colour name);
+     * otherwise use the default black.
+     *
+     * @param mixed $color
+     * @return string
+     */
+    private static function sanitize_color($color)
+    {
+        $color = trim((string) $color);
+        if ($color === ''
+            || preg_match('/^#?(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $color)
+            || preg_match('/^(?:rgba?|hsla?)\(\s*[0-9.,%\s\/deg]+\)$/i', $color)
+            || preg_match('/^[a-z]{3,20}$/i', $color)) {
+            return $color;
+        }
+        return '#000000';
+    }
+
     private function create_default_attr()
     {
         $props = new \stdClass();
@@ -316,7 +339,8 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
             return $html;
         }
 
-        $src_url = urldecode($params['url']);
+        // No urldecode(): it turned %22%3E back into "> after esc_url() let it through.
+        $src_url = esc_url_raw($params['url']);
 
         $width = $params['width'] ?? 600;
         $height = $params['height'] ?? 450;
@@ -331,7 +355,7 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
         $enlarge = isset($params['mediaitemsEnlarge']) ? Helper::getBooleanParam($params['mediaitemsEnlarge']) : false;
         $stretch = isset($params['mediaitemsStretch']) ? Helper::getBooleanParam($params['mediaitemsStretch']) : false;
         $cover = isset($params['mediaitemsCover']) ? Helper::getBooleanParam($params['mediaitemsCover']) : false;
-        $backgroundColor = $params['backgroundColor'] ?? '#000000';
+        $backgroundColor = self::sanitize_color($params['backgroundColor'] ?? '#000000');
 
         $photos_link = isset($params['photos_link']) ? Helper::getBooleanParam($params['photos_link']) : true;
         $html = $this->get_embeded_content(
@@ -365,7 +389,8 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
     {
         $params = $this->getParams();
 
-        $src_url = urldecode($params['url']);
+        // No urldecode(): it turned %22%3E back into "> after esc_url() let it through.
+        $src_url = esc_url_raw($params['url']);
 
         $width = $params['maxwidth'] ?? $params['width'] ?? 600;
         $height = $params['maxheight'] ?? $params['height'] ?? 450;
@@ -381,7 +406,7 @@ class GooglePhotos extends ProviderAdapter implements ProviderInterface
         $enlarge = isset($params['mediaitemsEnlarge']) ? Helper::getBooleanParam($params['mediaitemsEnlarge']) : false;
         $stretch = isset($params['mediaitemsStretch']) ? Helper::getBooleanParam($params['mediaitemsStretch']) : false;
         $cover = isset($params['mediaitemsCover']) ? Helper::getBooleanParam($params['mediaitemsCover']) : false;
-        $backgroundColor = $params['backgroundColor'] ?? '#000000';
+        $backgroundColor = self::sanitize_color($params['backgroundColor'] ?? '#000000');
         $photos_link = isset($params['photos_link']) ? Helper::getBooleanParam($params['photos_link'], true) : true;
         $showTitle = isset($params['showTitle']) ? Helper::getBooleanParam($params['showTitle'], true) : true;
 

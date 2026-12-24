@@ -890,6 +890,8 @@ class Core
         foreach ($hooks as $hook) {
             wp_unschedule_hook($hook);
         }
+        // Analytics background content scan (#291)
+        wp_clear_scheduled_hook('embedpress_content_scan');
     }
 
     /**

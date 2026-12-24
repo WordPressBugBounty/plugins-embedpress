@@ -28,6 +28,16 @@ class Data_Collector
     private static $download_count_cache = [];
 
     /**
+     * Background content scan for large sites (#291): stored result, in-flight
+     * progress, "content changed since the last scan" flag, cron hook, run lock.
+     */
+    const CONTENT_SCAN_OPTION       = 'embedpress_content_scan_counts';
+    const CONTENT_SCAN_STATE_OPTION = 'embedpress_content_scan_state';
+    const CONTENT_SCAN_DIRTY_OPTION = 'embedpress_content_scan_dirty';
+    const CONTENT_SCAN_HOOK         = 'embedpress_content_scan';
+    const CONTENT_SCAN_LOCK         = 'embedpress_content_scan_lock';
+
+    /**
      * Whether the Pro collector has been resolved yet. Distinct from
      * `$pro_collector === null`, which is also the "resolved to nothing"
      * state on a free install.
@@ -1339,25 +1349,30 @@ class Data_Collector
             }
         }
 
-        // 2) Fallback: DB-side COUNTs with LIKE conditions.
-        //
-        // These LIKE '%...%' predicates cannot use an index, so each query is a
-        // full scan of wp_posts.post_content. On very large sites that scan can
-        // take tens of seconds and was reported to block a request for ~1 minute
-        // on 100k+ posts. Guard the synchronous scan behind a size threshold: past
-        // it, skip the scan and cache a zeroed, flagged result rather than stalling
-        // the request. The threshold (and the skip itself) are filterable so a site
-        // that wants exact counts can opt back in.
-        $posts_total = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts}");
-        $scan_threshold = (int) apply_filters('embedpress_content_count_scan_threshold', 50000);
-
-        if ($scan_threshold > 0 && $posts_total > $scan_threshold) {
-            $data['scan_skipped'] = true;
-            // Cache the skip for a day so we don't re-run COUNT(*) on every request.
-            set_transient($cache_key, $data, DAY_IN_SECONDS);
-            return $data;
+        // 2) Fallback: scan post content. LIKE '%...%' can't use an index, so every
+        // query reads the whole table. Only small sites scan inline; larger sites
+        // read the result of a batched background scan (run_content_scan()), so an
+        // admin request never blocks on a full-table scan (#291).
+        if ($this->count_scannable_posts() <= $this->get_content_scan_sync_limit()) {
+            $data = $this->scan_content_range();
+        } else {
+            $data = $this->get_stored_content_counts();
         }
 
+        // Cache for 12 hours. Saves clear it (Content_Cache_Manager), which on a
+        // large site only marks the stored scan result for a background rescan.
+        set_transient($cache_key, $data, 12 * HOUR_IN_SECONDS);
+
+        return $data;
+    }
+
+    /**
+     * SQL conditions limiting the content scan to content-bearing posts.
+     *
+     * @return string
+     */
+    private function get_content_scan_conditions()
+    {
         // Limit to common content-bearing post types; allow filtering
         $allowed_post_types = apply_filters('embedpress_content_count_post_types', [
             'post', 'page', 'product', 'event', 'portfolio'
@@ -1367,27 +1382,71 @@ class Data_Collector
         });
 
         $status_condition = "p.post_status IN ('publish','draft','private','future')";
-        $post_type_condition = '';
         if (!empty($allowed_post_types)) {
             $escaped = array_map('esc_sql', $allowed_post_types);
-            $types_in = "'" . implode("','", $escaped) . "'";
-            $post_type_condition = " AND p.post_type IN (" . $types_in . ")";
-        } else {
-            // Fall back to excluding obviously irrelevant types
-            $post_type_condition = " AND p.post_type NOT IN ('revision','attachment','nav_menu_item')";
+            return $status_condition . " AND p.post_type IN ('" . implode("','", $escaped) . "')";
         }
 
-        // Gutenberg: posts containing EmbedPress blocks (stored as comments in content)
+        // Fall back to excluding obviously irrelevant types
+        return $status_condition . " AND p.post_type NOT IN ('revision','attachment','nav_menu_item')";
+    }
+
+    /**
+     * Number of posts the content scan reads (served from the type/status index).
+     *
+     * @return int
+     */
+    private function count_scannable_posts()
+    {
+        global $wpdb;
+
+        $conditions = $this->get_content_scan_conditions();
+
+        return (int) $wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->posts} p WHERE {$conditions}");
+    }
+
+    /**
+     * Largest site, in scannable posts, whose content is still scanned inline.
+     *
+     * @return int
+     */
+    private function get_content_scan_sync_limit()
+    {
+        return (int) apply_filters('embedpress_content_scan_sync_limit', 2000);
+    }
+
+    /**
+     * Count posts with EmbedPress content, optionally within a post ID range.
+     *
+     * @param int $after_id Exclusive lower ID bound.
+     * @param int $up_to_id Inclusive upper ID bound; 0 scans every post.
+     * @return array{elementor:int,gutenberg:int,shortcode:int,total:int}
+     */
+    private function scan_content_range($after_id = 0, $up_to_id = 0)
+    {
+        global $wpdb;
+
+        $conditions = $this->get_content_scan_conditions();
+        $meta_range = '';
+        if ($up_to_id > 0) {
+            $conditions .= $wpdb->prepare(' AND p.ID > %d AND p.ID <= %d', $after_id, $up_to_id);
+            // Range the meta side too, so the Elementor query can't read every
+            // _elementor_data row in each batch when MySQL starts from postmeta.
+            $meta_range = $wpdb->prepare(' AND pm.post_id > %d AND pm.post_id <= %d', $after_id, $up_to_id);
+        }
+
+        // Gutenberg: posts containing EmbedPress blocks. '%wp:embedpress/%' also
+        // matches every '<!-- wp:embedpress/' the old second pattern looked for.
         $gutenberg_count = (int) $wpdb->get_var(
             "SELECT COUNT(*) FROM {$wpdb->posts} p
-             WHERE {$status_condition} {$post_type_condition}
-               AND (p.post_content LIKE '%<!-- wp:embedpress/%' OR p.post_content LIKE '%wp:embedpress/%')"
+             WHERE {$conditions}
+               AND p.post_content LIKE '%wp:embedpress/%'"
         );
 
         // Shortcode: posts containing [embedpress*] shortcodes
         $shortcode_count = (int) $wpdb->get_var(
             "SELECT COUNT(*) FROM {$wpdb->posts} p
-             WHERE {$status_condition} {$post_type_condition}
+             WHERE {$conditions}
                AND (
                     p.post_content LIKE '%[embedpress %' OR
                     p.post_content LIKE '%[embedpress]%' OR
@@ -1404,23 +1463,129 @@ class Data_Collector
                 "SELECT COUNT(DISTINCT pm.post_id)
                  FROM {$wpdb->postmeta} pm
                  INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
-                 WHERE {$status_condition} {$post_type_condition}
+                 WHERE {$conditions}{$meta_range}
                    AND pm.meta_key = '_elementor_data'
                    AND (pm.meta_value LIKE '%embedpress%' OR pm.meta_value LIKE '%Embedpress%')"
             );
         }
 
-        $data['elementor'] = $elementor_count;
-        $data['gutenberg'] = $gutenberg_count;
-        $data['shortcode'] = $shortcode_count;
-        $data['total'] = $data['elementor'] + $data['gutenberg'] + $data['shortcode'];
+        return [
+            'elementor' => $elementor_count,
+            'gutenberg' => $gutenberg_count,
+            'shortcode' => $shortcode_count,
+            'total'     => $elementor_count + $gutenberg_count + $shortcode_count,
+        ];
+    }
 
-        // Cache for 12 hours to avoid re-running the full-table LIKE scan often.
-        // Cache is invalidated on post/Elementor save (Content_Cache_Manager), so a
-        // long TTL only affects sites where nothing changes for a while.
-        set_transient($cache_key, $data, 12 * HOUR_IN_SECONDS);
+    /**
+     * Counts from the last background scan; queues a rescan when missing,
+     * changed since, or older than a day.
+     *
+     * @return array{elementor:int,gutenberg:int,shortcode:int,total:int}
+     */
+    private function get_stored_content_counts()
+    {
+        $stored = get_option(self::CONTENT_SCAN_OPTION);
 
-        return $data;
+        if (!is_array($stored) || !isset($stored['counts'], $stored['time'])) {
+            $this->schedule_content_scan();
+            return ['elementor' => 0, 'gutenberg' => 0, 'shortcode' => 0, 'total' => 0];
+        }
+
+        if (get_option(self::CONTENT_SCAN_DIRTY_OPTION) || $stored['time'] < time() - DAY_IN_SECONDS) {
+            $this->schedule_content_scan();
+        }
+
+        return $stored['counts'];
+    }
+
+    /**
+     * Queue the background content scan, at most once per interval.
+     *
+     * @return void
+     */
+    private function schedule_content_scan()
+    {
+        if (wp_next_scheduled(self::CONTENT_SCAN_HOOK)) {
+            return;
+        }
+
+        $when = time();
+
+        // An interrupted scan resumes right away; a new one waits out the interval.
+        $stored = get_option(self::CONTENT_SCAN_OPTION);
+        if (!get_option(self::CONTENT_SCAN_STATE_OPTION) && is_array($stored) && isset($stored['time'])) {
+            $interval = (int) apply_filters('embedpress_content_scan_interval', 6 * HOUR_IN_SECONDS);
+            $when = max($when, (int) $stored['time'] + $interval);
+        }
+
+        wp_schedule_single_event($when, self::CONTENT_SCAN_HOOK);
+    }
+
+    /**
+     * WP-Cron callback: count EmbedPress content in post ID batches so no single
+     * query reads the whole posts table. Resumes across cron runs until done.
+     *
+     * @return void
+     */
+    public function run_content_scan()
+    {
+        global $wpdb;
+
+        if (get_transient(self::CONTENT_SCAN_LOCK)) {
+            return;
+        }
+
+        $time_limit = max(0, (int) apply_filters('embedpress_content_scan_time_limit', 15));
+        set_transient(self::CONTENT_SCAN_LOCK, 1, $time_limit + MINUTE_IN_SECONDS);
+
+        $state = get_option(self::CONTENT_SCAN_STATE_OPTION);
+        if (!is_array($state)) {
+            $state = [
+                'cursor'  => 0,
+                'max_id'  => (int) $wpdb->get_var("SELECT MAX(ID) FROM {$wpdb->posts}"),
+                'started' => time(),
+                'counts'  => ['elementor' => 0, 'gutenberg' => 0, 'shortcode' => 0],
+            ];
+            // Saves from here on are picked up by the next scan.
+            delete_option(self::CONTENT_SCAN_DIRTY_OPTION);
+        }
+
+        $batch_size = max(1, (int) apply_filters('embedpress_content_scan_batch_size', 2000));
+        $deadline = time() + $time_limit;
+
+        while ($state['cursor'] < $state['max_id']) {
+            $up_to_id = min($state['cursor'] + $batch_size, $state['max_id']);
+            $counts = $this->scan_content_range($state['cursor'], $up_to_id);
+
+            $state['counts']['elementor'] += $counts['elementor'];
+            $state['counts']['gutenberg'] += $counts['gutenberg'];
+            $state['counts']['shortcode'] += $counts['shortcode'];
+            $state['cursor'] = $up_to_id;
+
+            if (time() >= $deadline) {
+                break;
+            }
+        }
+
+        if ($state['cursor'] < $state['max_id']) {
+            update_option(self::CONTENT_SCAN_STATE_OPTION, $state, false);
+            delete_transient(self::CONTENT_SCAN_LOCK);
+            wp_schedule_single_event(time() + MINUTE_IN_SECONDS, self::CONTENT_SCAN_HOOK);
+            return;
+        }
+
+        $counts = $state['counts'];
+        $counts['total'] = $counts['elementor'] + $counts['gutenberg'] + $counts['shortcode'];
+
+        update_option(self::CONTENT_SCAN_OPTION, [
+            'counts' => $counts,
+            'time'   => $state['started'],
+        ], false);
+
+        delete_option(self::CONTENT_SCAN_STATE_OPTION);
+        delete_transient(self::CONTENT_SCAN_LOCK);
+        delete_transient('embedpress_total_content_count');
     }
 
     /**
@@ -2241,6 +2406,13 @@ class Data_Collector
     public function clear_content_count_cache()
     {
         delete_transient('embedpress_total_content_count');
+
+        // Only flag the background scan result. The next read queues a rescan,
+        // so saving a post never runs a content scan. A separate option, so a
+        // save during the first-ever scan is not lost.
+        if (!get_option(self::CONTENT_SCAN_DIRTY_OPTION)) {
+            update_option(self::CONTENT_SCAN_DIRTY_OPTION, 1, false);
+        }
     }
 
     /**

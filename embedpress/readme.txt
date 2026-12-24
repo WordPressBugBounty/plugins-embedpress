@@ -6,7 +6,7 @@ Tags: embed, embed YouTube, embed PDF, Google Docs, Social Feeds
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.8.1
+Stable tag: 4.8.2
 License: GPLv3 or later
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -408,6 +408,20 @@ Some admin screens load images from embedpress.com and cloud.zoobbe.com (What's 
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
+
+= [4.8.2] – 2026-12-24 =
+- Improved: Security hardening for Calendly, Google Photos and the classic editor.
+- Improved: YouTube player API loads only after marketing consent with WP Consent API plugins.
+- Improved: "Total embeds" count runs in the background on large sites.
+- Improved: Flip-book settings button and page fields have names for screen readers.
+- Fixed: Security issue in the flip-book link highlight color.
+- Fixed: Security issue where a Google Photos album title could run shortcodes.
+- Fixed: Vidstead videos were sandboxed and couldn't autoplay.
+- Fixed: Calendly links in the [embedpress] shortcode showed a bare URL instead of the booking widget.
+- Fixed: Dismissing one admin notice hid later notices for all users.
+- Fixed: Elementor PDF widget showed an oversized grey box on desktop after 4.8.1.
+- Fixed: PDFs with an uppercase .PDF name, a ?query link, a www/https link or offloaded to cloud storage opened in the browser's viewer instead of EmbedPress.
+- Few minor bug fixes and improvements.
 
 = [4.8.1] – 2026-12-14 =
 - Improved: Security hardening for share meta, widgets and notices.

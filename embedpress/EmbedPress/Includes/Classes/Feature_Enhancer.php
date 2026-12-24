@@ -9,6 +9,7 @@ use \Elementor\Controls_Manager;
 use EmbedPress\Providers\TemplateLayouts\YoutubeLayout;
 use EmbedPress\Providers\TikTok;
 use EmbedPress\Providers\Spreaker;
+use EmbedPress\Providers\Vidstead;
 use EmbedPress\Providers\Wrapper;
 use EmbedPress\Providers\GooglePhotos;
 use EmbedPress\Providers\Smugmug;
@@ -150,6 +151,15 @@ class Feature_Enhancer
 		if (strpos($url, 'spreaker.com') !== false) {
 			$spreaker = new Spreaker($url, $atts);
 			if ($spreaker->validateUrl($spreaker->getUrl(false))) {
+				return true;
+			}
+		}
+		// Vidstead: WordPress only finds it through oEmbed discovery, which
+		// sandboxes the iframe and drops its `allow` attribute. Use our
+		// provider so the player keeps its own markup (#379).
+		if (strpos($url, 'vidstead.com/') !== false) {
+			$vidstead = new Vidstead($url, $atts);
+			if ($vidstead->validateUrl($vidstead->getUrl(false))) {
 				return true;
 			}
 		}

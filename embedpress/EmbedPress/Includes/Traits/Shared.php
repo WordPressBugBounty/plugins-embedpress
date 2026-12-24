@@ -62,6 +62,8 @@ trait Shared
 
         self::$cache_bank = CacheBank::get_instance();
 
+        $this->clear_stuck_notice_flag();
+
         try {
             $this->notices();
         } catch (\Exception $e) {
@@ -70,6 +72,40 @@ trait Shared
 
         // Remove OLD notice from 1.0.0 (if other WPDeveloper plugin has notice)
         NoticeRemover::get_instance('1.0.0');
+    }
+
+    /**
+     * Delete the site-wide "a notice was just dismissed" flag when it is stuck.
+     *
+     * Older wp-notice copies pass time() + 10 hours as the transient's lifetime,
+     * so after any dismissal the flag stays for decades and hides every later
+     * notice for all users. The bundled copy is fixed, but the flag is shared:
+     * another plugin with an old copy can save it again, so check on each load.
+     * A normal flag (10 hours or less left) and per-user dismissals are kept.
+     *
+     * @return void
+     */
+    private function clear_stuck_notice_flag()
+    {
+        $flag = 'wpnotice_priority_time_expired';
+
+        // Once per site, whatever its lifetime: with a persistent object cache
+        // the lifetime can't be read, so the check below can't see a stuck flag.
+        if (!get_option('embedpress_notice_flag_cleared')) {
+            delete_transient($flag);
+            update_option('embedpress_notice_flag_cleared', 1);
+            return;
+        }
+
+        // wp-notice reads the same transient later in this request.
+        if (wp_using_ext_object_cache() || !get_transient($flag)) {
+            return;
+        }
+
+        $lifetime = defined('WPNOTICE_EXPIRED_TIME') ? (int) WPNOTICE_EXPIRED_TIME : 10 * HOUR_IN_SECONDS;
+        if ((int) get_option('_transient_timeout_' . $flag) > time() + $lifetime) {
+            delete_transient($flag);
+        }
     }
 
     public function notices()
@@ -128,10 +164,10 @@ trait Shared
             ],
         ];
 
-        // Black Friday 2026 (Figma: Black-Friday-2026 → Admin Notice EmbedPress, node 723-9094).
-        $bfcm_2026_message = '<div class="bfcm_2026_notice"><p class="notice-message"><span class="notice-emoji">🛍️</span> <strong>Black Friday Sale:</strong> Embed YouTube, PDFs, Google Docs &amp; 250+ sources, with custom branding, protection &amp; analytics &ndash; <strong>now up to 40% OFF!</strong></p>
+        // Holiday 2026 (Figma: Holiday-Campaign-2026, node 1128-8026).
+        $holiday_2026_message = '<div class="holiday_2026_notice"><p class="notice-message">Get custom branding, ads, content protection, analytics and more with 250+ embed sources &ndash; <strong>now up to 30% OFF!</strong></p>
         <div class="notice-links">
-            <a class="button button-primary" href="https://embedpress.com/bfcm2026/admin-notice" target="_blank">Upgrade To Pro Now</a>
+            <a class="button button-primary" href="https://embedpress.com/holiday2026/admin-notice" target="_blank">Upgrade To Pro Now</a>
             <a class="embedpress-notice-dismiss-button dismiss-btn" data-dismiss="true" href="#" target="_blank">I Want To Pay Full Price</a>
         </div>
         </div>';
@@ -143,16 +179,16 @@ trait Shared
         $is_wp_dashboard = is_admin() && !wp_doing_ajax() && $pagenow === 'index.php';
 
         $notices->add(
-            '_bfcm_2026_notice',
+            '_holiday_2026_notice',
             [
                 'thumbnail' => $_assets_url . 'images/full-logo.svg',
-                'html'      => $bfcm_2026_message,
+                'html'      => $holiday_2026_message,
             ],
             [
-                'start'       => strtotime('15th November 2026'),
+                'start'       => strtotime('20th December 2026'),
                 'recurrence'  => false,
                 'dismissible' => true,
-                'expire'      => strtotime('11:59:59pm 14th December 2026'),
+                'expire'      => strtotime('11:59:59pm 14th January 2027'),
                 'display_if'  => !is_plugin_active('embedpress-pro/embedpress-pro.php') && $is_wp_dashboard,
             ]
         );
@@ -165,13 +201,13 @@ trait Shared
         // page, leave those two out for this request only. Their schedule and
         // dismissal state are not changed, and they come back on other pages
         // and after the sale.
-        $bfcm_2026 = $notices->notices['_bfcm_2026_notice'];
-        $show_bfcm_2026 = $bfcm_2026->options('display_if')
-            && $notices->time() > $bfcm_2026->options('start')
-            && !$bfcm_2026->is_expired()
-            && !$bfcm_2026->dismiss->is_dismissed();
+        $holiday_2026 = $notices->notices['_holiday_2026_notice'];
+        $show_holiday_2026 = $holiday_2026->options('display_if')
+            && $notices->time() > $holiday_2026->options('start')
+            && !$holiday_2026->is_expired()
+            && !$holiday_2026->dismiss->is_dismissed();
 
-        if (!$show_bfcm_2026) {
+        if (!$show_holiday_2026) {
             $notices->add(
                 'review',
                 $_review_notice,

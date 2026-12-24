@@ -48,6 +48,9 @@ class Content_Cache_Manager
         
         // Manual cache clear action for admin
         add_action('wp_ajax_embedpress_clear_content_cache', [$this, 'ajax_clear_cache']);
+
+        // Background content scan for large sites (#291)
+        add_action(Data_Collector::CONTENT_SCAN_HOOK, [$this->data_collector, 'run_content_scan']);
     }
 
     /**

@@ -1317,7 +1317,8 @@
                         url: self.params.baseUrl + 'wp-admin/admin-ajax.php',
                         data: {
                             action: 'embedpress_get_embed_url_info',
-                            url: self.decodeEmbedURLSpecialChars($wrapper.data('url'), false)
+                            url: self.decodeEmbedURLSpecialChars($wrapper.data('url'), false),
+                            _ajax_nonce: self.params.nonce || ''
                         },
                         beforeSend: function (request, requestSettings) {
                             $('.loader-indicator', $wrapper).addClass('is-loading');

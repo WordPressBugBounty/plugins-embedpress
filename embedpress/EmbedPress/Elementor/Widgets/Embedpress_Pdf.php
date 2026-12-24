@@ -515,15 +515,18 @@ class Embedpress_Pdf extends Widget_Base
 						'min' => 1,
 						'max' => 1500,
 					],
+					'%' => [
+						'min' => 1,
+						'max' => 100,
+					],
 				],
 				'devices' => [ 'desktop', 'tablet', 'mobile' ],
+				// Elementor copies 'default' over 'desktop_default', so this is the
+				// desktop default. It used to pair the global pixel width with a
+				// '%' unit (600%), which made the viewer 6x its container (#522).
                 'default' => [
 					'unit' => '%',
-                    'size' => !empty($value = intval(Helper::get_options_value('enableEmbedResizeWidth'))) ? $value : 600,
-				],
-				'desktop_default' => [
-					'unit' => 'px',
-                    'size' => 600,
+                    'size' => 100,
 				],
 				'tablet_default' => [
 					'size' => 400,
@@ -534,7 +537,10 @@ class Embedpress_Pdf extends Widget_Base
 					'unit' => 'px',
 				],
 				'selectors' => [
-                    '{{WRAPPER}} .embedpress-document-embed iframe, {{WRAPPER}} .ep-share-position-bottom .ep-embed-content-wraper'               => 'width: {{SIZE}}{{UNIT}}!important; max-width: {{SIZE}}{{UNIT}}!important',
+                    // max-width keeps each device's width but never lets it pass the container (#522).
+                    '{{WRAPPER}} .embedpress-document-embed iframe, {{WRAPPER}} .ep-share-position-bottom .ep-embed-content-wraper'               => 'width: {{SIZE}}{{UNIT}}!important; max-width: min({{SIZE}}{{UNIT}}, 100%)!important',
+                    // With the share bar at the bottom the wrapper already carries the width; the iframe fills it instead of applying a % width twice.
+                    '{{WRAPPER}} .ep-share-position-bottom .ep-embed-content-wraper iframe' => 'width: 100%!important; max-width: 100%!important',
                     // '{{WRAPPER}} .embedpress-document-embed' => 'width: {{SIZE}}{{UNIT}}; max-width: 100%',
                     // '{{WRAPPER}} .embedpress-document-embed .pdfobject-container' => 'width: {{SIZE}}{{UNIT}} !important; max-width: 100%',
                 ],
@@ -1173,7 +1179,7 @@ class Embedpress_Pdf extends Widget_Base
             <div class="ep-pdf-thumbnail-card" style="display:inline-block;text-align:center;max-width:100%;cursor:pointer;">
                 <div class="ep-pdf-thumbnail-wrap"
                      style="position:relative;display:inline-block;max-width:100%;"
-                     data-pdf-url="<?php echo esc_url($url); ?>"
+                     data-pdf-url="<?php echo esc_url(Helper::get_viewer_pdf_url($url)); ?>"
                      data-viewer-style="<?php echo esc_attr($viewerStyle); ?>"
                      data-viewer-params="<?php echo esc_attr($viewerParams); ?>">
                     <div class="ep-pdf-thumbnail-inner" style="position:relative;display:inline-block;max-width:100%;background:#fff;border-radius:4px;overflow:hidden;">
@@ -1181,7 +1187,7 @@ class Embedpress_Pdf extends Widget_Base
                             <img class="ep-pdf-thumbnail-custom" src="<?php echo esc_url($customThumb); ?>" alt="<?php echo esc_attr($pdfTitle); ?>" style="display:block;max-width:100%;height:auto;" />
                         <?php else: ?>
                             <canvas class="ep-pdf-thumbnail-canvas"
-                                    data-pdf-url="<?php echo esc_url($url); ?>"
+                                    data-pdf-url="<?php echo esc_url(Helper::get_viewer_pdf_url($url)); ?>"
                                     data-loading="true"
                                     style="display:block;max-width:100%;height:auto;min-height:280px;min-width:200px;"></canvas>
                         <?php endif; ?>
@@ -1215,7 +1221,7 @@ class Embedpress_Pdf extends Widget_Base
              data-emid="<?php echo esc_attr('embedpress-pdf-' . $client_id); ?>"
              data-embed-type="PDF"<?php echo $stats_attrs; // phpcs:ignore -- attrs are pre-escaped in helper ?>>
             <div class="ep-pdf-thumbnail-wrap"
-                 data-pdf-url="<?php echo esc_url($url); ?>"
+                 data-pdf-url="<?php echo esc_url(Helper::get_viewer_pdf_url($url)); ?>"
                  data-viewer-style="<?php echo esc_attr($viewerStyle); ?>"
                  data-viewer-params="<?php echo esc_attr($viewerParams); ?>">
                 <span class="ep-pdf-trigger ep-pdf-trigger--<?php echo esc_attr($mode); ?>"><?php echo esc_html($triggerText); ?></span>
@@ -1226,8 +1232,7 @@ class Embedpress_Pdf extends Widget_Base
 
     private function is_pdf($url)
     {
-        $arr = explode('.', $url);
-        return end($arr) === 'pdf';
+        return Helper::is_pdf_url($url);
     }
 
     public function render()
@@ -1238,6 +1243,14 @@ class Embedpress_Pdf extends Widget_Base
             if (isset($settings[$key])) {
                 $settings[$key] = Helper::sanitize_elementor_dimension($settings[$key]);
             }
+        }
+        // Widgets saved with the old 600% default (#522): a percentage width above 100% means "full width".
+        if (
+            isset($settings['embedpress_elementor_document_width']['unit'], $settings['embedpress_elementor_document_width']['size'])
+            && $settings['embedpress_elementor_document_width']['unit'] === '%'
+            && (float) $settings['embedpress_elementor_document_width']['size'] > 100
+        ) {
+            $settings['embedpress_elementor_document_width']['size'] = 100;
         }
 
 		Helper::get_enable_settings_data_for_scripts($settings);
@@ -1483,7 +1496,7 @@ class Embedpress_Pdf extends Widget_Base
                 if ($this->is_pdf($url) && !$this->is_external_url($url)) {
                     $renderer = Helper::get_pdf_renderer();
                     $src = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&')
-                        . 'file=' . urlencode($url)
+                        . 'file=' . urlencode(Helper::get_viewer_pdf_url($url))
                         . '&scrolling=' . $settings['scrolling']
                         . '&selection_tool=' . $settings['selection_tool']
                         . '&spreads=' . $settings['spreads']
@@ -1508,7 +1521,7 @@ class Embedpress_Pdf extends Widget_Base
                         $embed_content = '<iframe title="'.esc_attr(Helper::get_file_title($url)).'" class="embedpress-embed-document-pdf '.esc_attr($id).'" style="'.esc_attr($dimension).'; max-width:100%; display: inline-block" src="'.esc_url($src).'"';
                     }
                     else{
-                        $src = urlencode($url).$this->getParamData($settings);
+                        $src = urlencode(Helper::get_viewer_pdf_url($url, Helper::get_flipbook_renderer())).$this->getParamData($settings);
                         $renderer = Helper::get_flipbook_renderer();
                         $src_url = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&') . 'file=' . $src;
                         $embed_content = '<iframe title="'.esc_attr(Helper::get_file_title($url)).'" class="embedpress-embed-document-pdf '.esc_attr($id).'" style="'.esc_attr($dimension).'; max-width:100%; display: inline-block" src="'.esc_url($src_url).'"';
@@ -1635,7 +1648,9 @@ class Embedpress_Pdf extends Widget_Base
 
     protected function is_external_url($url)
     {
-        return strpos($url, get_site_url()) === false;
+        // Same-site PDFs in any letter case, with ?query / #fragment, another
+        // scheme or www, and offloaded copies count as local (#523).
+        return '' === Helper::get_viewer_pdf_url($url);
     }
 
     /**

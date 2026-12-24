@@ -2,8 +2,16 @@
 <html>
 
 <head>
-  <title>Debugging</title>
   <meta charset="utf-8" />
+  <title>PDF viewer</title>
+  <script>
+    // Take the language of the page that embeds the viewer (same origin).
+    try {
+      if (window.parent && window.parent !== window && window.parent.document.documentElement.lang) {
+        document.documentElement.lang = window.parent.document.documentElement.lang;
+      }
+    } catch (e) {}
+  </script>
 
   <script>
     /**
@@ -368,7 +376,18 @@
           // library can't read per-link colors embedded in the PDF, so the single
           // picked color is the only source — see the embedpress-pdf skill).
           var wantToggle = params.flipbook_highlight_links === true || params.flipbook_highlight_links === "true";
-          var highlightColor = params.flipbook_highlight_color || "";
+          // The colour comes from the `key` query value, which anyone can set,
+          // and it is joined into a <style> rule below. Keep it only when the
+          // whole value is a single CSS colour (hex, rgb(), hsl(), a name, ...),
+          // so it cannot close the rule and add CSS of its own (embedpress#494).
+          // Anything else is treated like "no colour picked": no highlight.
+          var highlightColor = (function (value) {
+            if (typeof value !== "string") return "";
+            value = value.trim();
+            if (value === "" || value.length > 64 || /[;{}<>\\]/.test(value)) return "";
+            if (!window.CSS || typeof window.CSS.supports !== "function") return "";
+            return window.CSS.supports("color", value) ? value : "";
+          })(params.flipbook_highlight_color);
           var wantHighlight = wantToggle && highlightColor !== "";
 
           flipBookOptions.propertiesCallback = function (props) {

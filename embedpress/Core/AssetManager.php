@@ -627,6 +627,12 @@ class AssetManager
         add_action('elementor/editor/before_enqueue_scripts', [__CLASS__, 'register_all_assets'], 1);
         // Elementor editor panel (admin) - enqueue after editor scripts are enqueued
         add_action('elementor/editor/after_enqueue_scripts', [__CLASS__, 'enqueue_elementor_editor_assets'], 5);
+
+        // Hold YouTube's player API back until marketing consent (#498).
+        // Again just before footer scripts print: Elementor enqueues widget
+        // assets while rendering the content, after wp_enqueue_scripts.
+        add_action('wp_enqueue_scripts', [__CLASS__, 'defer_youtube_api_until_consent'], PHP_INT_MAX);
+        add_action('wp_print_footer_scripts', [__CLASS__, 'defer_youtube_api_until_consent'], 1);
     }
 
     /**
@@ -1841,5 +1847,54 @@ class AssetManager
         }
 
         return $types;
+    }
+
+    /**
+     * Holds the YouTube player API loader back until the visitor gives
+     * marketing consent, when a consent manager uses the WP Consent API
+     * (#498). The loader (js/vendor/ytiframeapi.js) requests
+     * www-widgetapi.js from www.youtube.com as soon as it runs, so it is
+     * swapped for a small gate script that loads it once wp_has_consent()
+     * allows marketing. Without the API nothing changes.
+     *
+     * Runs after the API enqueues its script (wp_enqueue_scripts at
+     * PHP_INT_MAX - 100), so the gate prints after it, and once more on
+     * wp_print_footer_scripts, because Elementor enqueues the loader while
+     * rendering its widgets, after wp_enqueue_scripts. No hard dependency on
+     * the API script: if something removes that script later, the gate
+     * finds no wp_has_consent() and loads the API as before.
+     *
+     * @return void
+     */
+    public static function defer_youtube_api_until_consent()
+    {
+        $handle = 'embedpress-ytiframeapi';
+        if (!wp_script_is('wp-consent-api', 'enqueued') || !wp_script_is($handle, 'enqueued')) {
+            return;
+        }
+
+        $scripts = wp_scripts();
+        $script  = $scripts->registered[$handle] ?? null;
+        if (!$script || empty($script->src)) {
+            return;
+        }
+        $src = $script->ver ? add_query_arg('ver', $script->ver, $script->src) : $script->src;
+
+        wp_dequeue_script($handle);
+
+        $gate = 'embedpress-ytiframeapi-consent';
+        if (wp_script_is($gate, 'enqueued')) {
+            return;
+        }
+        wp_enqueue_script(
+            $gate,
+            EMBEDPRESS_URL_ASSETS . 'js/ytiframeapi-consent.js',
+            [],
+            EMBEDPRESS_VERSION,
+            true
+        );
+        wp_localize_script($gate, 'embedpressYtApi', [
+            'src' => esc_url_raw($src),
+        ]);
     }
 }

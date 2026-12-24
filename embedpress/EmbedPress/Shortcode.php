@@ -994,6 +994,11 @@ KAMAL;
 
     protected static function set_embera_settings(&$attributes)
     {
+        // Start each embed clean: these are per-embed settings, and keeping the
+        // previous embed's values (e.g. a block's cEmbedType or width) changed
+        // how later embeds in the same request rendered (#521).
+        self::$emberaInstanceSettings = [];
+
 
         if (isset($attributes['width']) || isset($attributes['height'])) {
             if (isset($attributes['width'])) {
@@ -1646,7 +1651,10 @@ KAMAL;
 
         // Lightbox mode: render thumbnail + lightbox instead of inline viewer
         $display_mode = isset($attributes['display_mode']) ? $attributes['display_mode'] : 'inline';
-        if (in_array($display_mode, ['button', 'link', 'text']) && self::is_pdf($url) && !self::is_external_url($url)) {
+        // URL the EmbedPress viewer can open: same-site PDFs in any letter case,
+        // with ?query / #fragment, other scheme or www, or offloaded copies (#523).
+        $viewer_file = Helper::get_viewer_pdf_url($url);
+        if (in_array($display_mode, ['button', 'link', 'text']) && '' !== $viewer_file) {
             $viewer_style = isset($attributes['viewer_style']) ? $attributes['viewer_style'] : 'modern';
             $param_string = self::getParamData($attributes);
             $viewer_params = '';
@@ -1658,7 +1666,7 @@ KAMAL;
             ?>
             <div class="embedpress-document-embed ep-doc-<?php echo esc_attr(md5($id)); ?>">
                 <div class="ep-pdf-thumbnail-wrap"
-                     data-pdf-url="<?php echo esc_url($url); ?>"
+                     data-pdf-url="<?php echo esc_url($viewer_file); ?>"
                      data-viewer-style="<?php echo esc_attr($viewer_style); ?>"
                      data-viewer-params="<?php echo esc_attr($viewer_params); ?>">
                     <span class="ep-pdf-trigger ep-pdf-trigger--<?php echo esc_attr($display_mode); ?>"><?php echo esc_html($trigger_text); ?></span>
@@ -1667,7 +1675,7 @@ KAMAL;
             <?php
             return ob_get_clean();
         }
-        if ($display_mode === 'lightbox' && self::is_pdf($url) && !self::is_external_url($url)) {
+        if ($display_mode === 'lightbox' && '' !== $viewer_file) {
             $viewer_style = isset($attributes['viewer_style']) ? $attributes['viewer_style'] : 'modern';
             $param_string = self::getParamData($attributes);
             $viewer_params = '';
@@ -1687,14 +1695,14 @@ KAMAL;
             <div class="embedpress-document-embed ep-doc-<?php echo esc_attr(md5($id)); ?>" style="max-width: <?php echo esc_attr($max_width); ?>;">
                 <div class="ep-pdf-thumbnail-card">
                     <div class="ep-pdf-thumbnail-wrap"
-                         data-pdf-url="<?php echo esc_url($url); ?>"
+                         data-pdf-url="<?php echo esc_url($viewer_file); ?>"
                          data-viewer-style="<?php echo esc_attr($viewer_style); ?>"
                          data-viewer-params="<?php echo esc_attr($viewer_params); ?>">
                         <div class="ep-pdf-thumbnail-inner">
                             <?php if (!empty($pdf_poster)): ?>
                                 <img class="ep-pdf-thumbnail-custom" src="<?php echo esc_url($pdf_poster); ?>" alt="<?php echo esc_attr($pdf_title); ?>" loading="lazy" />
                             <?php else: ?>
-                                <canvas class="ep-pdf-thumbnail-canvas" data-pdf-url="<?php echo esc_url($url); ?>" data-loading="true"></canvas>
+                                <canvas class="ep-pdf-thumbnail-canvas" data-pdf-url="<?php echo esc_url($viewer_file); ?>" data-loading="true"></canvas>
                             <?php endif; ?>
                             <div class="ep-pdf-thumbnail-overlay">
                                 <div class="ep-pdf-thumbnail-icon-circle">
@@ -1718,14 +1726,14 @@ KAMAL;
 ?>
         <div class="embedpress-document-embed ose-document <?php echo 'ep-doc-' . md5($id); ?>" style="<?php echo esc_attr($dimension); ?>; max-width:100%; display: block">
             <?php if ($url != '') {
-                if (self::is_pdf($url) && !self::is_external_url($url)) {
+                if ('' !== $viewer_file) {
                     $renderer = Helper::get_pdf_renderer();
 
-                    $src = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&') . 'file=' . urlencode($url) . self::getParamData($attributes);
+                    $src = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&') . 'file=' . urlencode($viewer_file) . self::getParamData($attributes);
 
 
                     if (isset($attributes['viewer_style']) && $attributes['viewer_style'] === 'flip-book') {
-                        $src = urlencode($url) . self::getParamData($attributes); // Assuming generate_pdf_params is meant to be getParamData
+                        $src = urlencode(Helper::get_viewer_pdf_url($url, Helper::get_flipbook_renderer())) . self::getParamData($attributes); // Assuming generate_pdf_params is meant to be getParamData
                         $renderer = Helper::get_flipbook_renderer();
                         $src_url = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&') . 'file=' . $src;
                         echo '<iframe title="' . esc_attr(Helper::get_file_title($url)) . '" class="embedpress-embed-document-pdf ' . esc_attr($id) . '" style="' . esc_attr($dimension) . '; max-width:100%; display: inline-block" src="' . esc_url($src_url) . '" frameborder="0" oncontextmenu="return false;"></iframe>';
@@ -1857,15 +1865,9 @@ KAMAL;
         return preg_match($pattern, $url) === 1;
     }
 
-    protected static function is_external_url($url)
-    {
-        return strpos($url, get_site_url()) === false;
-    }
-
     protected static function is_pdf($url)
     {
-        $arr = explode('.', $url);
-        return end($arr) === 'pdf';
+        return Helper::is_pdf_url($url);
     }
 
     /**

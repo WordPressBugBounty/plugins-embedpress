@@ -584,8 +584,7 @@ class Embedpress_Document extends Widget_Base
 
     private function is_pdf( $url )
     {
-        $arr = explode( '.', $url );
-        return end( $arr ) === 'pdf';
+        return Helper::is_pdf_url( $url );
     }
 
     protected function render()
@@ -747,7 +746,7 @@ class Embedpress_Document extends Widget_Base
                 if ($this->is_pdf($url)) {
                     $renderer = Helper::get_pdf_renderer();
                     $src = $renderer . ((strpos($renderer, '?') === false) ? '?' : '&')
-                        . 'file=' . urlencode($url)
+                        . 'file=' . urlencode(Helper::get_viewer_pdf_url($url) ?: $url)
                         . $this->getParamData($settings);
 
                     $this->add_render_attribute('embedpres-pdf-render', 'data-emsrc', esc_url($url));

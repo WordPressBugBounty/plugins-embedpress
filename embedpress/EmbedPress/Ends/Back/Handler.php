@@ -394,7 +394,14 @@ class Handler extends EndHandlerAbstract
      */
     public function getUrlInfoViaAjax()
     {
-        $url = isset($_GET['url']) ? trim($_GET['url']) : "";
+        // Like doShortcodeReceivedViaAjax(): this resolves an arbitrary URL
+        // server-side, so only editors may call it, with the editor's nonce.
+        if (!current_user_can('edit_posts')) {
+            wp_send_json_error(['message' => 'Forbidden'], 403);
+        }
+        check_ajax_referer('embedpress_do_ajax_request');
+
+        $url = isset($_GET['url']) ? trim(wp_unslash($_GET['url'])) : "";
 
         $response = [
             'url'             => $url,

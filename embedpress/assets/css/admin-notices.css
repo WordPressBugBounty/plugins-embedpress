@@ -168,14 +168,14 @@
     border-left-color: #5b4e96;
 }
 
-/* Black Friday 2026 — Figma: Black-Friday-2026 → Admin Notice EmbedPress (node 723-9094). */
-.bfcm_2026_notice {
+/* Holiday 2026 — Figma: Holiday-Campaign-2026 (node 1128-8026). */
+.holiday_2026_notice {
     /* WordPress already pads dismissible notices 8px top/bottom; this lands the bar on Figma's 80px. */
     padding: 2.5px 0;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.bfcm_2026_notice p.notice-message {
+.holiday_2026_notice p.notice-message {
     margin: 0 0 10px;
     padding: 0;
     font-size: 14px;
@@ -185,20 +185,15 @@
     text-transform: none;
 }
 
-.bfcm_2026_notice p.notice-message strong {
+.holiday_2026_notice p.notice-message strong {
     font-weight: 600;
 }
 
-.bfcm_2026_notice p.notice-message .notice-emoji {
-    display: inline-block;
-    margin-right: 2px;
-}
-
-.bfcm_2026_notice .notice-links {
+.holiday_2026_notice .notice-links {
     gap: 12px;
 }
 
-.bfcm_2026_notice a.button.button-primary {
+.holiday_2026_notice a.button.button-primary {
     display: inline-flex;
     align-items: center;
     padding: 8px 16px;
@@ -213,33 +208,34 @@
     color: #ffffff;
 }
 
-.bfcm_2026_notice a.button.button-primary:hover,
-.bfcm_2026_notice a.button.button-primary:focus {
+.holiday_2026_notice a.button.button-primary:hover,
+.holiday_2026_notice a.button.button-primary:focus {
     background-color: #4141b5;
     color: #ffffff;
 }
 
-.bfcm_2026_notice .embedpress-notice-dismiss-button {
+.holiday_2026_notice .embedpress-notice-dismiss-button {
     color: #424242;
 }
 
-div#wpnotice-embedpress-_bfcm_2026_notice {
+div#wpnotice-embedpress-_holiday_2026_notice {
     gap: 44px !important;
     padding-left: 40px;
-    border-left: 3px solid #5252DC;
+    /* EmbedPress brand color (logo #5B4E96). */
+    border-left: 3px solid #5B4E96;
 }
 
-div#wpnotice-embedpress-_bfcm_2026_notice .wpnotice-thumbnail-wrapper {
+div#wpnotice-embedpress-_holiday_2026_notice .wpnotice-thumbnail-wrapper {
     flex: none;
 }
 
-div#wpnotice-embedpress-_bfcm_2026_notice .wpnotice-thumbnail-wrapper img {
+div#wpnotice-embedpress-_holiday_2026_notice .wpnotice-thumbnail-wrapper img {
     width: 181px;
     height: auto;
 }
 
 @media screen and (max-width: 767px) {
-    div#wpnotice-embedpress-_bfcm_2026_notice {
+    div#wpnotice-embedpress-_holiday_2026_notice {
         display: none !important;
     }
 }

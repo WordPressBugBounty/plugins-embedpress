@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the EmbedPress plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: EmbedPress 4.8.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/embedpress\n"
+"Project-Id-Version: EmbedPress 4.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/fix\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T08:15:33+00:00\n"
+"POT-Creation-Date: 2026-12-22T07:05:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: embedpress\n"
@@ -68,23 +68,23 @@ msgid "%s downloads"
 msgstr ""
 
 #: Core/LocalizationManager.php:544
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:470
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1044
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1445
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:480
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1054
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1455
 msgid "Watch from the beginning"
 msgstr ""
 
 #: Core/LocalizationManager.php:545
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:471
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1045
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1446
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:481
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1055
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1456
 msgid "Skip to where you left off"
 msgstr ""
 
 #: Core/LocalizationManager.php:546
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:472
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1046
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1447
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:482
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1056
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:1457
 msgid "It looks like you've watched<br />part of this video before!"
 msgstr ""
 
@@ -95,13 +95,13 @@ msgstr ""
 msgid "Analytics"
 msgstr ""
 
-#: EmbedPress/Core.php:1012
+#: EmbedPress/Core.php:1014
 #: EmbedPress/CoreLegacy.php:339
 #: EmbedPress/Plugins/Plugin.php:158
 msgid "Open settings page"
 msgstr ""
 
-#: EmbedPress/Core.php:1015
+#: EmbedPress/Core.php:1017
 #: EmbedPress/CoreLegacy.php:340
 #: EmbedPress/Ends/Back/Settings/EmbedpressSettings.php:248
 #: EmbedPress/Ends/Back/Settings/templates/custom-logo.php:211
@@ -114,7 +114,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: EmbedPress/Core.php:1020
+#: EmbedPress/Core.php:1022
 #: EmbedPress/CoreLegacy.php:345
 #: EmbedPress/Plugins/Plugin.php:163
 msgid "Go Pro"
@@ -609,15 +609,15 @@ msgid "You need EmbedPress Pro to display Private Calendar Data."
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Calendar.php:313
-#: EmbedPress/Elementor/Widgets/Embedpress_Document.php:758
-#: EmbedPress/Elementor/Widgets/Embedpress_Document.php:881
-#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1519
-#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1527
+#: EmbedPress/Elementor/Widgets/Embedpress_Document.php:759
+#: EmbedPress/Elementor/Widgets/Embedpress_Document.php:882
+#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1520
+#: EmbedPress/Elementor/Widgets/Embedpress_Pdf.php:1528
 #: EmbedPress/Ends/Back/Settings/templates/ads.php:353
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:475
 #: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:959
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2036
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2065
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2037
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2066
 #: EmbedPress/Shortcode.php:1710
 #: EmbedPress/Shortcode.php:1748
 #: src/AdminUI/Onboarding.js:293
@@ -1020,7 +1020,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:246
 #: EmbedPress/Ends/Back/Settings/templates/instagram.php:65
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1213
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1221
 #: src/Blocks/EmbedPress/src/components/InspectorControl/instafeed.js:244
 msgid "Business"
 msgstr ""
@@ -1562,7 +1562,7 @@ msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Elementor.php:1414
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:320
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1418
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1433
 #: src/Blocks/EmbedPress/src/components/InspectorControl/youtube.js:375
 msgid "Spotlight"
 msgstr ""
@@ -2517,7 +2517,7 @@ msgstr ""
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:318
 #: EmbedPress/Elementor/Widgets/Embedpress_Pdf_Gallery.php:187
 #: EmbedPress/Ends/Back/Settings/templates/instagram.php:201
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1416
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1431
 #: src/Blocks/pdf-gallery/src/inspector.js:110
 msgid "Masonry"
 msgstr ""
@@ -2884,12 +2884,12 @@ msgid "Card"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:319
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1417
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1432
 msgid "Compact badge"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:321
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1419
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1434
 msgid "Knowledge panel"
 msgstr ""
 
@@ -2898,7 +2898,7 @@ msgid "Marquee (auto-scroll)"
 msgstr ""
 
 #: EmbedPress/Elementor/Widgets/Embedpress_Google_Reviews.php:323
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1421
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1436
 msgid "Bubble"
 msgstr ""
 
@@ -4303,7 +4303,7 @@ msgstr ""
 #: EmbedPress/Ends/Back/Settings/templates/partials/alert-pro.php:15
 #: EmbedPress/Ends/Back/Settings/templates/settings.php:230
 #: EmbedPress/Ends/Back/Settings/templates/shortcode.php:175
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1438
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1453
 #: src/Blocks/GlobalCoponents/dynamic-source.js:55
 msgid "Upgrade to Pro"
 msgstr ""
@@ -5917,7 +5917,7 @@ msgstr ""
 msgid "Show Subscriber Count"
 msgstr ""
 
-#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2048
+#: EmbedPress/Gutenberg/EmbedPressBlockRenderer.php:2049
 msgid "Invalid Calendar Link"
 msgstr ""
 
@@ -6491,8 +6491,8 @@ msgstr ""
 msgid "Missing version."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/Feature_Enhancer.php:239
-#: EmbedPress/Providers/Smugmug.php:491
+#: EmbedPress/Includes/Classes/Feature_Enhancer.php:249
+#: EmbedPress/Providers/Smugmug.php:492
 msgid "Invalid request."
 msgstr ""
 
@@ -6683,9 +6683,9 @@ msgid "Not connected to EmbedPress API. Open EmbedPress → Google Reviews and c
 msgstr ""
 
 #: EmbedPress/Includes/Classes/GoogleReviewsManaged.php:473
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:637
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:774
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1510
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:644
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:781
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1525
 msgid "No place selected."
 msgstr ""
 
@@ -6717,224 +6717,224 @@ msgstr ""
 msgid "Couldn’t fetch reviews this time. Please try Refetch again in a moment."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:467
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:474
 msgid "View on Google"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:568
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:575
 msgid "Load more reviews"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:944
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:951
 msgid "Write a review"
 msgstr ""
 
 #. translators: %s: average star rating out of 5
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:953
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:960
 msgid "%s out of 5 stars"
 msgstr ""
 
 #. translators: %s: number of Google reviews
 #. translators: %s: number of reviews the reviewer has written
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:960
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1020
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:967
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1027
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:975
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1192
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:982
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1200
 msgid "Anonymous"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1012
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1019
 msgid "Local Guide"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1028
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1035
 msgid "Posted on Google"
 msgstr ""
 
 #. translators: %d: star rating out of 5
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1036
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1043
 msgid "%d out of 5 stars"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1053
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1060
 msgid "Read more"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1054
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1061
 msgid "Show less"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1076
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1083
 msgid "Response from the owner"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1084
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1092
 msgid "Helpful"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1331
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1346
 msgid "No reviews to display yet."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1371
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1386
 msgid "Loading Google reviews…"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1372
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1387
 msgid "Fetching the latest reviews for this place. This can take a little while the first time — they’ll appear here automatically when ready, no need to refresh."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1395
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1410
 msgid "Couldn’t load this place’s reviews."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1396
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1411
 msgid "The last attempt to fetch reviews for this place didn’t finish. Open EmbedPress → Google Reviews and use “Refetch” to try again."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1397
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1412
 msgid "Open Google Reviews settings →"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1398
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1413
 msgid "Only you (an editor) can see this message — visitors see nothing."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1420
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1435
 msgid "Marquee"
 msgstr ""
 
 #. translators: %s: layout name
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1435
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1450
 msgid "“%s” is a Pro layout"
 msgstr ""
 
 #. translators: %s: layout name
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1436
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1451
 msgid "Upgrade to EmbedPress Pro to use this layout, or pick a free one (List, Grid, Card, Carousel)."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1439
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1454
 msgid "Visitors see the List layout until you upgrade or switch."
 msgstr ""
 
 #. translators: %s: error message from Google API
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1449
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1464
 msgid "Google Reviews error: %s"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1474
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1489
 msgid "Choose a Google Business to show its reviews"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1475
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1490
 msgid "Search for a place in the panel, or paste a Place ID, to display its reviews here."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1513
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1528
 msgid "Invalid place identifier."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1522
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1537
 msgid "Could not load reviews. Open EmbedPress → Google Reviews and use “Refetch” for this place."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1523
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1574
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1538
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1589
 msgid "Not connected to the EmbedPress API. Open EmbedPress → Google Reviews and click “Connect to EmbedPress API” to start fetching reviews."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1573
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1588
 msgid "No places matched that search. Try a more specific name (including the city), or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1591
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1606
 #: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:675
 msgid "No key provided."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1735
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1947
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1750
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1962
 msgid "Google Places returned HTTP %d."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1774
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1950
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1789
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1965
 msgid "Invalid response from Google Places."
 msgstr ""
 
 #. translators: 1: Google API error status, 2: Google API error message
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1780
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1941
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1795
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1956
 msgid "Google Places error: %1$s — %2$s"
 msgstr ""
 
 #. translators: %s: Google API error status
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1781
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1942
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1796
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1957
 msgid "Google Places error: %s"
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1802
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1817
 msgid "Enable billing for your project in the Google Cloud Console — the Places API requires an active billing account."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1813
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1828
 msgid "Enable \"Places API (New)\" for your project in the Google Cloud Console (APIs & Services → Library), then wait a few minutes for it to take effect."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1819
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1834
 msgid "Check that \"Places API (New)\" is enabled for your project and that your API key is not restricted from calling it (APIs & Services → Credentials → your key → API restrictions). Server-side calls also require the key to allow application restriction \"None\" or your server IP."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1824
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1839
 msgid "Your Google Places API quota has been exceeded. Check your usage and quotas in the Google Cloud Console."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1829
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:1844
 msgid "Your Google Places API key appears to be invalid. Re-copy it from the Google Cloud Console (APIs & Services → Credentials)."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2054
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2069
 #: EmbedPress/Includes/Classes/GoogleReviewsRestController.php:416
 msgid "Connect to the EmbedPress API to search for places."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2075
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2090
 msgid "Search is busy right now — please try again in a moment."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2080
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2095
 msgid "Search service unavailable."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2149
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2164
 msgid "Could not load review counts."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2182
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2197
 msgid "Place search isn’t available right now. Paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2223
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2238
 msgid "Place search took too long to respond. Try searching again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2239
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2254
 msgid "Place search is temporarily unavailable. Try again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2241
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2256
 msgid "Place search is temporarily unavailable. Paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
-#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2248
+#: EmbedPress/Includes/Classes/GoogleReviewsRenderer.php:2263
 msgid "Place search returned an unexpected response. Try again, or paste the Place ID directly using “Have a Place ID? Enter manually”."
 msgstr ""
 
@@ -7044,7 +7044,7 @@ msgid "Please activate your license key to enable EmbedPress Pro features."
 msgstr ""
 
 #: EmbedPress/Includes/Classes/Helper.php:1963
-#: EmbedPress/Providers/Youtube.php:1624
+#: EmbedPress/Providers/Youtube.php:1628
 msgid "EmbedPress: "
 msgstr ""
 
@@ -7121,27 +7121,27 @@ msgstr ""
 msgid "https://your-link.com"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:94
+#: EmbedPress/Includes/Traits/Shared.php:130
 msgid "We hope you're enjoying EmbedPress! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:99
+#: EmbedPress/Includes/Traits/Shared.php:135
 msgid "Ok, you deserve it!"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:103
+#: EmbedPress/Includes/Traits/Shared.php:139
 msgid "I already did"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:110
+#: EmbedPress/Includes/Traits/Shared.php:146
 msgid "Maybe Later"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:118
+#: EmbedPress/Includes/Traits/Shared.php:154
 msgid "I need help"
 msgstr ""
 
-#: EmbedPress/Includes/Traits/Shared.php:122
+#: EmbedPress/Includes/Traits/Shared.php:158
 msgid "Never show again"
 msgstr ""
 
@@ -7153,7 +7153,7 @@ msgstr ""
 msgid "This message is only visible to you."
 msgstr ""
 
-#: EmbedPress/Providers/InstagramFeed.php:444
+#: EmbedPress/Providers/InstagramFeed.php:434
 msgid "Unlock %s support by upgrading to our %s! Upgrade today to unlock a whole new level of functionality and make the most out of your experience with Hashtag."
 msgstr ""
 
@@ -7170,72 +7170,72 @@ msgid "For single events, use the individual event URL instead of the RSS feed."
 msgstr ""
 
 #. translators: %s: URL of the EmbedPress OpenSea settings screen.
-#: EmbedPress/Providers/OpenSea.php:147
+#: EmbedPress/Providers/OpenSea.php:148
 msgid "EmbedPress: Please enter your OpenSea API key at <a class='ep-link' href='%s' target='_blank' style='color: #5b4e96; text-decoration: none'>EmbedPress > Platforms > OpenSea</a> to embed OpenSea NFTs."
 msgstr ""
 
-#: EmbedPress/Providers/OpenSea.php:152
+#: EmbedPress/Providers/OpenSea.php:153
 msgid "View on OpenSea"
 msgstr ""
 
-#: EmbedPress/Providers/OpenSea.php:421
+#: EmbedPress/Providers/OpenSea.php:422
 msgid "Something went wrong."
 msgstr ""
 
 #. translators: %s: settings page URL.
-#: EmbedPress/Providers/Smugmug.php:162
+#: EmbedPress/Providers/Smugmug.php:163
 msgid "EmbedPress: Add a SmugMug API key at <a class=\"ep-link\" href=\"%s\" target=\"_blank\">EmbedPress &gt; Platforms &gt; SmugMug</a> to show this gallery as a photo grid."
 msgstr ""
 
 #. translators: %s: error message returned by the SmugMug API.
-#: EmbedPress/Providers/Smugmug.php:172
+#: EmbedPress/Providers/Smugmug.php:173
 msgid "EmbedPress: SmugMug API error: %s"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:179
-#: EmbedPress/Providers/Smugmug.php:531
+#: EmbedPress/Providers/Smugmug.php:180
+#: EmbedPress/Providers/Smugmug.php:532
 msgid "SmugMug gallery"
 msgstr ""
 
 #. translators: %s: number of photos in the gallery.
-#: EmbedPress/Providers/Smugmug.php:186
+#: EmbedPress/Providers/Smugmug.php:187
 msgid "%s photo"
 msgid_plural "%s photos"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: SmugMug account name, 2: "N photos".
-#: EmbedPress/Providers/Smugmug.php:191
+#: EmbedPress/Providers/Smugmug.php:192
 msgid "by %1$s · %2$s"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:201
+#: EmbedPress/Providers/Smugmug.php:202
 msgid "View on SmugMug"
 msgstr ""
 
 #. translators: 1: photos shown so far, 2: photos in the gallery.
-#: EmbedPress/Providers/Smugmug.php:225
+#: EmbedPress/Providers/Smugmug.php:226
 msgid "Showing %1$s of %2$s photos"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:279
+#: EmbedPress/Providers/Smugmug.php:280
 msgid "No SmugMug API key is set."
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:433
+#: EmbedPress/Providers/Smugmug.php:434
 msgid "Load more"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:496
+#: EmbedPress/Providers/Smugmug.php:497
 msgid "Could not load more photos."
 msgstr ""
 
 #. translators: %s: SmugMug account name.
-#: EmbedPress/Providers/Smugmug.php:543
+#: EmbedPress/Providers/Smugmug.php:544
 msgid "by %s on SmugMug"
 msgstr ""
 
-#: EmbedPress/Providers/Smugmug.php:545
+#: EmbedPress/Providers/Smugmug.php:546
 msgid "View gallery"
 msgstr ""
 
@@ -7269,24 +7269,24 @@ msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:547
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:781
-#: EmbedPress/Providers/Youtube.php:1363
-#: EmbedPress/Providers/Youtube.php:1576
+#: EmbedPress/Providers/Youtube.php:1367
+#: EmbedPress/Providers/Youtube.php:1580
 msgid "There is nothing on the playlist."
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:554
 #: EmbedPress/Providers/Youtube.php:595
-#: EmbedPress/Providers/Youtube.php:1370
+#: EmbedPress/Providers/Youtube.php:1374
 msgid "Sorry, there may be an issue with your YouTube API key."
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:682
-#: EmbedPress/Providers/Youtube.php:1477
+#: EmbedPress/Providers/Youtube.php:1481
 msgid "Prev"
 msgstr ""
 
 #: EmbedPress/Providers/TemplateLayouts/YoutubeLayout.php:766
-#: EmbedPress/Providers/Youtube.php:1561
+#: EmbedPress/Providers/Youtube.php:1565
 msgid "Next "
 msgstr ""
 
@@ -7294,7 +7294,7 @@ msgstr ""
 msgid "Please enter your YouTube API key to embed YouTube Channel."
 msgstr ""
 
-#: EmbedPress/Providers/Youtube.php:1583
+#: EmbedPress/Providers/Youtube.php:1587
 msgid "EmbedPress: Please enter your YouTube API key at <a class='ep-link' href='%s' target='_blank' style='color: #5b4e96; text-decoration: none'>EmbedPress > Platforms > YouTube</a> to embed YouTube Channel."
 msgstr ""
 

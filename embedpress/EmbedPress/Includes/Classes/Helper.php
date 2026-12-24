@@ -497,6 +497,199 @@ class Helper
 		return (isset($defaults[$scheme]) && $defaults[$scheme] === $port) ? null : $port;
 	}
 
+	/**
+	 * Whether a URL points to a PDF: the extension of the URL path, in any
+	 * letter case, so "FILE.PDF", "a.pdf?ver=2" and "a.pdf#page=2" all count
+	 * (#523).
+	 *
+	 * @param string $url
+	 * @return bool
+	 */
+	public static function is_pdf_url($url)
+	{
+		if (!is_string($url) || '' === $url) {
+			return false;
+		}
+
+		$path = wp_parse_url(html_entity_decode($url, ENT_QUOTES, 'UTF-8'), PHP_URL_PATH);
+		if (!is_string($path) || '' === $path) {
+			return false;
+		}
+
+		return 'pdf' === strtolower(pathinfo(rawurldecode($path), PATHINFO_EXTENSION));
+	}
+
+	/**
+	 * URL to hand to the PDF viewer for a PDF hosted on this site, or '' when
+	 * the PDF is on another host (the viewer cannot open those).
+	 *
+	 * The scheme and a leading "www." are ignored when matching the site host,
+	 * so links saved before an http → https or www change are still recognised.
+	 * The returned URL is moved onto the viewer's own origin, because PDF.js
+	 * refuses files from any other origin (CVE-2024-4367). A Media Library PDF
+	 * offloaded to another host counts as hosted here while its local copy
+	 * still exists (#523).
+	 *
+	 * @param string $url        PDF URL (may be esc_url()'d).
+	 * @param string $viewer_url URL of the viewer page; defaults to the PDF.js viewer.
+	 * @return string Unescaped URL, or ''.
+	 */
+	public static function get_viewer_pdf_url($url, $viewer_url = '')
+	{
+		if (!is_string($url)) {
+			return '';
+		}
+
+		$file = trim(html_entity_decode($url, ENT_QUOTES, 'UTF-8'), "\x00..\x20");
+		if ('' === $file || !self::is_pdf_url($file) || preg_match('/[\x00-\x1F\x7F\\\\]/', $file)) {
+			return '';
+		}
+
+		$parts = wp_parse_url($file);
+		if (false === $parts) {
+			return '';
+		}
+
+		$is_relative = !isset($parts['host']) && !isset($parts['scheme']);
+		if ($is_relative) {
+			// Only root-relative paths ("/wp-content/…"); "//host/…" has a host.
+			if (0 !== strpos($file, '/')) {
+				return '';
+			}
+		} else {
+			if (!isset($parts['scheme'], $parts['host'])
+				|| !in_array(strtolower($parts['scheme']), ['http', 'https'], true)
+				|| isset($parts['user']) || isset($parts['pass'])
+			) {
+				return '';
+			}
+			$site = wp_parse_url(get_site_url());
+			if (!is_array($site) || empty($site['host'])) {
+				return '';
+			}
+			if (!self::is_same_site_host($parts, $site)) {
+				// Offloaded to cloud storage or a CDN: open the site's own copy.
+				$file = self::get_local_copy_url($file);
+				if ('' === $file) {
+					return '';
+				}
+			}
+		}
+
+		if ('' === $viewer_url) {
+			$viewer_url = self::get_pdf_renderer();
+		}
+		$viewer = wp_parse_url($viewer_url);
+		if (empty($viewer['scheme']) || empty($viewer['host'])) {
+			return $file;
+		}
+		$origin = $viewer['scheme'] . '://' . $viewer['host'] . (isset($viewer['port']) ? ':' . $viewer['port'] : '');
+
+		return $origin . ($is_relative ? $file : preg_replace('#^https?://[^/?\#]*#i', '', $file));
+	}
+
+	/**
+	 * Whether two parsed URLs are on the same site host, ignoring the scheme,
+	 * letter case and a leading "www.".
+	 *
+	 * @param array $a Result of wp_parse_url().
+	 * @param array $b Result of wp_parse_url().
+	 * @return bool
+	 */
+	private static function is_same_site_host($a, $b)
+	{
+		if (empty($a['host']) || empty($b['host'])) {
+			return false;
+		}
+
+		$strip = function ($host) {
+			$host = strtolower($host);
+			return 0 === strpos($host, 'www.') ? substr($host, 4) : $host;
+		};
+
+		return $strip($a['host']) === $strip($b['host']) && self::normalize_url_port($a) === self::normalize_url_port($b);
+	}
+
+	/**
+	 * URL of the local copy of a Media Library PDF that an offload plugin (e.g.
+	 * WP Offload Media) serves from cloud storage or a CDN, or ''.
+	 *
+	 * A link only qualifies when WordPress itself reports the same URL for one
+	 * of the site's PDF attachments and that file is still in the uploads
+	 * folder. The viewer therefore keeps opening files from this site only.
+	 *
+	 * @param string $url Unescaped http(s) URL on another host.
+	 * @return string Local URL on the site's own host, or ''.
+	 */
+	private static function get_local_copy_url($url)
+	{
+		static $cache = [];
+
+		if (isset($cache[$url])) {
+			return $cache[$url];
+		}
+		$cache[$url] = '';
+
+		$path = wp_parse_url($url, PHP_URL_PATH);
+		$name = is_string($path) ? rawurldecode(basename($path)) : '';
+		if ('' === $name || 'pdf' !== strtolower(pathinfo($name, PATHINFO_EXTENSION))) {
+			return '';
+		}
+
+		global $wpdb;
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND ( meta_value = %s OR meta_value LIKE %s ) ORDER BY post_id DESC LIMIT 20",
+			$name,
+			'%/' . $wpdb->esc_like($name)
+		));
+		if (empty($rows)) {
+			return '';
+		}
+
+		$uploads = wp_get_upload_dir();
+		$site    = wp_parse_url(get_site_url());
+		$base    = wp_parse_url($uploads['baseurl']);
+		if (empty($base['host']) || !is_array($site) || !self::is_same_site_host($base, $site)) {
+			return '';
+		}
+
+		$wanted = self::get_offload_url_key($url);
+		foreach ($rows as $row) {
+			$relative = ltrim($row->meta_value, '/');
+			if (0 !== validate_file($relative)
+				|| 'application/pdf' !== get_post_mime_type((int) $row->post_id)
+				|| self::get_offload_url_key((string) wp_get_attachment_url((int) $row->post_id)) !== $wanted
+				|| !is_file(trailingslashit($uploads['basedir']) . $relative)
+			) {
+				continue;
+			}
+
+			$cache[$url] = trailingslashit($uploads['baseurl']) . implode('/', array_map('rawurlencode', explode('/', $relative)));
+			break;
+		}
+
+		return $cache[$url];
+	}
+
+	/**
+	 * Host, port and path of an offloaded file URL, for comparison. The query
+	 * string (signatures) is ignored, and so is the version folder WP Offload
+	 * Media adds before the file name ("/2026/12/21175938/a.pdf"), because it
+	 * changes each time the file is offloaded again.
+	 *
+	 * @param string $url
+	 * @return string
+	 */
+	private static function get_offload_url_key($url)
+	{
+		$parts = wp_parse_url($url);
+		if (!is_array($parts) || empty($parts['host']) || empty($parts['path'])) {
+			return '';
+		}
+
+		return strtolower($parts['host']) . ':' . self::normalize_url_port($parts) . rawurldecode(preg_replace('#/\d{8,14}(?=/[^/]+$)#', '', $parts['path']));
+	}
+
 	public static  function get_extension_from_file_url($url)
 	{
 		$path = parse_url((string) $url, PHP_URL_PATH);
